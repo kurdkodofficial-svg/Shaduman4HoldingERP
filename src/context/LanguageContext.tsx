@@ -1,7 +1,17 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { Language } from '../types/erp';
-import { translations, getTranslation } from '../i18n/translations';
+import { getTranslation } from '../i18n/translations';
 import { getApiUrl } from '../utils/apiConfig';
+import { detectTextLanguage, isTranslatableText } from '../utils/languageDetect';
+
+export interface TrilingualResult {
+  en: string;
+  ku: string;
+  ar: string;
+  detectedLanguage: Language;
+  failed?: boolean;
+  error?: string;
+}
 
 interface LanguageContextType {
   language: Language;
@@ -10,8 +20,19 @@ interface LanguageContextType {
   setUserNativeLanguage: (lang: Language) => void;
   t: (key: string) => string;
   isRtl: boolean;
-  translateText: (text: string, targetLang?: Language, sourceLang?: Language) => Promise<string>;
+  autoTranslateEnabled: boolean;
+  setAutoTranslateEnabled: (enabled: boolean) => void;
+  isTranslating: boolean;
+  translationError: string | null;
+  clearTranslationError: () => void;
+  isTranslationStudioOpen: boolean;
+  setIsTranslationStudioOpen: (open: boolean) => void;
+  translateText: (text: string, targetLang?: Language, sourceLang?: Language, context?: string) => Promise<string>;
+  translateToAllLanguages: (text: string, sourceLang?: Language, context?: string) => Promise<TrilingualResult>;
+  translateBatch: (texts: string[], targetLang?: Language, sourceLang?: Language, context?: string) => Promise<string[]>;
   translateCache: Record<string, string>;
+  cacheCount: number;
+  clearTranslationCache: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -20,23 +41,23 @@ const SUPPORTED_LANGUAGES = new Set<Language>(['en', 'ku', 'ar']);
 
 const LOCALIZED_SEO_META: Record<Language, { title: string; description: string; htmlLang: string; ogLocale: string }> = {
   en: {
-    title: 'SAS4ERP – Multi-Company Holding ERP Platform',
+    title: 'Shaduman4Erp – Multi-Company Holding ERP Platform',
     description:
-      'Manage multiple companies, projects, finance, procurement, HR, and real-time operations in English, Kurdish, and Arabic with SAS4ERP.',
+      'Manage multiple companies, projects, finance, procurement, HR, and real-time operations in English, Kurdish, and Arabic with Shaduman4Erp.',
     htmlLang: 'en',
     ogLocale: 'en_US',
   },
   ku: {
-    title: 'SAS4ERP – سیستەمی ERP بۆ کۆمپانیا و هۆڵدینگ',
+    title: 'Shaduman4Erp – سیستەمی ERP بۆ کۆمپانیا و هۆڵدینگ',
     description:
       'بەڕێوەبردنی چەندین کۆمپانیا، پڕۆژە، دارایی، کڕین، سەرچاوەی مرۆیی و نامەبەری ڕاستەوخۆ بە زمانەکانی کوردی، عەرەبی و ئینگلیزی.',
     htmlLang: 'ckb',
     ogLocale: 'ckb_IQ',
   },
   ar: {
-    title: 'SAS4ERP – نظام ERP متكامل للمجموعات القابضة',
+    title: 'Shaduman4Erp – نظام ERP متكامل للمجموعات القابضة',
     description:
-      'إدارة عدة شركات ومشاريع ومالية ومشتريات وموارد بشرية ومراسلة فورية باللغات العربية والكردية والإنجليزية عبر منصة SAS4ERP.',
+      'إدارة عدة شركات ومشاريع ومالية ومشتريات وموارد بشرية ومراسلة فورية باللغات العربية والكردية والإنجليزية عبر منصة Shaduman4Erp.',
     htmlLang: 'ar',
     ogLocale: 'ar_IQ',
   },
@@ -100,6 +121,30 @@ function detectInitialLanguage(): Language {
   return 'en';
 }
 
+const TRANSLATION_CACHE_KEY = 'sas4erp_tr_cache_v1';
+const AUTO_TRANSLATE_PREF_KEY = 'sas4erp_auto_translate_enabled';
+const MAX_CACHE_ENTRIES = 600;
+
+function readSavedCache(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(TRANSLATION_CACHE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') return parsed as Record<string, string>;
+  } catch {}
+  return {};
+}
+
+function persistCache(cache: Record<string, string>) {
+  try {
+    const entries = Object.entries(cache);
+    const trimmed = entries.length > MAX_CACHE_ENTRIES
+      ? Object.fromEntries(entries.slice(entries.length - MAX_CACHE_ENTRIES))
+      : cache;
+    localStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(trimmed));
+  } catch {}
+}
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => detectInitialLanguage());
 
@@ -111,7 +156,60 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return detectInitialLanguage();
   });
 
-  const [translateCache, setTranslateCache] = useState<Record<string, string>>({});
+  const [autoTranslateEnabled, setAutoTranslateEnabledState] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(AUTO_TRANSLATE_PREF_KEY);
+      if (saved === 'false') return false;
+      if (saved === 'true') return true;
+    } catch {}
+    return true;
+  });
+
+  const [isTranslationStudioOpen, setIsTranslationStudioOpen] = useState<boolean>(false);
+  const [translationError, setTranslationError] = useState<string | null>(null);
+  const [pendingCount, setPendingCount] = useState<number>(0);
+
+  const [translateCache, setTranslateCache] = useState<Record<string, string>>(() => readSavedCache());
+  const cacheRef = useRef<Record<string, string>>(translateCache);
+  const inflightRef = useRef<Map<string, Promise<string>>>(new Map());
+
+  useEffect(() => {
+    cacheRef.current = translateCache;
+  }, [translateCache]);
+
+  const commitCacheEntries = useCallback((updates: Record<string, string>) => {
+    const keys = Object.keys(updates);
+    if (keys.length === 0) return;
+    setTranslateCache((prev) => {
+      const next = { ...prev, ...updates };
+      const entries = Object.entries(next);
+      const bounded = entries.length > MAX_CACHE_ENTRIES
+        ? Object.fromEntries(entries.slice(entries.length - MAX_CACHE_ENTRIES))
+        : next;
+      cacheRef.current = bounded;
+      persistCache(bounded);
+      return bounded;
+    });
+  }, []);
+
+  const clearTranslationCache = useCallback(() => {
+    cacheRef.current = {};
+    setTranslateCache({});
+    try {
+      localStorage.removeItem(TRANSLATION_CACHE_KEY);
+    } catch {}
+  }, []);
+
+  const clearTranslationError = useCallback(() => {
+    setTranslationError(null);
+  }, []);
+
+  const setAutoTranslateEnabled = useCallback((enabled: boolean) => {
+    setAutoTranslateEnabledState(enabled);
+    try {
+      localStorage.setItem(AUTO_TRANSLATE_PREF_KEY, String(enabled));
+    } catch {}
+  }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -158,38 +256,233 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return getTranslation(key, language);
   };
 
-  const translateText = async (text: string, targetLang: Language = language, sourceLang?: Language): Promise<string> => {
-    if (!text || text.trim() === '') return text;
-    const cacheKey = `${sourceLang || 'auto'}_${targetLang}_${text}`;
-    if (translateCache[cacheKey]) {
-      return translateCache[cacheKey];
-    }
+  const translateText = useCallback(
+    async (
+      text: string,
+      targetLang: Language = language,
+      sourceLang?: Language,
+      context?: string
+    ): Promise<string> => {
+      const trimmed = (text || '').trim();
+      if (!trimmed || !isTranslatableText(trimmed)) return text;
 
-    try {
-      const response = await fetch(getApiUrl('/api/gemini/translate'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text,
-          fromLang: sourceLang,
-          toLang: targetLang,
-        }),
-      });
+      const effectiveSource = sourceLang || detectTextLanguage(trimmed) || undefined;
+      if (effectiveSource === targetLang) return text;
 
-      const contentType = response.headers.get('content-type') || '';
-      if (response.ok && contentType.includes('application/json')) {
-        const data = await response.json();
-        if (data.translatedText) {
-          setTranslateCache((prev) => ({ ...prev, [cacheKey]: data.translatedText }));
-          return data.translatedText;
+      const cacheKey = `${effectiveSource || 'auto'}|${targetLang}|${trimmed}`;
+      const fallbackKey = `auto|${targetLang}|${trimmed}`;
+      const cached = cacheRef.current[cacheKey] || cacheRef.current[fallbackKey];
+      if (cached) return cached;
+
+      const inflight = inflightRef.current.get(cacheKey);
+      if (inflight) return inflight;
+
+      const promise = (async () => {
+        setPendingCount((c) => c + 1);
+        try {
+          const response = await fetch(getApiUrl('/api/gemini/translate'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: trimmed,
+              fromLang: effectiveSource,
+              toLang: targetLang,
+              context,
+            }),
+          });
+
+          const contentType = response.headers.get('content-type') || '';
+          const data = contentType.includes('application/json') ? await response.json() : {};
+
+          if (!response.ok) {
+            const msg = typeof data?.error === 'string' ? data.error : `Translation failed (${response.status})`;
+            setTranslationError(msg);
+            return text;
+          }
+
+          const translated = typeof data?.translatedText === 'string' ? data.translatedText.trim() : '';
+          if (translated) {
+            setTranslationError(null);
+            commitCacheEntries({
+              [cacheKey]: translated,
+              [fallbackKey]: translated,
+            });
+            return translated;
+          }
+          return text;
+        } catch (err) {
+          setTranslationError(err instanceof Error ? err.message : 'Network error during translation.');
+          return text;
+        } finally {
+          setPendingCount((c) => Math.max(0, c - 1));
+          inflightRef.current.delete(cacheKey);
+        }
+      })();
+
+      inflightRef.current.set(cacheKey, promise);
+      return promise;
+    },
+    [language, commitCacheEntries]
+  );
+
+  const translateToAllLanguages = useCallback(
+    async (text: string, sourceLang?: Language, context?: string): Promise<TrilingualResult> => {
+      const trimmed = (text || '').trim();
+      const detected = sourceLang || detectTextLanguage(trimmed) || 'en';
+      if (!trimmed || !isTranslatableText(trimmed)) {
+        return { en: text, ku: text, ar: text, detectedLanguage: detected };
+      }
+
+      const cachedEn = detected === 'en' ? trimmed : cacheRef.current[`${detected}|en|${trimmed}`] || cacheRef.current[`auto|en|${trimmed}`];
+      const cachedKu = detected === 'ku' ? trimmed : cacheRef.current[`${detected}|ku|${trimmed}`] || cacheRef.current[`auto|ku|${trimmed}`];
+      const cachedAr = detected === 'ar' ? trimmed : cacheRef.current[`${detected}|ar|${trimmed}`] || cacheRef.current[`auto|ar|${trimmed}`];
+
+      if (cachedEn && cachedKu && cachedAr) {
+        return { en: cachedEn, ku: cachedKu, ar: cachedAr, detectedLanguage: detected };
+      }
+
+      setPendingCount((c) => c + 1);
+      try {
+        const response = await fetch(getApiUrl('/api/gemini/translate'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: trimmed,
+            fromLang: detected,
+            toLang: language,
+            includeAll: true,
+            context,
+          }),
+        });
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.includes('application/json') ? await response.json() : {};
+
+        if (!response.ok) {
+          const msg = typeof data?.error === 'string' ? data.error : `Translation failed (${response.status})`;
+          setTranslationError(msg);
+          return { en: text, ku: text, ar: text, detectedLanguage: detected, failed: true, error: msg };
+        }
+
+        const detLang: Language =
+          data?.detectedLanguage === 'ku' || data?.detectedLanguage === 'ar' || data?.detectedLanguage === 'en'
+            ? data.detectedLanguage
+            : detected;
+        const tr = data?.translations || {};
+        const result: TrilingualResult = {
+          en: (typeof tr.en === 'string' && tr.en.trim()) ? tr.en.trim() : text,
+          ku: (typeof tr.ku === 'string' && tr.ku.trim()) ? tr.ku.trim() : text,
+          ar: (typeof tr.ar === 'string' && tr.ar.trim()) ? tr.ar.trim() : text,
+          detectedLanguage: detLang,
+        };
+
+        setTranslationError(null);
+        commitCacheEntries({
+          [`${detLang}|en|${trimmed}`]: result.en,
+          [`${detLang}|ku|${trimmed}`]: result.ku,
+          [`${detLang}|ar|${trimmed}`]: result.ar,
+          [`auto|en|${trimmed}`]: result.en,
+          [`auto|ku|${trimmed}`]: result.ku,
+          [`auto|ar|${trimmed}`]: result.ar,
+        });
+        return result;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Network error during translation.';
+        setTranslationError(msg);
+        return { en: text, ku: text, ar: text, detectedLanguage: detected, failed: true, error: msg };
+      } finally {
+        setPendingCount((c) => Math.max(0, c - 1));
+      }
+    },
+    [language, commitCacheEntries]
+  );
+
+  const translateBatch = useCallback(
+    async (
+      texts: string[],
+      targetLang: Language = language,
+      sourceLang?: Language,
+      context?: string
+    ): Promise<string[]> => {
+      if (!Array.isArray(texts) || texts.length === 0) return [];
+
+      const results = new Array<string>(texts.length);
+      const missingIndices: number[] = [];
+      const missingTexts: string[] = [];
+
+      for (let i = 0; i < texts.length; i++) {
+        const raw = texts[i] || '';
+        const trimmed = raw.trim();
+        if (!trimmed || !isTranslatableText(trimmed)) {
+          results[i] = raw;
+          continue;
+        }
+        const detected = sourceLang || detectTextLanguage(trimmed);
+        if (detected === targetLang) {
+          results[i] = raw;
+          continue;
+        }
+        const cacheKey = `${detected || 'auto'}|${targetLang}|${trimmed}`;
+        const fallbackKey = `auto|${targetLang}|${trimmed}`;
+        const cached = cacheRef.current[cacheKey] || cacheRef.current[fallbackKey];
+        if (cached) {
+          results[i] = cached;
+        } else {
+          results[i] = raw;
+          missingIndices.push(i);
+          missingTexts.push(trimmed);
         }
       }
-    } catch (err) {
-      console.warn('API Translation request fallback', err);
-    }
 
-    return text;
-  };
+      if (missingTexts.length === 0) return results;
+
+      setPendingCount((c) => c + 1);
+      try {
+        const response = await fetch(getApiUrl('/api/gemini/translate-batch'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            texts: missingTexts,
+            fromLang: sourceLang,
+            toLang: targetLang,
+            context,
+          }),
+        });
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.includes('application/json') ? await response.json() : {};
+
+        if (!response.ok) {
+          const msg = typeof data?.error === 'string' ? data.error : `Batch translation failed (${response.status})`;
+          setTranslationError(msg);
+          return results;
+        }
+
+        const translatedArr: string[] = Array.isArray(data?.translations) ? data.translations : [];
+        const updates: Record<string, string> = {};
+
+        for (let k = 0; k < missingIndices.length; k++) {
+          const origIdx = missingIndices[k];
+          const src = missingTexts[k];
+          const out = typeof translatedArr[k] === 'string' && translatedArr[k].trim()
+            ? translatedArr[k].trim()
+            : src;
+          results[origIdx] = out;
+          const detected = sourceLang || detectTextLanguage(src);
+          updates[`${detected || 'auto'}|${targetLang}|${src}`] = out;
+          updates[`auto|${targetLang}|${src}`] = out;
+        }
+
+        setTranslationError(null);
+        commitCacheEntries(updates);
+        return results;
+      } catch (err) {
+        setTranslationError(err instanceof Error ? err.message : 'Network error during batch translation.');
+        return results;
+      } finally {
+        setPendingCount((c) => Math.max(0, c - 1));
+      }
+    },
+    [language, commitCacheEntries]
+  );
 
   return (
     <LanguageContext.Provider
@@ -200,8 +493,19 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setUserNativeLanguage,
         t,
         isRtl,
+        autoTranslateEnabled,
+        setAutoTranslateEnabled,
+        isTranslating: pendingCount > 0,
+        translationError,
+        clearTranslationError,
+        isTranslationStudioOpen,
+        setIsTranslationStudioOpen,
         translateText,
+        translateToAllLanguages,
+        translateBatch,
         translateCache,
+        cacheCount: Object.keys(translateCache).length,
+        clearTranslationCache,
       }}
     >
       {children}

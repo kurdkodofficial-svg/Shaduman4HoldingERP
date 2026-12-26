@@ -791,7 +791,7 @@ export const SmartBudgetAlertPanel: React.FC<SmartBudgetAlertPanelProps> = ({
                   estimatedSavingsUSD: 140000,
                   impactLevel: 'CRITICAL',
                   timeframe: 'IMMEDIATE_48H',
-                  relatedModuleContext: 'Procurement: PO-SAS-VTX-001 (High-Tensile Rebar)',
+                  relatedModuleContext: 'Procurement: PO-S4E-VTX-001 (High-Tensile Rebar)',
                   actionableStepsKu: [
                     'داواکردنی داشکاندنی ٨٪ لە کۆمپانیای دابینکەری کانی بەهۆی کڕینی قەبارەی زۆر',
                     'یەکخستنی داواکارییەکان لەگەڵ پڕۆژەکانی تری هۆلدینگ بۆ بەدەستهێنانی نرخی گروپ'
@@ -805,7 +805,7 @@ export const SmartBudgetAlertPanel: React.FC<SmartBudgetAlertPanelProps> = ({
                   estimatedSavingsUSD: 115000,
                   impactLevel: 'HIGH',
                   timeframe: 'NEXT_14_DAYS',
-                  relatedModuleContext: 'Procurement & Logistics: PO-SAS-VTX-002 ($235,000 rig lease)',
+                  relatedModuleContext: 'Procurement & Logistics: PO-S4E-VTX-002 ($235,000 rig lease)',
                   actionableStepsKu: [
                     'ڕاگرتنی نوێکردنەوەی کرێی ئامێری Bauer پاش کۆتاییهاتنی پێویستی لە مانگی داهاتوودا',
                     'گواستنەوەی ترێلە و ئامێرەکانی کۆمپانیای ڤێرتێکس لەبری کۆمپانیای بەکرێدەر'

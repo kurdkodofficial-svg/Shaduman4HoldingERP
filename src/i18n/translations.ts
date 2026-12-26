@@ -11,9 +11,9 @@ export interface TranslationDict {
 export const translations: TranslationDict = {
   // Brand & Header
   appName: {
-    en: 'SAS4ERP Holding Suite',
-    ku: 'سیستەمی هۆلدینگی SAS4ERP',
-    ar: 'منظومة ساس القابضة SAS4ERP',
+    en: 'Shaduman4Erp Holding Suite',
+    ku: 'سیستەمی هۆلدینگی Shaduman4Erp',
+    ar: 'منظومة ساس القابضة Shaduman4Erp',
   },
   tagline: {
     en: 'Enterprise Multi-Company & Multi-Project Ecosystem',
@@ -41,19 +41,19 @@ export const translations: TranslationDict = {
     ar: 'مالك المجموعة / رئيس مجلس الإدارة',
   },
   systemPlatformName: {
-    en: 'SAS System',
-    ku: 'سیستەمی SAS',
-    ar: 'نظام SAS',
+    en: 'Shaduman4Erp',
+    ku: 'سیستەمی Shaduman4Erp',
+    ar: 'نظام Shaduman4Erp',
   },
   setupHoldingTitle: {
-    en: 'Configure Holding & Owner Identity in SAS',
-    ku: 'ڕێکخستنی ناوی هۆلدینگ و خاوەنی هۆلدینگ لە سیستەمی SAS',
-    ar: 'إعداد اسم المجموعة القابضة والمالك في نظام SAS',
+    en: 'Configure Holding & Owner Identity in Shaduman4Erp',
+    ku: 'ڕێکخستنی ناوی هۆلدینگ و خاوەنی هۆلدینگ لە سیستەمی Shaduman4Erp',
+    ar: 'إعداد اسم المجموعة القابضة والمالك في نظام Shaduman4Erp',
   },
   setupHoldingSubtitle: {
-    en: 'SAS is the enterprise system. Each holding writes its own holding name and owner name.',
-    ku: 'SAS ناوی سیستەمەکەیە. هەموو هۆلدینگێک دەتوانێت ناوی هۆلدینگی خۆی و ناوی خاوەنەکەی بەخۆی بنووسێت.',
-    ar: 'SAS هو اسم النظام. يمكن لكل مجموعة كتابة اسم الهولدينغ واسم المالك بنفسها.',
+    en: 'Shaduman4Erp is the enterprise system. Each holding writes its own holding name and owner name.',
+    ku: 'Shaduman4Erp ناوی سیستەمەکەیە. هەموو هۆلدینگێک دەتوانێت ناوی هۆلدینگی خۆی و ناوی خاوەنەکەی بەخۆی بنووسێت.',
+    ar: 'Shaduman4Erp هو اسم النظام. يمكن لكل مجموعة كتابة اسم الهولدينغ واسم المالك بنفسها.',
   },
   holdingOwnerNameInput: {
     en: 'Holding Owner / Chairman Name',

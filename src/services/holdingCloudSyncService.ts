@@ -1,5 +1,5 @@
 /**
- * SAS4ERP Real-Time Holding Cloud Synchronization Service
+ * Shaduman4Erp Real-Time Holding Cloud Synchronization Service
  * 
  * Automatically synchronizes multi-laptop deployments belonging to the same Holding
  * across geographic locations (e.g. Erbil HQ <---> Halabja Project Site).

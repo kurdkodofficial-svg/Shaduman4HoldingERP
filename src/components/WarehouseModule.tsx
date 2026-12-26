@@ -79,8 +79,8 @@ export const WarehouseModule: React.FC = () => {
   const handleAddItem = (e: React.FormEvent) => {
     e.preventDefault();
     addWarehouseItem({
-      sku: sku || `SKU-SAS-${Math.floor(1000 + Math.random() * 9000)}`,
-      itemCode: sku || `ITM-SAS-${Math.floor(1000 + Math.random() * 9000)}`,
+      sku: sku || `SKU-S4E-${Math.floor(1000 + Math.random() * 9000)}`,
+      itemCode: sku || `ITM-S4E-${Math.floor(1000 + Math.random() * 9000)}`,
       name,
       category,
       companyId: selectedCompanyId !== 'ALL' ? selectedCompanyId : (companies[0]?.id || 'comp-1'),

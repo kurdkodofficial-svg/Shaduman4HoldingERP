@@ -42,7 +42,7 @@ export const GateScannerModal: React.FC = () => {
 
   const { t, language } = useLanguage();
 
-  const [selectedPoNumber, setSelectedPoNumber] = useState<string>('PO-SAS-2026-9821');
+  const [selectedPoNumber, setSelectedPoNumber] = useState<string>('PO-S4E-2026-9821');
   const [customBarcode, setCustomBarcode] = useState<string>('');
   const [driverName, setDriverName] = useState<string>('Mustafa Tariq');
   const [vehiclePlate, setVehiclePlate] = useState<string>('48122 Erbil Commercial');
@@ -303,7 +303,7 @@ export const GateScannerModal: React.FC = () => {
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="e.g. PO-SAS-2026-9821"
+                    placeholder="e.g. PO-S4E-2026-9821"
                     value={customBarcode || selectedPoNumber}
                     onChange={(e) => {
                       setCustomBarcode(e.target.value);

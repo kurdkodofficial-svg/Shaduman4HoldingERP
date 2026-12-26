@@ -43,6 +43,7 @@ export const HoldingSetupModal: React.FC = () => {
   const [totalExpensesUSD, setTotalExpensesUSD] = useState(holding.totalExpensesUSD || 0);
   const [headquarters, setHeadquarters] = useState(holding.headquarters || '');
   const [registrationNumber, setRegistrationNumber] = useState(holding.legalRegistration || '');
+  const [systemPlatformName, setSystemPlatformName] = useState(holding.systemPlatformName || 'Shaduman4Erp');
   const [logoUrl, setLogoUrl] = useState<string>(holding.logoUrl || '');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
@@ -58,6 +59,7 @@ export const HoldingSetupModal: React.FC = () => {
     setTotalExpensesUSD(holding.totalExpensesUSD || 0);
     setHeadquarters(holding.headquarters || '');
     setRegistrationNumber(holding.legalRegistration || '');
+    setSystemPlatformName(holding.systemPlatformName || 'Shaduman4Erp');
     setLogoUrl(holding.logoUrl || '');
     setSaveSuccess(false);
     setConfirmClearOpen(false);
@@ -91,6 +93,7 @@ export const HoldingSetupModal: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanedPlatformName = systemPlatformName.trim() || 'Shaduman4Erp';
     updateHolding({
       name: name.trim() || 'Enterprise Holding Group',
       nameKu: nameKu.trim() || name.trim() || 'گرووپی هۆلدینگ',
@@ -99,16 +102,16 @@ export const HoldingSetupModal: React.FC = () => {
       totalBudgetUSD: Number(totalBudgetUSD) || 0,
       totalExpensesUSD: Number(totalExpensesUSD) || 0,
       headquarters: headquarters.trim() || (language === 'ku' ? 'بارەگای سەرەکی' : 'Holding HQ'),
-      legalRegistration: registrationNumber.trim() || 'REG-SAS-2026',
+      legalRegistration: registrationNumber.trim() || 'REG-S4E-2026',
       logoUrl: logoUrl.trim(),
       isConfigured: true,
-      systemPlatformName: 'SAS',
+      systemPlatformName: cleanedPlatformName,
     });
     setSaveSuccess(true);
     setTimeout(() => {
       setIsHoldingSetupOpen(false);
       setSaveSuccess(false);
-    }, 1200);
+    }, 1000);
   };
 
   return (
@@ -129,9 +132,9 @@ export const HoldingSetupModal: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
             <span>
               {getUIText(language, {
-                en: 'System Platform: SAS (SAS ERP)',
-                ku: 'ناوی سیستەم: SAS (SAS ERP)',
-                ar: 'منصة النظام: SAS (SAS ERP)'
+                en: `System Platform: ${systemPlatformName || 'Shaduman4Erp'}`,
+                ku: `ناوی سیستەم: ${systemPlatformName || 'Shaduman4Erp'}`,
+                ar: `منصة النظام: ${systemPlatformName || 'Shaduman4Erp'}`
               })}
             </span>
             <span className="text-blue-300">•</span>
@@ -279,15 +282,32 @@ export const HoldingSetupModal: React.FC = () => {
             </div>
           </div>
 
-          {/* Holding Legal Name (English) */}
+          {/* System Platform Brand Name */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              Holding Legal Name (English) *
+              {getUIText(language, {
+                en: 'System / Platform Name',
+                ku: 'ناوی سیستەم / پلاتفۆرم',
+                ar: 'اسم النظام / المنصة',
+              })}
             </label>
             <input
               type="text"
-              required
-              placeholder="e.g. Apex Global Holding Group"
+              placeholder="Shaduman4Erp"
+              value={systemPlatformName}
+              onChange={(e) => setSystemPlatformName(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          {/* Holding Legal Name (English) */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              Holding Legal Name (English)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Shaduman Holding Group"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:border-blue-500 focus:outline-none"
@@ -326,7 +346,7 @@ export const HoldingSetupModal: React.FC = () => {
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
                 <Crown className="w-4 h-4 text-amber-600" />
-                <span>{t('holdingOwnerNameInput')} *</span>
+                <span>{t('holdingOwnerNameInput')}</span>
               </label>
               <span className="text-[10px] text-amber-700 font-semibold bg-amber-100/80 px-2 py-0.5 rounded-full">
                 {getUIText(language, { en: 'Executive Authority', ku: 'دەسەڵاتی باڵا', ar: 'السلطة التنفيذية' })}
@@ -334,7 +354,6 @@ export const HoldingSetupModal: React.FC = () => {
             </div>
             <input
               type="text"
-              required
               placeholder={getUIText(language, {
                 en: 'Enter Chairman / Holding Owner Full Name',
                 ku: 'ناوی تەواوی خاوەنی هۆلدینگ بنووسن',

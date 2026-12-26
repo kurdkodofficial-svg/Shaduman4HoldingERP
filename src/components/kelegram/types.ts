@@ -38,6 +38,7 @@ export interface KelegramMessage {
   senderAvatar?: string;
   senderRole?: string;
   text?: string;
+  translations?: Partial<Record<'en' | 'ku' | 'ar', string>>;
   timestamp: string;
   status: 'sent' | 'delivered' | 'read';
   isOutgoing: boolean;

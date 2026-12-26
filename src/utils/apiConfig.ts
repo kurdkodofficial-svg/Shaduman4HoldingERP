@@ -3,7 +3,7 @@
  * Supports:
  * 1. Local & Same-Origin Node.js Express Backend (/api/...)
  * 2. Separate Node.js Backend configured via VITE_API_BASE_URL (e.g. https://sas4erp-api.onrender.com)
- *    for deployments where Frontend is hosted statically on GitHub Pages (/Sas4ERP/).
+ *    for deployments where Frontend is hosted statically on GitHub Pages (/Shaduman4Erp/).
  */
 export function getApiUrl(path: string): string {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;

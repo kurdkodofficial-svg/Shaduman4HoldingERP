@@ -694,9 +694,9 @@ export async function syncWorkspaceForOwner(
     }
 
     const safeHoldingName = clampString(
-      payload.holding?.name || payload.holding?.nameKu || 'SAS Holding Group',
+      payload.holding?.name || payload.holding?.nameKu || 'Shaduman4Erp Holding',
       160,
-      'SAS Holding Group'
+      'Shaduman4Erp Holding'
     );
     const rawLogo = payload.holding?.logoUrl;
     const safeLogo = rawLogo && !rawLogo.startsWith('data:') ? clampString(rawLogo, 600) : null;

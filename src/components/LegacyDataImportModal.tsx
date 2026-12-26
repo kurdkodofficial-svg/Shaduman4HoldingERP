@@ -176,7 +176,7 @@ export const LegacyDataImportModal: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `SAS4ERP_Template_${activeCategory}.csv`);
+    link.setAttribute('download', `Shaduman4Erp_Template_${activeCategory}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -332,7 +332,7 @@ export const LegacyDataImportModal: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-extrabold text-slate-900">
-                هێنانی فایل و داتای کۆن بۆ ناو SAS4ERP
+                هێنانی فایل و داتای کۆن بۆ ناو Shaduman4Erp
               </h2>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold border border-indigo-200">
                 Bulk Excel / CSV / JSON Import
@@ -500,7 +500,7 @@ export const LegacyDataImportModal: React.FC = () => {
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <div>
                 <div className="font-extrabold">هاوردەکردنی {successCount} داتا بە سەرکەوتوویی تەواو بوو!</div>
-                <div className="text-[11px] text-emerald-700">ئێستا سەرجەم داتاکان لە ناو سیستەمی SAS4ERP بەستراونەتەوە.</div>
+                <div className="text-[11px] text-emerald-700">ئێستا سەرجەم داتاکان لە ناو سیستەمی Shaduman4Erp بەستراونەتەوە.</div>
               </div>
             </div>
             <button

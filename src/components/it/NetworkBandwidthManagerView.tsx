@@ -212,7 +212,7 @@ export const NetworkBandwidthManagerView: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 flex-wrap mb-1">
                 <span className="text-xs font-mono font-bold bg-indigo-500/30 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-400/30">
-                  SAS-IP-ROAM-V2 Bandwidth QoS
+                  S4E-IP-ROAM-V2 Bandwidth QoS
                 </span>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />

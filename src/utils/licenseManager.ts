@@ -304,7 +304,7 @@ export function getStoredSystemLicense(): SystemLicenseInfo {
     licenseKey: 'TRIAL-14D-FREE-ACTIVE',
     hardwareFingerprint: hwId,
     licenseType: 'TRIAL_14D',
-    licensedToHolding: 'SAS Holding Evaluation Client',
+    licensedToHolding: 'Shaduman4Erp Evaluation Client',
     licensedToEmail: 'trial@sasholding.com',
     activatedAt: now.toISOString(),
     expiresAt,
@@ -341,7 +341,7 @@ export function resetTrialTo14Days(): SystemLicenseInfo {
     licenseKey: 'TRIAL-14D-FREE-ACTIVE',
     hardwareFingerprint: hwId,
     licenseType: 'TRIAL_14D',
-    licensedToHolding: 'SAS Holding Evaluation Client',
+    licensedToHolding: 'Shaduman4Erp Evaluation Client',
     licensedToEmail: 'kurdkodofficial@gmail.com',
     activatedAt: now.toISOString(),
     expiresAt,
@@ -632,7 +632,7 @@ export function generateClientLicenseKey(params: GenerateClientKeyParams): Gener
   }
 
   const dispatchMessageKu = `سڵاو بەڕێز،
-پیرۆزە! مۆڵەتی فەرمی کارپێکردنی سیستەمی کارگێڕی دامەزراوەیی SAS4ERP ئامادە کرا:
+پیرۆزە! مۆڵەتی فەرمی کارپێکردنی سیستەمی کارگێڕی دامەزراوەیی Shaduman4Erp ئامادە کرا:
 
 🏢 بۆ ڕێکخراو / هۆڵدینگ: ${params.clientHoldingName || 'بەڕێزتان'}
 📦 ئاستی مۆڵەت (Scope): ${scopePlan.scopeNameKu}
@@ -645,14 +645,14 @@ export function generateClientLicenseKey(params: GenerateClientKeyParams): Gener
 ${licenseKey}
 
 📌 ڕێنمایی چۆنیەتی چالاککردن:
-١. سیستەمی SAS4ERP بکەرەوە لەسەر کۆمپیوتەر یان مۆبایلەکەت.
+١. سیستەمی Shaduman4Erp بکەرەوە لەسەر کۆمپیوتەر یان مۆبایلەکەت.
 ٢. لە بەشی سەرەوە (Header) کلیک لەسەر دوگمەی کلیل (License) بکە.
 ٣. لە بەشی «کۆدی چالاککردنی لایسنس» ئەم کۆدەی سەرەوە Paste بکە.
 ٤. ناوی هۆڵدینگ/کۆمپانیاکەت بنووسە و دوگمەی «چالاککردنی لایسنس» داگرە.
 سیستەم بە تەواوی بەشەکانیەوە دەستبەجێ کارا دەبێت!`;
 
   const dispatchMessageEn = `Dear Valued Client,
-Congratulations! Your official SAS4ERP Enterprise License Key has been issued:
+Congratulations! Your official Shaduman4Erp Enterprise License Key has been issued:
 
 🏢 Licensed Organization: ${params.clientHoldingName || 'Client Entity'}
 💎 License Tier: ${tierLabelEn}
@@ -663,14 +663,14 @@ Congratulations! Your official SAS4ERP Enterprise License Key has been issued:
 ${licenseKey}
 
 📌 Activation Instructions:
-1. Open SAS4ERP on your authorized machine.
+1. Open Shaduman4Erp on your authorized machine.
 2. Click the License Key button in the top header.
 3. Paste this Activation Key into the "License Activation Key" input.
 4. Enter your organization name and click "Activate License".
 All 21 modules will activate immediately!`;
 
   const dispatchMessageAr = `مرحباً بك،
-تهانينا! تم إصدار مفتاح الترخيص الرسمي لمنظومة إدارة المؤسسات SAS4ERP:
+تهانينا! تم إصدار مفتاح الترخيص الرسمي لمنظومة إدارة المؤسسات Shaduman4Erp:
 
 🏢 اسم المجموعة / الشركة: ${params.clientHoldingName || 'الجهة المصرحة'}
 💎 فئة الترخيص: ${tierLabelKu}
@@ -681,7 +681,7 @@ All 21 modules will activate immediately!`;
 ${licenseKey}
 
 📌 خطوات التفعيل:
-١. افتح منظومة SAS4ERP على جهازك.
+١. افتح منظومة Shaduman4Erp على جهازك.
 ٢. انقر على أيقونة المفتاح (الترخيص) في الشريط العلوي.
 ٣. الصق مفتاح التفعيل في حقل «كود تفعيل الترخيص».
 ٤. اكتب اسم شركتك واضغط على زر «تفعيل الترخيص».
@@ -888,8 +888,8 @@ export function openLicenseCertificatePrintView(info: {
         <div class="inner-border">
           <div class="cert-header">
             <span class="cert-badge">Official Software License Certificate</span>
-            <h1 class="cert-title">بڕوانامەی فەرمی مۆڵەتی بەکارهێنانی SAS4ERP</h1>
-            <p class="cert-subtitle">SAS Enterprise Holding Infrastructure Platform • Cryptographic Node License</p>
+            <h1 class="cert-title">بڕوانامەی فەرمی مۆڵەتی بەکارهێنانی Shaduman4Erp</h1>
+            <p class="cert-subtitle">Shaduman4Erp Enterprise Holding Infrastructure Platform • Cryptographic Node License</p>
           </div>
 
           <div class="cert-body">
@@ -924,7 +924,7 @@ export function openLicenseCertificatePrintView(info: {
             </div>
 
             <div class="seal-box">
-              <span>★ SAS4ERP ★</span>
+              <span>★ Shaduman4Erp ★</span>
               <span>VERIFIED</span>
               <span>OFFICIAL</span>
             </div>

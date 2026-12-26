@@ -368,7 +368,7 @@ export const LocalDataBufferView: React.FC = () => {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(items, null, 2));
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `SAS_Encrypted_Offline_Buffer_${Date.now()}.enc.json`);
+    downloadAnchor.setAttribute('download', `Shaduman4Erp_Encrypted_Offline_Buffer_${Date.now()}.enc.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();

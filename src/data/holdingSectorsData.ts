@@ -242,13 +242,13 @@ export const getHoldingSectorsData = (companies: Company[] = [], projects: Proje
       healthScore: 98,
       status: 'EXCELLENT',
       subcategories: [
-        { id: 'sub-t1', name: 'SAS4ERP Cloud & Database Infrastructure', nameKu: 'ژێرخانی هەوری و داتابەیسی SAS4ERP', nameAr: 'البنية السحابية وقواعد بيانات ساس', budgetUSD: 4800000, spentUSD: 3900000, varianceUSD: 900000, utilizationRate: 81.3, color: '#6366f1' },
+        { id: 'sub-t1', name: 'Shaduman4Erp Cloud & Database Infrastructure', nameKu: 'ژێرخانی هەوری و داتابەیسی Shaduman4Erp', nameAr: 'البنية السحابية وقواعد بيانات ساس', budgetUSD: 4800000, spentUSD: 3900000, varianceUSD: 900000, utilizationRate: 81.3, color: '#6366f1' },
         { id: 'sub-t2', name: 'Fiber-Optic Site Links & Microwave Towers', nameKu: 'هێڵی فایبەر ئۆپتیک و تاوەری پەیوەندی', nameAr: 'وصلات الألياف الضوئية وأبراج الميكروويف', budgetUSD: 3200000, spentUSD: 2500000, varianceUSD: 700000, utilizationRate: 78.1, color: '#4f46e5' },
         { id: 'sub-t3', name: 'Enterprise Cybersecurity & Firewalls', nameKu: 'ئاسایشی ئەلیکترۆنی و سێرڤەری پارێزراو', nameAr: 'الأمن السيبراني وجدران الحماية', budgetUSD: 2400000, spentUSD: 1800000, varianceUSD: 600000, utilizationRate: 75.0, color: '#4338ca' },
         { id: 'sub-t4', name: 'Gate Barcode Scanners & GPS Trackers', nameKu: 'سکێنەری دەروازە و جی پی ئێسی بارکردن', nameAr: 'ماسحات الباركود والبوابات وأجهزة التتبع', budgetUSD: 1600000, spentUSD: 1100000, varianceUSD: 500000, utilizationRate: 68.8, color: '#3730a3' },
       ],
       recentVouchers: [
-        { id: 'v-t1', date: '2026-09-23', voucherNumber: 'VCH-TECH-211', description: 'Enterprise Data Center Tier-3 Server Hardware & SAN Storage Expand', subcategory: 'SAS4ERP Cloud & Database Infrastructure', companyName: 'Apex Digital Systems', vendor: 'Dell Technologies Middle East', amountUSD: 245000, status: 'HOLDING_APPROVED' },
+        { id: 'v-t1', date: '2026-09-23', voucherNumber: 'VCH-TECH-211', description: 'Enterprise Data Center Tier-3 Server Hardware & SAN Storage Expand', subcategory: 'Shaduman4Erp Cloud & Database Infrastructure', companyName: 'Apex Digital Systems', vendor: 'Dell Technologies Middle East', amountUSD: 245000, status: 'HOLDING_APPROVED' },
         { id: 'v-t2', date: '2026-09-15', voucherNumber: 'VCH-TECH-195', description: 'Next-Gen Fortinet Enterprise NGFW FortiGate Firewalls & Licenses', subcategory: 'Enterprise Cybersecurity & Firewalls', companyName: 'Apex Digital Systems', vendor: 'Fortinet Gulf Distribution', amountUSD: 130000, status: 'AUDITED' },
         { id: 'v-t3', date: '2026-09-03', voucherNumber: 'VCH-TECH-178', description: 'Industrial Gate Automated Optical Barcode Scanners & Rugged Tablets', subcategory: 'Gate Barcode Scanners & GPS Trackers', companyName: 'Apex Digital Systems', vendor: 'Zebra Technologies ME', amountUSD: 84000, status: 'AUDITED' },
       ],

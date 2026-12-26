@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "SAS4ERP - Holding Multi-Company & Project ERP",
-  "short_name": "SAS4ERP",
+  "name": "Shaduman4Erp - Holding Multi-Company & Project ERP",
+  "short_name": "Shaduman4Erp",
   "description": "Enterprise Multi-Company & Multi-Project Holding ERP with Offline Resilience, Local Mesh Network Synchronization, and Multi-language support.",
   "start_url": "./",
   "scope": "./",

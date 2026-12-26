@@ -69,10 +69,11 @@ export const ProcurementModule: React.FC = () => {
   const isHoldingAdmin = currentUser.role === 'HOLDING_OWNER' || currentUser.role === 'SUPER_ADMIN';
 
   const quickTierProfiles = useMemo(() => {
-    const deptProfile = userProfiles.find(u => u.role === 'DEPARTMENT_HEAD' || u.role === 'PROJECT_MANAGER');
-    const gmProfile = userProfiles.find(u => u.role === 'COMPANY_GM');
+    const invProfile = userProfiles.find(u => u.role === 'WAREHOUSE_OFFICER');
+    const finProfile = userProfiles.find(u => u.role === 'FINANCE_HEAD');
+    const pmProfile = userProfiles.find(u => u.role === 'PROJECT_MANAGER');
     const ownerProfile = userProfiles.find(u => u.role === 'HOLDING_OWNER');
-    return [deptProfile, gmProfile, ownerProfile].filter((u): u is NonNullable<typeof u> => Boolean(u));
+    return [invProfile, finProfile, pmProfile, ownerProfile].filter((u): u is NonNullable<typeof u> => Boolean(u));
   }, [userProfiles]);
 
   const filteredPOs = useMemo(() => {
@@ -89,12 +90,14 @@ export const ProcurementModule: React.FC = () => {
         const activePending = po.workflowState?.steps?.find(s => s.status === 'PENDING');
         const isRejected = po.status === 'REJECTED_BY_OWNER' || po.workflowState?.finalDecision === 'REJECTED';
 
-        if (filterStatus === 'STAGE_DEPT') {
-          if (isRejected || (activePending?.stepNumber !== 1 && activePending?.role !== 'DEPARTMENT_HEAD')) return false;
-        } else if (filterStatus === 'STAGE_GM') {
-          if (isRejected || (activePending?.stepNumber !== 2 && activePending?.role !== 'GENERAL_MANAGER')) return false;
+        if (filterStatus === 'STAGE_INVENTORY') {
+          if (isRejected || (activePending?.role !== 'WAREHOUSE_OFFICER' && activePending?.stepNumber !== 1)) return false;
+        } else if (filterStatus === 'STAGE_FINANCE') {
+          if (isRejected || activePending?.role !== 'FINANCE_HEAD') return false;
+        } else if (filterStatus === 'STAGE_PM') {
+          if (isRejected || activePending?.role !== 'PROJECT_MANAGER') return false;
         } else if (filterStatus === 'STAGE_OWNER') {
-          if (isRejected || (activePending?.stepNumber !== 3 && activePending?.role !== 'HOLDING_OWNER')) return false;
+          if (isRejected || activePending?.role !== 'HOLDING_OWNER') return false;
         } else if (filterStatus === 'STAGE_APPROVED') {
           if (!isPoFullyApproved(po)) return false;
         } else if (filterStatus === 'REJECTED_BY_OWNER') {
@@ -243,16 +246,16 @@ export const ProcurementModule: React.FC = () => {
           <div>
             <span className="font-bold text-slate-900 block">
               {getUIText(language, {
-                ku: 'یاسای ڕەزامەندی فرە-ئاست (بێ تێپەڕاندن)',
-                ar: 'سياسة الاعتماد متعدد المستويات الإلزامية',
-                en: 'Non-Bypassable 3-Level Consent Policy'
+                ku: 'یاسای ڕەزامەندی ٤ قۆناغی ناچاری (بێ تێپەڕاندن)',
+                ar: 'سياسة الاعتماد الرباعي الإلزامية (بدون تجاوز)',
+                en: 'Non-Bypassable 4-Tier Procurement Approval Policy'
               })}
             </span>
             <span className="text-slate-600">
               {getUIText(language, {
-                ku: '١. بەشی پەیوەندیدار ← ٢. بەڕێوەبەری کۆمپانیا ← ٣. خاوەنی هۆڵدینگ. هیچ کڕینێک لە کۆگا و دارایی جێبەجێ نابێت بێ تەواوبوونی هەر سێ قۆناغەکە.',
-                ar: '١. القسم المختص ← ٢. مدير الشركة ← ٣. مالك القابضة. يبقى الصرف المالي وإدخال المخزون مقفلين حتى إتمام جميع الموافقات.',
-                en: 'Level 1: Company Department · Level 2: Company Manager · Level 3: Holding Owner. Finance disbursement and Inventory receiving stay locked until all 3 sign.'
+                ku: '١. کۆگا ← ٢. دارایی ← ٣. بەڕێوەبردنی پڕۆژە ← ٤. خاوەنی هۆڵدینگ. هیچ کڕینێک لە کۆگا و دارایی جێبەجێ نابێت بێ تەواوبوونی هەر چوار قۆناغەکە.',
+                ar: '١. المخزون ← ٢. المالية ← ٣. إدارة المشروع ← ٤. مالك القابضة. يبقى الصرف والتنفيذ مقفلين حتى اكتمال جميع الموافقات الأربع.',
+                en: '1. Inventory Check · 2. Finance Review · 3. Project Management · 4. Holding Owner. Execution, payment, and receiving stay locked until all 4 explicitly approve.'
               })}
             </span>
           </div>
@@ -277,12 +280,14 @@ export const ProcurementModule: React.FC = () => {
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {prof.role === 'DEPARTMENT_HEAD'
-                    ? getUIText(language, { ku: '١. سەرۆکی بەش', ar: '١. رئيس القسم', en: '1. Dept Head' })
-                    : prof.role === 'COMPANY_GM'
-                    ? getUIText(language, { ku: '٢. بەڕێوەبەری کۆمپانیا', ar: '٢. مدير الشركة', en: '2. Company Manager' })
+                  {prof.role === 'WAREHOUSE_OFFICER'
+                    ? getUIText(language, { ku: '١. کۆگا', ar: '١. المخزون', en: '1. Inventory' })
+                    : prof.role === 'FINANCE_HEAD'
+                    ? getUIText(language, { ku: '٢. دارایی', ar: '٢. المالية', en: '2. Finance' })
+                    : prof.role === 'PROJECT_MANAGER'
+                    ? getUIText(language, { ku: '٣. بەڕێوەبەری پڕۆژە', ar: '٣. إدارة المشروع', en: '3. Project Mgmt' })
                     : prof.role === 'HOLDING_OWNER'
-                    ? getUIText(language, { ku: '٣. خاوەنی هۆڵدینگ', ar: '٣. مالك القابضة', en: '3. Holding Owner' })
+                    ? getUIText(language, { ku: '٤. خاوەنی هۆڵدینگ', ar: '٤. مالك القابضة', en: '4. Holding Owner' })
                     : prof.title}
                 </button>
               );
@@ -295,9 +300,10 @@ export const ProcurementModule: React.FC = () => {
       <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl overflow-x-auto w-fit max-w-full">
         {[
           { id: 'ALL', labelKu: 'هەموو داواکارییەکان', labelAr: 'كافة الطلبات', labelEn: 'All Requests' },
-          { id: 'STAGE_DEPT', labelKu: '١. پێداچوونەوەی بەش', labelAr: '١. مراجعة القسم', labelEn: '1. Dept Review' },
-          { id: 'STAGE_GM', labelKu: '٢. بەڕێوەبەری کۆمپانیا', labelAr: '٢. مدير الشركة', labelEn: '2. Company Manager' },
-          { id: 'STAGE_OWNER', labelKu: '٣. خاوەنی هۆڵدینگ', labelAr: '٣. مالك القابضة', labelEn: '3. Holding Owner' },
+          { id: 'STAGE_INVENTORY', labelKu: '١. کۆگا', labelAr: '١. المخزون', labelEn: '1. Inventory' },
+          { id: 'STAGE_FINANCE', labelKu: '٢. دارایی', labelAr: '٢. المالية', labelEn: '2. Finance' },
+          { id: 'STAGE_PM', labelKu: '٣. بەڕێوەبردنی پڕۆژە', labelAr: '٣. إدارة المشروع', labelEn: '3. Project Mgmt' },
+          { id: 'STAGE_OWNER', labelKu: '٤. خاوەنی هۆڵدینگ', labelAr: '٤. مالك القابضة', labelEn: '4. Holding Owner' },
           { id: 'STAGE_APPROVED', labelKu: 'پەسەندکراوی تەواو', labelAr: 'معتمد نهائياً', labelEn: 'Finalized & Unlocked' },
           { id: 'REJECTED_BY_OWNER', labelKu: 'ڕەتکراوە', labelAr: 'مرفوض', labelEn: 'Rejected' },
           { id: 'ARRIVED_AT_GATE', labelKu: 'گەیشتوو بە دەروازە', labelAr: 'وصل للبوابة', labelEn: 'Arrived at Gate' },
@@ -329,9 +335,9 @@ export const ProcurementModule: React.FC = () => {
             </p>
             <p className="text-xs text-slate-500">
               {getUIText(language, {
-                ku: 'داواکاری نوێ دروست بکە بۆ دەستپێکردنی زنجیرەی ٣ قۆناغی پەسەندکردن.',
-                ar: 'أنشئ طلباً جديداً لبدء سلسلة الاعتماد ثلاثية المراحل.',
-                en: 'Create a purchase requisition to initiate the 3-level approval workflow.'
+                ku: 'داواکاری نوێ دروست بکە بۆ دەستپێکردنی زنجیرەی ٤ قۆناغی (کۆگا ← دارایی ← پڕۆژە ← خاوەن).',
+                ar: 'أنشئ طلباً جديداً لبدء سلسلة الاعتماد الرباعية (المخزون ← المالية ← المشروع ← المالك).',
+                en: 'Create a purchase requisition to initiate the 4-tier workflow (Inventory → Finance → Project Management → Holding Owner).'
               })}
             </p>
           </div>

@@ -17,7 +17,7 @@ const parseAccessCodes = (raw: string | undefined): string[] =>
     .filter(Boolean);
 
 export const PORTAL_CONFIG = {
-  productName: 'SAS4ERP',
+  productName: 'Shaduman4Erp',
   productTagline: 'Enterprise Release & Download Portal',
   accessCodes: parseAccessCodes(env.VITE_ACCESS_CODES),
   latestReleaseUrl: env.VITE_LATEST_RELEASE_URL || '',

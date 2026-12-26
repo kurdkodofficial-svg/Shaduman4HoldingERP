@@ -50,7 +50,7 @@ import {
   openWhyChooseSAS4ERPPdfView,
   WHY_CHOOSE_POINTS,
   COMPARISON_MATRIX
-} from '../utils/whyChooseSAS4ERPGenerator';
+} from '../utils/whyChooseShaduman4ErpGenerator';
 
 interface UserManualModalProps {
   isOpen: boolean;
@@ -106,7 +106,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SAS_Holding_ERP_User_Manual_Trilingual_2026.docx`;
+      a.download = `Shaduman4Erp_ERP_User_Manual_Trilingual_2026.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -133,7 +133,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
     });
   };
 
-  // 3. Download "Why Choose SAS4ERP" Word docx
+  // 3. Download "Why Choose Shaduman4Erp" Word docx
   const handleDownloadWhyChooseWordDoc = async () => {
     try {
       setIsGeneratingWhyChooseWord(true);
@@ -146,7 +146,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Bo_Chi_Am_Systema_Bakarbenm_SAS4ERP_Differentiators.docx`;
+      a.download = `Bo_Chi_Am_Systema_Bakarbenm_Shaduman4Erp_Differentiators.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -155,7 +155,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
       showNotice(
         language === 'ku'
           ? 'فایلی وۆردی «بۆچی ئەم سیستەمە بەکاربێنم» بە سەرکەوتوویی دابەزێنرا!'
-          : '"Why Choose SAS4ERP" Word document (.docx) downloaded successfully!'
+          : '"Why Choose Shaduman4Erp" Word document (.docx) downloaded successfully!'
       );
     } catch (err) {
       console.error('Failed to generate Why Choose docx:', err);
@@ -164,7 +164,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
     }
   };
 
-  // 4. Open "Why Choose SAS4ERP" PDF view
+  // 4. Open "Why Choose Shaduman4Erp" PDF view
   const handlePrintWhyChoosePdf = () => {
     openWhyChooseSAS4ERPPdfView({
       includeKurdish: includeKu,
@@ -173,7 +173,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
     });
   };
 
-  // 5. Convert current SAS4ERP manual Word document to PDF preview
+  // 5. Convert current Shaduman4Erp manual Word document to PDF preview
   const handleConvertSystemManualDocxToPdf = async () => {
     try {
       setIsConverting(true);
@@ -183,7 +183,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
         includeEnglish: includeEn,
         includeArabic: includeAr
       });
-      await convertDocxToPdfView(docxBlob, 'SAS4ERP_User_Manual_Trilingual_21_Modules.docx');
+      await convertDocxToPdfView(docxBlob, 'Shaduman4Erp_User_Manual_Trilingual_21_Modules.docx');
       showNotice(
         language === 'ku'
           ? 'ڕێبەری وۆرد گۆڕدرا بۆ PDF و پەنجەرەی چاپکردن کرایەوە!'
@@ -196,7 +196,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
     }
   };
 
-  // 6. Convert "Why Choose SAS4ERP" Word document to PDF
+  // 6. Convert "Why Choose Shaduman4Erp" Word document to PDF
   const handleConvertWhyChooseDocxToPdf = async () => {
     try {
       setIsConverting(true);
@@ -206,11 +206,11 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
         includeEnglish: includeEn,
         includeArabic: includeAr
       });
-      await convertDocxToPdfView(docxBlob, 'Bo_Chi_Am_Systema_Bakarbenm_SAS4ERP.docx');
+      await convertDocxToPdfView(docxBlob, 'Bo_Chi_Am_Systema_Bakarbenm_Shaduman4Erp.docx');
       showNotice(
         language === 'ku'
           ? 'فایلی «بۆچی ئەم سیستەمە بەکاربێنم» لە Word گۆڕدرا بۆ PDF!'
-          : '"Why Choose SAS4ERP" Word document converted to PDF print view successfully!'
+          : '"Why Choose Shaduman4Erp" Word document converted to PDF print view successfully!'
       );
     } catch (err: any) {
       setConversionError(err?.message || 'Error converting dossier to PDF');
@@ -291,7 +291,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                     ? 'ناوەندی دۆکیومێنت، ڕێبەری کارپێکردن و گۆڕەری Word ⇄ PDF'
                     : language === 'ar'
                     ? 'مركز التوثيق، دليل الاستخدام ومحوّل Word ⇄ PDF'
-                    : 'SAS4ERP Documentation & Two-Way Word ⇄ PDF Studio'}
+                    : 'Shaduman4Erp Documentation & Two-Way Word ⇄ PDF Studio'}
                 </h3>
                 <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">
                   {language === 'ku' ? '٣ زمانی فەرمی' : 'Trilingual'}
@@ -300,7 +300,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
               <p className="text-xs text-slate-300 mt-0.5">
                 {language === 'ku'
                   ? 'ڕێبەری ٢١ بەشەکە، فایلی «بۆچی ئەم سیستەمە بەکاربێنم»، و گۆڕەری دوولایەنەی Word و PDF'
-                  : 'Complete 21-module operations guide, "Why Choose SAS4ERP" dossier, and two-way Word ⇄ PDF converter.'}
+                  : 'Complete 21-module operations guide, "Why Choose Shaduman4Erp" dossier, and two-way Word ⇄ PDF converter.'}
               </p>
             </div>
           </div>
@@ -339,7 +339,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
               <span>{language === 'ku' ? 'ڕێبەری کارپێکردن (٢١ بەش)' : 'User Manual (21 Modules)'}</span>
             </button>
 
-            {/* Tab 2: Why Choose SAS4ERP */}
+            {/* Tab 2: Why Choose Shaduman4Erp */}
             <button
               onClick={() => setActiveMainMode('why_choose')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
@@ -349,7 +349,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
               }`}
             >
               <Award className="w-4 h-4 text-amber-500" />
-              <span>{language === 'ku' ? 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکان)' : 'Why Choose SAS4ERP?'}</span>
+              <span>{language === 'ku' ? 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکان)' : 'Why Choose Shaduman4Erp?'}</span>
             </button>
 
             {/* Tab 3: Document Converter */}
@@ -367,7 +367,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 font-mono">
-            <span>SAS4ERP Enterprise v5.0</span>
+            <span>Shaduman4Erp Enterprise v5.0</span>
           </div>
         </div>
 
@@ -459,7 +459,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                 <div className="space-y-3.5 text-right font-kurdish" dir="rtl">
                   <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 flex items-center justify-between">
                     <div>
-                      <span className="font-extrabold text-sm block">بەشی کوردی: ڕێبەری فەرمی و دەستووری کارپێکردنی ٢١ بەشەکەی SAS4ERP</span>
+                      <span className="font-extrabold text-sm block">بەشی کوردی: ڕێبەری فەرمی و دەستووری کارپێکردنی ٢١ بەشەکەی Shaduman4Erp</span>
                       <span className="text-xs text-indigo-800">تەواوی شێوازی کارپێکردن، واژۆکان، مۆڵەتەکان، کۆگا و دەسەڵاتەکان.</span>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900 font-bold text-xs font-mono">
@@ -471,7 +471,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-blue-50 border-2 border-amber-300 text-slate-900 shadow-2xs space-y-2">
                     <h4 className="text-sm font-black text-amber-950 flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600" />
-                      <span>★ خاڵە جیاکارییە سەرەکییەکانی SAS4ERP لەگەڵ سیستەمەکانی تر:</span>
+                      <span>★ خاڵە جیاکارییە سەرەکییەکانی Shaduman4Erp لەگەڵ سیستەمەکانی تر:</span>
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                       <div className="bg-white/80 p-2.5 rounded-xl border border-amber-200">
@@ -686,7 +686,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                 <div className="space-y-3.5 text-right font-kurdish" dir="rtl">
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-center justify-between">
                     <div>
-                      <span className="font-extrabold text-sm block">القسم العربي: دليل التشغيل لكافة الـ ٢١ قسماً لمنظومة SAS4ERP</span>
+                      <span className="font-extrabold text-sm block">القسم العربي: دليل التشغيل لكافة الـ ٢١ قسماً لمنظومة Shaduman4Erp</span>
                       <span className="text-xs text-emerald-800">إرشادات كاملة لكافة العمليات وصلاحيات الأدوار والتشغيل الميداني والهندسي.</span>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 font-bold text-xs font-mono">
@@ -698,7 +698,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-blue-50 border-2 border-amber-300 text-slate-900 shadow-2xs space-y-2">
                     <h4 className="text-sm font-black text-amber-950 flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600" />
-                      <span>★ الخصائص الاستراتيجية الحصرية لمنظومة SAS4ERP مقارنة بالأنظمة الأخرى:</span>
+                      <span>★ الخصائص الاستراتيجية الحصرية لمنظومة Shaduman4Erp مقارنة بالأنظمة الأخرى:</span>
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                       <div className="bg-white/80 p-2.5 rounded-xl border border-amber-200">
@@ -815,7 +815,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
         )}
 
         {/* ========================================================= */}
-        {/* TAB 2: بۆچی ئەم سیستەمە بەکاربێنم؟ (WHY CHOOSE SAS4ERP)    */}
+        {/* TAB 2: بۆچی ئەم سیستەمە بەکاربێنم؟ (WHY CHOOSE Shaduman4Erp)    */}
         {/* ========================================================= */}
         {activeMainMode === 'why_choose' && (
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
@@ -829,14 +829,14 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   </span>
                   <h4 className="text-lg font-black tracking-wide">
                     {language === 'ku'
-                      ? 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی SAS4ERP)'
-                      : 'Why Choose SAS4ERP? — Strategic Differentiators Dossier'}
+                      ? 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی Shaduman4Erp)'
+                      : 'Why Choose Shaduman4Erp? — Strategic Differentiators Dossier'}
                   </h4>
                 </div>
                 <p className="text-xs text-amber-100 leading-relaxed">
                   {language === 'ku'
-                    ? 'ئەم پەڕگەیە بە وردی ڕوونی دەکاتەوە بۆچی SAS4ERP جیاوازە لە هەموو سیستەمەکانی تر: مۆدێلی بەکارهێنان بەبێ فرۆشتن، پاسەوانی ژیری دەستکرد، کارکردنی ئۆفلاین، و پاراستنی سەرمایەی هۆڵدینگ.'
-                    : 'A comprehensive briefing outlining why SAS4ERP leads enterprise ERPs: managed usage model, fraud prevention AI, offline resilience, and holding governance.'}
+                    ? 'ئەم پەڕگەیە بە وردی ڕوونی دەکاتەوە بۆچی Shaduman4Erp جیاوازە لە هەموو سیستەمەکانی تر: مۆدێلی بەکارهێنان بەبێ فرۆشتن، پاسەوانی ژیری دەستکرد، کارکردنی ئۆفلاین، و پاراستنی سەرمایەی هۆڵدینگ.'
+                    : 'A comprehensive briefing outlining why Shaduman4Erp leads enterprise ERPs: managed usage model, fraud prevention AI, offline resilience, and holding governance.'}
                 </p>
               </div>
 
@@ -932,14 +932,14 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>SAS4ERP Enterprise Advantage</span>
+                    <span>Shaduman4Erp Enterprise Advantage</span>
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* DIRECT SYSTEM COMPARISON TABLE (SAS4ERP vs SAP / Odoo / Oracle) */}
+            {/* DIRECT SYSTEM COMPARISON TABLE (Shaduman4Erp vs SAP / Odoo / Oracle) */}
             <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
                 <div className="flex items-center gap-2">
@@ -949,13 +949,13 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   <div>
                     <h5 className="font-black text-sm text-slate-900">
                       {language === 'ku'
-                        ? 'خشتەی بەراوردی فەرمی: SAS4ERP بەرامبەر سیستەمەکانی تر (SAP, Oracle, Odoo)'
-                        : 'Official Comparative Matrix: SAS4ERP vs Other ERPs (SAP, Oracle, Odoo)'}
+                        ? 'خشتەی بەراوردی فەرمی: Shaduman4Erp بەرامبەر سیستەمەکانی تر (SAP, Oracle, Odoo)'
+                        : 'Official Comparative Matrix: Shaduman4Erp vs Other ERPs (SAP, Oracle, Odoo)'}
                     </h5>
                     <p className="text-[11px] text-slate-500">
                       {language === 'ku'
-                        ? 'بۆچی کۆمپانیا و هۆڵدینگەکان SAS4ERP هەڵدەبژێرن لەباتی سیستەمە گرانبەها و ئاڵۆزەکانی دەرەوە؟'
-                        : 'Why enterprise holdings choose SAS4ERP over legacy and expensive Western solutions'}
+                        ? 'بۆچی کۆمپانیا و هۆڵدینگەکان Shaduman4Erp هەڵدەبژێرن لەباتی سیستەمە گرانبەها و ئاڵۆزەکانی دەرەوە؟'
+                        : 'Why enterprise holdings choose Shaduman4Erp over legacy and expensive Western solutions'}
                     </p>
                   </div>
                 </div>
@@ -972,7 +972,7 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                         {language === 'ku' ? 'تایبەتمەندی / بوار' : 'Feature / Dimension'}
                       </th>
                       <th className="p-3 font-extrabold bg-blue-600 text-white w-5/12 rounded-t-xl">
-                        ★ SAS4ERP Enterprise
+                        ★ Shaduman4Erp Enterprise
                       </th>
                       <th className="p-3 font-extrabold text-slate-500 w-1/3">
                         {language === 'ku' ? 'سیستەمەکانی تر (SAP / Odoo / Oracle)' : 'Other ERPs (SAP, Odoo, Oracle)'}

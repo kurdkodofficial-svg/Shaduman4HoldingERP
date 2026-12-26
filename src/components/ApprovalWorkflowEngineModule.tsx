@@ -2098,7 +2098,7 @@ export const ApprovalWorkflowEngineModule: React.FC = () => {
                 {getUIText(language, { en: 'Official Holding Digital Authorization Seal', ku: 'مۆری فەرمی ئەلیکترۆنی سەرۆکایەتی هۆلدینگ', ar: 'الختم والاعتماد الرقمي الرسمي لرئاسة المجموعة' })}
               </h3>
               <p className="text-xs text-slate-500 font-mono">
-                {holding.name || 'Holding Enterprise'} • SAS4ERP Platform
+                {holding.name || 'Holding Enterprise'} • Shaduman4Erp Platform
               </p>
             </div>
 

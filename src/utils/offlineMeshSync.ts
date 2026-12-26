@@ -1,5 +1,5 @@
 /**
- * SAS4ERP Offline Resilience & Holding Local Mesh Network Synchronization Engine
+ * Shaduman4Erp Offline Resilience & Holding Local Mesh Network Synchronization Engine
  * 
  * Enables Holding headquarters, industrial sites, and gate checkpoints to operate:
  * 1. Fully Offline with zero internet (Cache & IndexedDB/LocalStorage replication).
@@ -35,7 +35,7 @@ export interface QueuedOfflineMutation {
 }
 
 export interface MeshSyncPacket {
-  protocol: 'SAS4ERP-MESH-V1';
+  protocol: 'Shaduman4Erp-MESH-V1';
   packetId: string;
   exportTimestamp: string;
   sourceNode: {
@@ -310,7 +310,7 @@ class OfflineMeshSyncService {
   public generateExportPacket(extraContext?: any): MeshSyncPacket {
     const outbox = this.getOutbox();
     return {
-      protocol: 'SAS4ERP-MESH-V1',
+      protocol: 'Shaduman4Erp-MESH-V1',
       packetId: `pkt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       exportTimestamp: new Date().toISOString(),
       sourceNode: {
@@ -343,10 +343,10 @@ class OfflineMeshSyncService {
   public parseAndImportPacket(jsonStr: string): { success: boolean; messageKu: string; packet?: MeshSyncPacket } {
     try {
       const packet: MeshSyncPacket = JSON.parse(jsonStr);
-      if (packet.protocol !== 'SAS4ERP-MESH-V1') {
+      if (packet.protocol !== 'Shaduman4Erp-MESH-V1') {
         return {
           success: false,
-          messageKu: 'فۆرماتی فایلەکە نادروستە. پێویستە فایلی فەرمی SAS4ERP Mesh بێت.'
+          messageKu: 'فۆرماتی فایلەکە نادروستە. پێویستە فایلی فەرمی Shaduman4Erp Mesh بێت.'
         };
       }
 

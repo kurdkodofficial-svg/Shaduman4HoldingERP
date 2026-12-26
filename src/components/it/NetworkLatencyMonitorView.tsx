@@ -296,7 +296,7 @@ export const NetworkLatencyMonitorView: React.FC = () => {
         documentNumber: `NET-AUDIT-${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`,
         category: 'IT_INFRASTRUCTURE',
         contentSummary: language === 'ku'
-          ? `تێستی زیندووی تۆڕ بۆ ${sites.length} لقی هۆڵدینگ (نەجەف، هەڵەبجە، سلێمانی، دهۆک، زاخۆ و بەغدا). سەرجەم لقەکان بە پرۆتۆکۆڵی SAS-IP-ROAM-V2 پارێزراون.`
+          ? `تێستی زیندووی تۆڕ بۆ ${sites.length} لقی هۆڵدینگ (نەجەف، هەڵەبجە، سلێمانی، دهۆک، زاخۆ و بەغدا). سەرجەم لقەکان بە پرۆتۆکۆڵی S4E-IP-ROAM-V2 پارێزراون.`
           : `Network latency and IP roaming audit for ${sites.length} sites. All sites 100% resilient under CGNAT dynamic IP rotation.`
       });
     }
@@ -320,14 +320,14 @@ export const NetworkLatencyMonitorView: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 flex-wrap mb-1">
                 <span className="text-xs font-mono font-bold bg-indigo-500/30 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-400/30">
-                  SAS Telemetry Radar
+                  Shaduman4Erp Telemetry Radar
                 </span>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                   Dynamic IP Roaming Resilient: 100%
                 </span>
                 <span className="text-xs font-mono text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-full border border-slate-700">
-                  Protocol: SAS-IP-ROAM-V2
+                  Protocol: S4E-IP-ROAM-V2
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black text-white">
@@ -670,8 +670,8 @@ export const NetworkLatencyMonitorView: React.FC = () => {
               <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
               <span>
                 {language === 'ku'
-                  ? 'ئەم پڕۆژەیە لە ڕێگەی پرۆتۆکۆڵی SAS-IP-ROAM-V2 ڕاستەوخۆ بە سێرڤەری سەرەکی هۆڵدینگ دەبەسترێتەوە. تەنانەت ئەگەر ئایپی بگۆڕێت، ناسنامەی لاپتۆپەکە بە تۆکنی نهێنی پارێزراوە و هیچ پچڕانێک ڕوونادات.'
-                  : 'Protected by SAS-IP-ROAM-V2. Session identity is cryptographically preserved, surviving frequent dynamic IP changes.'}
+                  ? 'ئەم پڕۆژەیە لە ڕێگەی پرۆتۆکۆڵی S4E-IP-ROAM-V2 ڕاستەوخۆ بە سێرڤەری سەرەکی هۆڵدینگ دەبەسترێتەوە. تەنانەت ئەگەر ئایپی بگۆڕێت، ناسنامەی لاپتۆپەکە بە تۆکنی نهێنی پارێزراوە و هیچ پچڕانێک ڕوونادات.'
+                  : 'Protected by S4E-IP-ROAM-V2. Session identity is cryptographically preserved, surviving frequent dynamic IP changes.'}
               </span>
             </div>
           </div>

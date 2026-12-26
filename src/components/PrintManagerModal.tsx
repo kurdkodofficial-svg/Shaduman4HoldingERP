@@ -177,7 +177,7 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
       title: 'Consolidated Holding Sector Performance & Budget Review',
       titleKu: 'ڕاپۆرتی خەرجی و کارایی کەرتەکانی سەر بە هۆڵدینگ',
       titleAr: 'تقرير الأداء وميزانية القطاعات للمجموعة القابضة',
-      holdingName: holding.name || 'SAS Holding International',
+      holdingName: holding.name || 'Shaduman4Erp Holding',
       generatedBy: holding.chairmanName || 'Executive Operations Center',
       date: new Date().toLocaleDateString(),
       timeHorizon: 'Year-to-Date (YTD 2026)',
@@ -555,7 +555,7 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
                     paperFormat === '80MM' || paperFormat === '58MM' ? (
                       /* Thermal Slip Preview */
                       <div className="bg-white p-4 rounded-xl shadow-xs mx-auto max-w-[280px] font-mono text-[10px] space-y-2 border border-slate-200">
-                        <div className="text-center font-bold text-xs">SAS4ERP ENTERPRISE</div>
+                        <div className="text-center font-bold text-xs">Shaduman4Erp ENTERPRISE</div>
                         <div className="text-center text-[9px] border-b border-dashed border-slate-300 pb-2">
                           OFFICIAL REQUISITION RECEIPT<br />{selectedPO.poNumber}
                         </div>
@@ -573,7 +573,7 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
                       <div className="bg-white p-6 rounded-xl shadow-xs border border-slate-200 space-y-4 text-xs">
                         <div className="flex justify-between border-b pb-3 border-slate-800">
                           <div>
-                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">SAS4ERP HOLDING SYSTEM</span>
+                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Shaduman4Erp HOLDING SYSTEM</span>
                             <h3 className="font-extrabold text-base text-slate-900">{holding.name || 'Holding Enterprise Group'}</h3>
                             <span className="text-slate-500 text-[10px]">{selectedPO.companyId} • Central Requisition</span>
                           </div>
@@ -733,7 +733,7 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
                         const auditHtml = `
                           <html><head><title>Audit Trail</title><style>body{font-family:sans-serif;padding:20px;font-size:11px;} table{width:100%;border-collapse:collapse;} th,td{padding:6px;border-bottom:1px solid #ccc;text-align:left;}</style></head>
                           <body>
-                            <h2>SAS4ERP COMPLIANCE AUDIT LEDGER</h2>
+                            <h2>Shaduman4Erp COMPLIANCE AUDIT LEDGER</h2>
                             <table><thead><tr><th>Date</th><th>PO</th><th>Action</th><th>User</th><th>Role</th><th>Hash</th></tr></thead>
                             <tbody>${approvalAuditTrail.map(a => `<tr><td>${a.timestamp}</td><td>${a.poNumber}</td><td>${a.action}</td><td>${a.performedBy}</td><td>${a.performerRole}</td><td>${a.signatureHash || 'N/A'}</td></tr>`).join('')}</tbody>
                             </table>
@@ -1107,8 +1107,8 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>
               {language === 'ku'
-                ? 'بەڕێوەبەری چاپی SAS4ERP بەستراوە بە هەموو فەرمان و ڕاپۆرتەکانی ناو سیستم'
-                : 'SAS4ERP PrintManager connected to enterprise approvals & reporting pipeline'}
+                ? 'بەڕێوەبەری چاپی Shaduman4Erp بەستراوە بە هەموو فەرمان و ڕاپۆرتەکانی ناو سیستم'
+                : 'Shaduman4Erp PrintManager connected to enterprise approvals & reporting pipeline'}
             </span>
           </div>
 

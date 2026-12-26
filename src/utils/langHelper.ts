@@ -1,7 +1,7 @@
 import { Language } from '../types/erp';
 
 /**
- * Universal Language Resolver for SAS ERP
+ * Universal Language Resolver for Shaduman4Erp
  * Ensures 100% language purity:
  * - When UI is English ('en'), returns pristine English.
  * - When UI is Kurdish ('ku'), returns pristine Central Kurdish (Sorani).

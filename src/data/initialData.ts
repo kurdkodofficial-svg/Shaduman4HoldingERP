@@ -78,7 +78,7 @@ export const initialHolding: HoldingGroup = {
   totalRevenueUSD: 0,
   totalExpensesUSD: 0,
   isConfigured: false,
-  systemPlatformName: 'SAS',
+  systemPlatformName: 'Shaduman4Erp',
 };
 
 // Clean Template Companies - User can rename, add, delete, or bulk import
@@ -407,7 +407,7 @@ export const initialProjects: Project[] = [
 export const initialPurchaseOrders: PurchaseOrder[] = [
   {
     id: 'po-vtx-001',
-    poNumber: 'PO-SAS-VTX-001',
+    poNumber: 'PO-S4E-VTX-001',
     companyId: 'comp-4',
     projectId: 'proj-107',
     requestedBy: 'ئەندازیار عومەر فەتاح',
@@ -428,7 +428,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-vtx-002',
-    poNumber: 'PO-SAS-VTX-002',
+    poNumber: 'PO-S4E-VTX-002',
     companyId: 'comp-4',
     projectId: 'proj-107',
     requestedBy: 'ئەندازیار عومەر فەتاح',
@@ -449,7 +449,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-vtx-003',
-    poNumber: 'PO-SAS-VTX-003',
+    poNumber: 'PO-S4E-VTX-003',
     companyId: 'comp-4',
     projectId: 'proj-107',
     requestedBy: 'ئەندازیار عومەر فەتاح',
@@ -469,7 +469,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-vtx-004',
-    poNumber: 'PO-SAS-VTX-004',
+    poNumber: 'PO-S4E-VTX-004',
     companyId: 'comp-4',
     projectId: 'proj-107',
     requestedBy: 'ئەندازیار عومەر فەتاح',
@@ -489,7 +489,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-vtx-005',
-    poNumber: 'PO-SAS-VTX-005',
+    poNumber: 'PO-S4E-VTX-005',
     companyId: 'comp-4',
     projectId: 'proj-107',
     requestedBy: 'ئەندازیار عومەر فەتاح',
@@ -510,7 +510,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-njf-001',
-    poNumber: 'PO-SAS-NJF-001',
+    poNumber: 'PO-S4E-NJF-001',
     companyId: 'comp-5',
     projectId: 'proj-109',
     requestedBy: 'ئەندازیار عەباس جاسم',
@@ -532,7 +532,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-apex-006',
-    poNumber: 'PO-SAS-APX-006',
+    poNumber: 'PO-S4E-APX-006',
     companyId: 'comp-2',
     projectId: 'proj-103',
     requestedBy: 'ئەندازیار بڕوا سەردار',
@@ -553,7 +553,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-horizon-007',
-    poNumber: 'PO-SAS-HRZ-007',
+    poNumber: 'PO-S4E-HRZ-007',
     companyId: 'comp-3',
     projectId: 'proj-105',
     requestedBy: 'ئەندازیار سۆران عەلی',
@@ -574,7 +574,7 @@ export const initialPurchaseOrders: PurchaseOrder[] = [
   },
   {
     id: 'po-sc-008',
-    poNumber: 'PO-SAS-SC-008',
+    poNumber: 'PO-S4E-SC-008',
     companyId: 'comp-1',
     projectId: 'proj-101',
     requestedBy: 'ئەندازیار هاوکار کامەران',
@@ -1109,7 +1109,7 @@ export const PLATFORM_VENDOR_OWNER_PROFILE: UserProfile = {
   avatar: '🛡️',
   phone: '+964 750 000 0000',
   nativeLanguage: 'ku',
-  title: 'SAS4ERP Platform Creator & License Authority',
+  title: 'Shaduman4Erp Platform Creator & License Authority',
   isOwnerVerified: true,
 };
 

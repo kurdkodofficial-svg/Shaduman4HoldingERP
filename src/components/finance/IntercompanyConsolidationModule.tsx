@@ -219,7 +219,7 @@ export const IntercompanyConsolidationModule: React.FC = () => {
           </strong>
           <span>
             {getUIText(language, {
-              en: 'When Subsidiary A purchases $540,000 of steel from Subsidiary B, Side 1 posts a Cost/Payable voucher for Sub A, while Side 2 simultaneously posts a Revenue/Receivable voucher for Sub B. At the Holding HQ level, SAS4ERP subtracts $540,000 from both total revenue and total expenses so the holding owner sees the true net external performance.',
+              en: 'When Subsidiary A purchases $540,000 of steel from Subsidiary B, Side 1 posts a Cost/Payable voucher for Sub A, while Side 2 simultaneously posts a Revenue/Receivable voucher for Sub B. At the Holding HQ level, Shaduman4Erp subtracts $540,000 from both total revenue and total expenses so the holding owner sees the true net external performance.',
               ku: 'کاتێک کۆمپانیای (A) بڕی ٥٤٠،٠٠٠ دۆلار ئاسن لە کۆمپانیای (B) دەکڕێت، سیستەم بۆ (A) بە خەرجی تۆماری دەکات و دەستبەجێ بە شێوەی خۆکارانە بۆ (B) بە داهات تۆماری دەکات. لە چارتەکانی سەرەوەی هۆڵدینگدا ٥٤٠،٠٠٠ دۆلار لە هەردوو لا دادەشکێنرێت تا سەرمایەی خاوەن هۆڵدینگ دوو هێندە هەژمار نەکرێت.',
               ar: 'عندما تشتري شركة (أ) بضاعة من شركة (ب)، يسجل النظام نفقة للأولى وإيراداً للثانية فوراً. وفي لوحة مالك المجموعة، يتم استبعاد هذا المبلغ من الطرفين لمنع احتساب نفس رأس المال مرتين.'
             })}

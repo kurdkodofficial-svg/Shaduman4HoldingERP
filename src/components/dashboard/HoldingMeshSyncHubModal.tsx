@@ -645,7 +645,7 @@ export const HoldingMeshSyncHubModal: React.FC<HoldingMeshSyncHubModalProps> = (
               </h5>
               <ol className="list-decimal list-inside space-y-1.5 text-slate-300 leading-relaxed">
                 <li>{isRTL ? 'وایفای کۆمپیوتەرەکەت بکوژێنەرەوە یان وێبگەڕ بخەرە دۆخی Offline لە DevTools.' : 'Turn off your Wi-Fi or set browser to Offline in DevTools Network tab.'}</li>
-                <li>{isRTL ? 'پەڕەکە ڕیفریش بکە؛ دەبینیت سیستەم بە تەواوی و بە خێرایی دەکرێتەوە بەبێ هیچ کێشەیەک.' : 'Refresh the page; notice SAS4ERP loads instantly from the offline Service Worker cache.'}</li>
+                <li>{isRTL ? 'پەڕەکە ڕیفریش بکە؛ دەبینیت سیستەم بە تەواوی و بە خێرایی دەکرێتەوە بەبێ هیچ کێشەیەک.' : 'Refresh the page; notice Shaduman4Erp loads instantly from the offline Service Worker cache.'}</li>
                 <li>{isRTL ? 'فەرمانی کڕینێک پەسەند بکە یان تێبینی نوێ بنووسە؛ دەبینیت دەچێتە نۆرەی میشەوە.' : 'Approve a PO or add a note; it buffers in the Outbox without error.'}</li>
                 <li>{isRTL ? 'بە دووبارە بەستنەوەی شەپۆلی ناوخۆیی یان ئینتەرنێت، سەرجەم داتاکان بە یەک چرکە هاوکات دەبنەوە.' : 'Upon reconnecting, all changes broadcast and reconcile automatically.'}</li>
               </ol>

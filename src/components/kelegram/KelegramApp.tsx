@@ -53,11 +53,14 @@ import {
   CalendarClock,
   Wifi,
   WifiOff,
-  RefreshCw
+  RefreshCw,
+  Languages,
+  Loader2
 } from 'lucide-react';
 import { useERP } from '../../context/ERPContext';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, TrilingualResult } from '../../context/LanguageContext';
 import { useFirebase } from '../../context/FirebaseContext';
+import { SmartText } from '../translation/SmartText';
 import { getApiUrl } from '../../utils/apiConfig';
 import { isSupabaseConfigured } from '../../lib/supabaseClient';
 import {
@@ -210,7 +213,7 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
     startCallWithManager
   } = useERP();
 
-  const { language, isRtl } = useLanguage();
+  const { language, isRtl, translateToAllLanguages, setIsTranslationStudioOpen } = useLanguage();
   const {
     cloudProvider,
     firebaseUser,
@@ -260,6 +263,9 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
   const [activeFolder, setActiveFolder] = useState<KelegramFolder>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [inputText, setInputText] = useState<string>('');
+  const [draftTranslation, setDraftTranslation] = useState<TrilingualResult | null>(null);
+  const [isTranslatingDraft, setIsTranslatingDraft] = useState<boolean>(false);
+  const [draftTranslateError, setDraftTranslateError] = useState<string | null>(null);
   const [priority, setPriority] = useState<'NORMAL' | 'URGENT' | 'HOLDING_DIRECTIVE'>('NORMAL');
   const [replyingMessage, setReplyingMessage] = useState<KelegramMessage | null>(null);
   
@@ -802,6 +808,13 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
       senderAvatar: '👑',
       senderRole: currentUser.role,
       text: textToSend,
+      translations: draftTranslation
+        ? {
+            en: draftTranslation.en,
+            ku: draftTranslation.ku,
+            ar: draftTranslation.ar,
+          }
+        : undefined,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       status: 'sent',
       isOutgoing: true,
@@ -822,6 +835,8 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
 
     updateChatLastMessage(activeChatId, textToSend);
     setInputText('');
+    setDraftTranslation(null);
+    setDraftTranslateError(null);
     setReplyingMessage(null);
     playTelegramSound('send');
 
@@ -1568,7 +1583,7 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
           {/* Download Codebase ZIP */}
           <a
             href={getApiUrl('/api/export-codebase-zip')}
-            download="SAS4ERP-Full-Source-Code.zip"
+            download="Shaduman4Erp-Full-Source-Code.zip"
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer"
             title={language === 'ku' ? 'داگرتنی تەواوی کۆدەکانی سیستم بە فایلی ZIP' : 'Download Complete Codebase ZIP'}
           >
@@ -2213,9 +2228,13 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
 
                     {/* Text content */}
                     {msg.text && (
-                      <p className="text-xs leading-relaxed whitespace-pre-line font-medium break-words">
-                        {msg.text}
-                      </p>
+                      <div className="text-xs leading-relaxed whitespace-pre-line font-medium break-words">
+                        <SmartText
+                          text={msg.text}
+                          precomputedTranslations={msg.translations}
+                          context="Kelegram internal holding company messaging"
+                        />
+                      </div>
                     )}
 
                     {/* Telegram Interactive Bot Inline Buttons */}
@@ -2673,65 +2692,179 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
               </div>
             ) : (
               /* Input Form */
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-                {/* Hidden File Input */}
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
+              <div className="space-y-2">
+                {draftTranslateError && (
+                  <div className="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[11px] text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+                    <span className="truncate">{draftTranslateError}</span>
+                    <button
+                      type="button"
+                      onClick={() => setDraftTranslateError(null)}
+                      className="text-rose-500 hover:text-rose-700 cursor-pointer shrink-0"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
 
-                {/* Attach Button */}
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-2.5 rounded-2xl text-slate-500 hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
-                  title="Attach File or Document"
-                >
-                  <Paperclip className="w-5 h-5" />
-                </button>
+                {draftTranslation && (
+                  <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5" data-no-translate="true">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                        <Languages className="w-3 h-3 text-[#2AABEE]" />
+                        {language === 'ku'
+                          ? 'وەرگێڕانی خێرا بۆ هەر ٣ زمانەکە (کلیک بکە بۆ گۆڕینی دەقی نامە)'
+                          : language === 'ar'
+                            ? 'ترجمة فورية للغات الثلاث (اضغط لاستخدام النص)'
+                            : 'Instant 3-language preview (click any version to use)'}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setIsTranslationStudioOpen(true)}
+                          className="text-[10px] font-semibold text-[#2AABEE] hover:underline cursor-pointer"
+                        >
+                          {language === 'ku' ? 'ستۆدیۆ' : language === 'ar' ? 'الاستوديو' : 'Studio'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDraftTranslation(null)}
+                          className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                          title="Dismiss preview"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                      {(['en', 'ku', 'ar'] as const).map(code => (
+                        <button
+                          key={code}
+                          type="button"
+                          dir={code === 'en' ? 'ltr' : 'rtl'}
+                          onClick={() => setInputText(draftTranslation[code])}
+                          className="text-start p-2 rounded-xl bg-white dark:bg-slate-900 hover:border-[#2AABEE] border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+                        >
+                          <span className="text-[9px] font-mono font-bold text-slate-400 uppercase block mb-0.5">
+                            {code === 'en' ? 'EN · Primary' : code === 'ku' ? 'KU · کوردی' : 'AR · عربي'}
+                          </span>
+                          <span className="text-[11px] text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
+                            {draftTranslation[code]}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-                {/* Sticker / Emoji Panel Trigger */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSchedulePickerOpen(false);
-                    setIsEmojiPickerOpen(prev => !prev);
-                  }}
-                  className={`p-2.5 rounded-2xl transition cursor-pointer shrink-0 ${
-                    isEmojiPickerOpen
-                      ? 'bg-blue-500 text-white'
-                      : 'text-slate-500 hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                  title="Stickers & Reactions"
-                >
-                  <Smile className="w-5 h-5" />
-                </button>
-
-                {/* Text Input */}
-                <div className="flex-1 relative">
+                <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+                  {/* Hidden File Input */}
                   <input
-                    type="text"
-                    placeholder={
-                      language === 'ku'
-                        ? 'نامەیەک بنووسە لە کەڵەگرامدا...'
-                        : 'Write a message in Kelegram...'
-                    }
-                    value={inputText}
-                    onChange={e => setInputText(e.target.value)}
-                    className={`w-full text-xs font-medium rounded-2xl px-4 py-3 border focus:ring-2 focus:ring-[#2AABEE] focus:outline-none transition ${
-                      isDarkMode
-                        ? 'bg-slate-900 border-slate-700 text-slate-100 placeholder-slate-500'
-                        : 'bg-slate-100 border-slate-200 text-slate-900 placeholder-slate-400'
-                    }`}
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileUpload}
+                    className="hidden"
                   />
-                </div>
 
-                {/* Schedule Time-Picker Trigger */}
-                <button
-                  type="button"
-                  onClick={toggleSchedulePicker}
+                  {/* Attach Button */}
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="p-2.5 rounded-2xl text-slate-500 hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
+                    title="Attach File or Document"
+                  >
+                    <Paperclip className="w-5 h-5" />
+                  </button>
+
+                  {/* Sticker / Emoji Panel Trigger */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsSchedulePickerOpen(false);
+                      setIsEmojiPickerOpen(prev => !prev);
+                    }}
+                    className={`p-2.5 rounded-2xl transition cursor-pointer shrink-0 ${
+                      isEmojiPickerOpen
+                        ? 'bg-blue-500 text-white'
+                        : 'text-slate-500 hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                    title="Stickers & Reactions"
+                  >
+                    <Smile className="w-5 h-5" />
+                  </button>
+
+                  {/* Quick Smart Translate Input Button */}
+                  <button
+                    type="button"
+                    disabled={isTranslatingDraft}
+                    onClick={async () => {
+                      const trimmed = inputText.trim();
+                      if (!trimmed) {
+                        setIsTranslationStudioOpen(true);
+                        return;
+                      }
+                      setIsTranslatingDraft(true);
+                      setDraftTranslateError(null);
+                      const res = await translateToAllLanguages(
+                        trimmed,
+                        undefined,
+                        'Kelegram internal holding company messaging'
+                      );
+                      setIsTranslatingDraft(false);
+                      if (res.failed) {
+                        setDraftTranslateError(res.error || 'Translation request failed.');
+                        return;
+                      }
+                      setDraftTranslation(res);
+                    }}
+                    className={`p-2.5 rounded-2xl transition cursor-pointer shrink-0 ${
+                      draftTranslation
+                        ? 'bg-[#2AABEE]/15 text-[#2AABEE]'
+                        : 'text-slate-500 hover:text-[#2AABEE] hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                    title={
+                      language === 'ku'
+                        ? 'وەرگێڕانی نامە بۆ ئینگلیزی، کوردی و عەرەبی'
+                        : language === 'ar'
+                          ? 'ترجمة الرسالة إلى الإنجليزية والكردية والعربية'
+                          : 'Translate draft (EN / KU / AR) or open Translation Studio'
+                    }
+                    aria-label="Translate message"
+                  >
+                    {isTranslatingDraft ? (
+                      <Loader2 className="w-5 h-5 animate-spin text-[#2AABEE]" />
+                    ) : (
+                      <Languages className="w-5 h-5" />
+                    )}
+                  </button>
+
+                  {/* Text Input */}
+                  <div className="flex-1 relative">
+                    <input
+                      type="text"
+                      placeholder={
+                        language === 'ku'
+                          ? 'نامەیەک بنووسە لە کەڵەگرامدا...'
+                          : 'Write a message in Kelegram...'
+                      }
+                      value={inputText}
+                      onChange={e => {
+                        setInputText(e.target.value);
+                        if (draftTranslation && !e.target.value.trim()) {
+                          setDraftTranslation(null);
+                        }
+                      }}
+                      className={`w-full text-xs font-medium rounded-2xl px-4 py-3 border focus:ring-2 focus:ring-[#2AABEE] focus:outline-none transition ${
+                        isDarkMode
+                          ? 'bg-slate-900 border-slate-700 text-slate-100 placeholder-slate-500'
+                          : 'bg-slate-100 border-slate-200 text-slate-900 placeholder-slate-400'
+                      }`}
+                    />
+                  </div>
+
+                  {/* Schedule Time-Picker Trigger */}
+                  <button
+                    type="button"
+                    onClick={toggleSchedulePicker}
                   className={`p-2.5 rounded-2xl transition cursor-pointer shrink-0 ${
                     isSchedulePickerOpen
                       ? 'bg-[#2AABEE] text-white'
@@ -2771,6 +2904,7 @@ export const KelegramApp: React.FC<KelegramAppProps> = ({ isCompactMode = false,
                   </button>
                 )}
               </form>
+              </div>
             )}
           </div>
         </div>

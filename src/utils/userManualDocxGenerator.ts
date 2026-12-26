@@ -127,7 +127,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
       spacing: { after: 120, before: 200 },
       children: [
         new TextRun({
-          text: 'SAS HOLDING ENTERPRISE ERP SYSTEM',
+          text: 'SHADUMAN4ERP ENTERPRISE ERP SYSTEM',
           bold: true,
           size: 34,
           color: '1E3A8A'
@@ -183,7 +183,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
                 new Paragraph({
                   children: [
                     new TextRun({ text: 'سیستەم / System: ', bold: true }),
-                    new TextRun({ text: 'SAS4ERP Executive Enterprise Edition v5.0' })
+                    new TextRun({ text: 'Shaduman4Erp Executive Enterprise Edition v5.0' })
                   ]
                 })
               ]
@@ -264,13 +264,13 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
   if (includeKu) {
     createSectionHeader(
       'بەشی یەکەم: ڕێبەری گشتگیری بەکارهێنانی سیستەم بە زمانی کوردی',
-      'Kurdish Comprehensive Operations Guide — ڕوونکردنەوەی تەواوی ٢١ بەش و خاڵە جیاکارییەکانی سیستەمی SAS4ERP'
+      'Kurdish Comprehensive Operations Guide — ڕوونکردنەوەی تەواوی ٢١ بەش و خاڵە جیاکارییەکانی سیستەمی Shaduman4Erp'
     );
 
     // DEDICATED DIFFERENTIATORS SECTION (KURDISH)
-    createSubHeader('★ بەشی تایبەت: خاڵە جیاکارییەکانی سیستەمی SAS4ERP لەگەڵ سیستەمەکانی تر');
+    createSubHeader('★ بەشی تایبەت: خاڵە جیاکارییەکانی سیستەمی Shaduman4Erp لەگەڵ سیستەمەکانی تر');
     createParagraph(
-      'سیستەمی SAS4ERP بە چەندین تایبەتمەندی بێهاوتا لە سەرجەم سیستەمە کلاسیکی و نەریتیەکانی تر جیا دەکرێتەوە:'
+      'سیستەمی Shaduman4Erp بە چەندین تایبەتمەندی بێهاوتا لە سەرجەم سیستەمە کلاسیکی و نەریتیەکانی تر جیا دەکرێتەوە:'
     );
     createBullet('١. بەکارهێنانی ٣ زمانی هاوکات لەناو یەک سیستەمدا', 'هەر بەکارهێنەرێک دەتوانێت بە زمانی هەڵبژێردراوی خۆی دۆکیومێنتەکان و بەشەکان ببینێت: خاوەن هۆڵدینگ بە کوردی، ئەندازیارانی بیانی بە ئینگلیزی، و لقی کۆمپانیا عەرەبییەکان بە زمانی عەرەبی لەسەر هەمان داتابەیسی یەکگرتوو بەبێ کێشەی وەرگێڕان.');
     createBullet('٢. دروستبوونی خۆکارانەی بەشەکانی کۆمپانیا و پڕۆژە (Automated Provisioning)', 'لەگەڵ تۆمارکردنی هەر کۆمپانیا یان پڕۆژەیەک، سیستەمەکە خۆکارانە ٩ بەشی سەرەکی (ئەندازیاری، دارایی، کڕین، HSE، سەرچاوە مرۆییەکان و ئیقامە، QC، یاسایی، کۆگا، و ئۆپەراسیۆن) لەگەڵ کەمپی نیشتەجێبوونی بیانیەکان و پڕۆفایلی بەڕێوەبەری گشتی لەسەر خاڵی سفڕ بە پەیوەندی هۆڵدینگەوە دروست دەکات.');
@@ -282,7 +282,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     // 1
     createSubHeader('١. سیستەمی لایسنس، ماوەی تاقیکردنەوەی ١٤ ڕۆژ و قفڵی ئامێر (Hardware Lock)');
     createParagraph(
-      'سیستەمی کارگێڕی دامەزراوەیی SAS4ERP سەکۆیەکی پێشکەوتووی بەڕێوەبردنی هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە. سیستەمەکە پێویستی بە هیچ سێرڤەرێکی دەرەکی نییە بۆ دەستپێک و بە شێوازی خزمەتگوزاری بەکارهێنان پێشکەش دەکرێت.'
+      'سیستەمی کارگێڕی دامەزراوەیی Shaduman4Erp سەکۆیەکی پێشکەوتووی بەڕێوەبردنی هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە. سیستەمەکە پێویستی بە هیچ سێرڤەرێکی دەرەکی نییە بۆ دەستپێک و بە شێوازی خزمەتگوزاری بەکارهێنان پێشکەش دەکرێت.'
     );
     createBullet('ماوەی تاقیکردنەوەی ١٤ ڕۆژ (14-Day Free Trial)', 'هەر هۆڵدینگێک کاتێک سیستەمەکە دادەمەزرێنێت، بەخۆڕایی بۆ ماوەی ١٤ ڕۆژ دەتوانێت بە تەواوی تایبەتمەندییەکانەوە تاقیبکاتەوە بەبێ پێویستی بە کلیل.');
     createBullet('کۆدی چالاککردن و بەستنەوەی ئامێر (Hardware Lock)', 'خاوەنی سیستەم کۆدی چالاککردنی تایبەت (Activation License) دەدات بە هۆڵدینگ، و بە شێوەی پارێزراو بەستراوەتەوە بە ناسنامەی تەلاری ئامێرەکە (Hardware ID) بۆ ڕێگریکردن لە کۆپیکردن.');
@@ -319,7 +319,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     // 6
     createSubHeader('٦. سووڕی کڕین و زنجیرەی ڕەزامەندی سێقۆڵی (Procurement Requisition & 3-Tier Multi-Signature)');
     createParagraph(
-      'پڕۆسەی کڕین لە SAS4ERP بە سێ قۆناغ ئەنجام دەدرێت بۆ ڕێگریکردن لە فیڕۆدانی سەرمایە:'
+      'پڕۆسەی کڕین لە Shaduman4Erp بە سێ قۆناغ ئەنجام دەدرێت بۆ ڕێگریکردن لە فیڕۆدانی سەرمایە:'
     );
     createStep(1, 'تۆمارکردنی داواکاری لە مەیدان', 'ئەندازیار یان کارمەند ناوی کەرەستەکان، ژمارە، یەکە، نرخی خەمڵێنراو و هۆکاری کڕینەکە تۆمار دەکات.');
     createStep(2, 'پشکنین و پەسەندکردنی بەڕێوەبەری پڕۆژە و GM', 'بەڕێوەبەر پشکنینی بودجەی بەردەستی پڕۆژەکە دەکات، ئەگەر بودجە بەس بوو، پەسەندی کارگێڕی پێدەدات.');
@@ -409,7 +409,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     // 20
     createSubHeader('٢٠. کارکردن لە دۆخی بێ ئینتەرنێت و تۆڕی خۆجێیی (Offline-First PWA & Mesh Sync)');
     createParagraph(
-      'سیستەمی SAS4ERP پێویستی بە بەردەوامی ئینتەرنێت نییە. ئەگەر لە پڕۆژەیەکدا هێڵ پچڕا، سیستەم بە تەواوی لەسەر ئامێرەکە کار دەکات، و بە هاتنەوەی هێڵ داتاکان ئۆتۆماتیک لەگەڵ ناوەندی هۆڵدینگ سینک دەبنەوە.'
+      'سیستەمی Shaduman4Erp پێویستی بە بەردەوامی ئینتەرنێت نییە. ئەگەر لە پڕۆژەیەکدا هێڵ پچڕا، سیستەم بە تەواوی لەسەر ئامێرەکە کار دەکات، و بە هاتنەوەی هێڵ داتاکان ئۆتۆماتیک لەگەڵ ناوەندی هۆڵدینگ سینک دەبنەوە.'
     );
 
     // 21
@@ -431,9 +431,9 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     );
 
     // DEDICATED DIFFERENTIATORS SECTION (ENGLISH)
-    createSubHeader('★ Special Section: Strategic Differentiators of SAS4ERP vs Legacy Systems');
+    createSubHeader('★ Special Section: Strategic Differentiators of Shaduman4Erp vs Legacy Systems');
     createParagraph(
-      'SAS4ERP distinguishes itself from legacy ERPs (SAP, Oracle, Odoo) through purpose-built industrial holding innovations:'
+      'Shaduman4Erp distinguishes itself from legacy ERPs (SAP, Oracle, Odoo) through purpose-built industrial holding innovations:'
     );
     createBullet('1. Simultaneous Native Trilingual Operation', 'Every user interacts in their preferred language simultaneously (Kurdish Sorani, English, Arabic) without separate instances or manual translation.');
     createBullet('2. Instant Automated Entity Provisioning', 'Creating any subsidiary company or field project automatically provisions 9 operational departments, accommodation camp compounds, and executive GM profiles with 0-second setup.');
@@ -444,7 +444,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
 
     createSubHeader('1. Executive Architecture, Licensing & 14-Day Free Trial');
     createParagraph(
-      'The SAS4ERP suite is an executive enterprise governance platform designed for multi-tier industrial holdings. It centralizes subsidiary oversight, national strategic projects, capital expenditure controls, and field operations.'
+      'The Shaduman4Erp suite is an executive enterprise governance platform designed for multi-tier industrial holdings. It centralizes subsidiary oversight, national strategic projects, capital expenditure controls, and field operations.'
     );
     createBullet('14-Day Unrestricted Free Trial', 'New corporate installations execute unrestricted for 14 days, providing full access to all 21 modules before license enforcement.');
     createBullet('Cryptographic Activation License & Hardware Lock', 'Production licenses are paired cryptographically with the host machine hardware identity to prevent unauthorized copying.');
@@ -567,9 +567,9 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     );
 
     // DEDICATED DIFFERENTIATORS SECTION (ARABIC)
-    createSubHeader('★ قسم خاص: الخصائص الاستراتيجية الحصرية لمنظومة SAS4ERP مقارنة بالأنظمة الأخرى');
+    createSubHeader('★ قسم خاص: الخصائص الاستراتيجية الحصرية لمنظومة Shaduman4Erp مقارنة بالأنظمة الأخرى');
     createParagraph(
-      'تتميز منظومة SAS4ERP عن الأنظمة التقليدية (مثل SAP و Oracle و Odoo) بمجموعة من الحلول الميدانية الاستثنائية المصممة خصيصاً للهولدينغ والمجموعات الاستثمارية:'
+      'تتميز منظومة Shaduman4Erp عن الأنظمة التقليدية (مثل SAP و Oracle و Odoo) بمجموعة من الحلول الميدانية الاستثنائية المصممة خصيصاً للهولدينغ والمجموعات الاستثمارية:'
     );
     createBullet('١. تشغيل ثلاث لغات متزامنة في نظام واحد (Native Trilingual)', 'يتيح لكل مستخدم في المنظومة اختيار لغته المفضلة بحرية تامة: مالك الهولدينغ بالكردية، المهندسون الأجانب بالإنجليزية، والشركاء بالعربية على نفس السجلات الموحدة في نفس اللحظة دون الحاجة لبرامج إضافية.');
     createBullet('٢. التوليد التلقائي لـ ٩ أقسام وسكن العمال لأي شركة أو مشروع جديد', 'بمجرد تسجيل اسم أي شركة أو مشروع، تنشئ المنظومة آلياً وبشكل فوري ٩ أقسام تخصصية كاملة، وسكن عمال مجهز، وملف المدير العام دون أي إعدادات يدوية معقدة.');
@@ -580,7 +580,7 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
 
     createSubHeader('١. الهيكلية العامة للمنظومة، نظام الترخيص، وفترة التجربة المجانية');
     createParagraph(
-      'منظومة SAS4ERP هي منصة سحابية وهجينة متطورة لإدارة المجموعات الاستثمارية والهولدينغ الصناعي. تجمع بين الرقابة المركزية للمقر الرئيسي والتشغيل الميداني للمشاريع.'
+      'منظومة Shaduman4Erp هي منصة سحابية وهجينة متطورة لإدارة المجموعات الاستثمارية والهولدينغ الصناعي. تجمع بين الرقابة المركزية للمقر الرئيسي والتشغيل الميداني للمشاريع.'
     );
     createBullet('فترة التجربة المجانية لمدة ١٤ يوماً', 'يمكن لأي مجموعة تشغيل النظام بكافة ميزاته لمدة ١٤ يوماً مجاناً دون الحاجة المباشرة إلى مفتاح التفعيل.');
     createBullet('مفتاح التفعيل وقفل العتاد (Hardware Lock)', 'يتم تفعيل النظام بواسطة مفتاح رقمي مشفر يرتبط بهوية الجهاز لضمان أمان البيانات ومنع التكرار.');

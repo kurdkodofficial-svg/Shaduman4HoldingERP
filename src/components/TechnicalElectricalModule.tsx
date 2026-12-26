@@ -31,7 +31,7 @@ export const TechnicalElectricalModule: React.FC = () => {
       equipmentType,
       companyId: companies[0]?.id || 'comp-1',
       projectId: 'proj-101',
-      serialNumber: `EQ-SAS-${Math.floor(1000 + Math.random() * 9000)}`,
+      serialNumber: `EQ-S4E-${Math.floor(1000 + Math.random() * 9000)}`,
       status: 'OPERATIONAL',
       runningHours: Number(runningHours),
       fuelLevelPercent: Number(fuelLevel),

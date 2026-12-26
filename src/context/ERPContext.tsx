@@ -509,42 +509,29 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        parsed.systemPlatformName = 'SAS';
-        // Cleanse any legacy/mock names from local storage
-        if (
-          parsed.chairmanName &&
-          (parsed.chairmanName.includes('سۆران') ||
-            parsed.chairmanName.toLowerCase().includes('soran') ||
-            parsed.chairmanName.includes('عبدالرحمن') ||
-            parsed.chairmanName.toLowerCase().includes('abdulrahman'))
-        ) {
-          parsed.chairmanName = '';
-        }
+        parsed.systemPlatformName =
+          parsed.systemPlatformName && parsed.systemPlatformName.trim() !== 'SAS' && parsed.systemPlatformName.trim() !== 'Shaduman4Erp'
+            ? parsed.systemPlatformName
+            : 'Shaduman4Erp';
 
-        // Cleanse holding name if it was set to SAS Holding, SAS Holding International, etc.
+        // Cleanse only stale placeholder default SAS names while preserving any user-entered custom names
         if (
           parsed.name &&
-          (parsed.name.toLowerCase().includes('sas holding') ||
-            parsed.name.toLowerCase().includes('holding international') ||
-            parsed.name.toLowerCase().includes('sas international') ||
-            parsed.name.trim() === 'SAS' ||
-            parsed.name.trim() === 'SAS Holding')
+          ['sas', 'sas erp', 'sas4erp', 'sas holding', 'sas holding international', 'holding international'].includes(
+            parsed.name.trim().toLowerCase()
+          )
         ) {
           parsed.name = '';
         }
         if (
           parsed.nameKu &&
-          (parsed.nameKu.toLowerCase().includes('sas holding') ||
-            parsed.nameKu.includes('ساس') ||
-            parsed.nameKu.includes('SAS'))
+          ['sas', 'sas erp', 'sas4erp', 'ساس', 'Shaduman4Erp'].includes(parsed.nameKu.trim().toLowerCase())
         ) {
           parsed.nameKu = '';
         }
         if (
           parsed.nameAr &&
-          (parsed.nameAr.toLowerCase().includes('sas holding') ||
-            parsed.nameAr.includes('ساس') ||
-            parsed.nameAr.includes('SAS'))
+          ['sas', 'sas erp', 'sas4erp', 'ساس', 'Shaduman4Erp'].includes(parsed.nameAr.trim().toLowerCase())
         ) {
           parsed.nameAr = '';
         }
@@ -835,7 +822,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Ensure built-in standard procurement rule reflects 3-tier chain: Department -> Company Manager -> Holding Owner
+          // Ensure built-in standard procurement rule reflects 4-tier chain: Inventory -> Finance -> Project Management -> Holding Owner
           const updatedStd = defaultWorkflowRules[0];
           return parsed.map((r: ApprovalChainRule) =>
             r.id === 'rule-std-procurement' ? updatedStd : r
@@ -950,9 +937,15 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         stockUpdatedOnReceive: po.status === 'INSPECTED_AND_STORED' || po.status === 'ARRIVED_AT_GATE'
       };
 
-      const needs3TierUpgrade = !po.workflowState || (po.workflowState.chainRuleId === 'rule-std-procurement' && po.workflowState.steps.length > 3 && po.status === 'PENDING_OWNER_APPROVAL');
+      const expectedRoles = ['WAREHOUSE_OFFICER', 'FINANCE_HEAD', 'PROJECT_MANAGER', 'HOLDING_OWNER'];
+      const currentRoles = po.workflowState?.steps?.map(s => s.role) || [];
+      const has4TierSequence =
+        currentRoles.length === 4 && expectedRoles.every((r, idx) => currentRoles[idx] === r);
+      const needs4TierUpgrade =
+        !po.workflowState ||
+        (po.workflowState.chainRuleId === 'rule-std-procurement' && !has4TierSequence && po.status === 'PENDING_OWNER_APPROVAL');
 
-      if (needs3TierUpgrade) {
+      if (needs4TierUpgrade) {
         const stdRule = defaultWorkflowRules[0];
         const wf = generateInitialWorkflowState(
           stdRule,
@@ -970,12 +963,16 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             status: 'APPROVED',
             approverName: s.role === 'HOLDING_OWNER'
               ? 'خاوەنی هۆلدینگ (Holding Owner)'
-              : s.role === 'GENERAL_MANAGER'
-                ? (compMatch?.generalManager || 'Company Manager')
-                : deptInfo.departmentName,
+              : s.role === 'WAREHOUSE_OFFICER'
+                ? 'Inventory Officer'
+                : s.role === 'FINANCE_HEAD'
+                  ? 'Finance Head'
+                  : s.role === 'PROJECT_MANAGER'
+                    ? 'Project Manager'
+                    : (compMatch?.generalManager || deptInfo.departmentName),
             actionDate: po.createdDate,
-            comments: 'Multi-level consent verified in ledger',
-            signatureHash: `SIG-SAS-${s.role.substring(0, 3)}-VERIFIED`
+            comments: '4-tier consent verified in ledger',
+            signatureHash: `SIG-S4E-${s.role.substring(0, 3)}-VERIFIED`
           }));
           wf.finalDecision = 'APPROVED';
           wf.finalDecisionAt = po.createdDate;
@@ -983,7 +980,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           wf.finalDecision = 'REJECTED';
           wf.finalDecisionAt = po.createdDate;
         } else {
-          // Ensure pending orders begin at Level 1 (Relevant Department) so full 3-tier flow is enforced
+          // Ensure pending orders begin at Level 1 (Inventory) so full 4-tier flow is enforced
           wf.currentStepNumber = 1;
         }
 
@@ -2047,7 +2044,8 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const updated = {
         ...prev,
         ...data,
-        systemPlatformName: 'SAS',
+        systemPlatformName:
+          (data.systemPlatformName ?? prev.systemPlatformName ?? 'Shaduman4Erp').trim() || 'Shaduman4Erp',
       };
       if (data.chairmanName !== undefined) {
         const trimmed = data.chairmanName.trim();
@@ -2281,7 +2279,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       title: `New Subsidiary Connected: ${fullComp.name}`,
       titleKu: `کۆمپانیای نوێ بەستراوە بە هۆلدینگ: ${fullComp.nameKu || fullComp.name}`,
       titleAr: `تم ربط شركة جديدة بالمجموعة: ${fullComp.nameAr || fullComp.name}`,
-      message: `Company ${fullComp.code} successfully registered and connected to SAS4ERP Holding with live departmental reporting.`,
+      message: `Company ${fullComp.code} successfully registered and connected to Shaduman4Erp Holding with live departmental reporting.`,
       type: 'OWNER_APPROVAL_REQUIRED',
     });
   };
@@ -2826,7 +2824,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               approvedAt: new Date().toLocaleString(),
               decision: 'APPROVED' as const,
               comments: finalComment,
-              signatureHash: updatedWorkflow.steps.find(s => s.role === 'HOLDING_OWNER')?.signatureHash || `SIG-SAS-${Math.random().toString(36).substring(2, 9).toUpperCase()}`,
+              signatureHash: updatedWorkflow.steps.find(s => s.role === 'HOLDING_OWNER')?.signatureHash || `SIG-S4E-${Math.random().toString(36).substring(2, 9).toUpperCase()}`,
               signatureImage: appliedSig,
               sealStampImage: appliedSeal,
               signerRole: performerRole
@@ -2835,7 +2833,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               approvedAt: new Date().toLocaleString(),
               decision: 'REJECTED' as const,
               comments: finalComment,
-              signatureHash: `REJ-SAS-${Math.random().toString(36).substring(2, 9).toUpperCase()}`
+              signatureHash: `REJ-S4E-${Math.random().toString(36).substring(2, 9).toUpperCase()}`
             } : p.holdingApproval
           };
         }
@@ -2869,7 +2867,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         accountName: `Accounts Payable & Committed Procurement (${targetPO.poNumber})`,
         debitUSD: targetPO.totalAmountUSD,
         creditUSD: 0,
-        description: `Approved Purchase Commitment (${targetPO.departmentName || 'Company Dept'} -> Company Manager -> Holding Owner): ${targetPO.purpose} - Supplier: ${targetPO.supplierName}`,
+        description: `Approved Purchase Commitment (Inventory -> Finance -> Project Management -> Holding Owner): ${targetPO.purpose} - Supplier: ${targetPO.supplierName}`,
         sourceModule: 'WORKFLOW_ENGINE_AUTO',
         referencePoId: targetPO.id,
         postedBy: `${currentUser.name} (Holding Owner Final Consent)`
@@ -2882,11 +2880,11 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch {}
 
       addNotification({
-        title: `PO ${targetPO.poNumber} Finalized — Inventory & Finance Unlocked`,
-        titleKu: `✅ داواکاری ${targetPO.poNumber} بە تەواوی پەسەندکرا — کۆگا و دارایی کرانەوە`,
-        titleAr: `✅ تم اعتماد أمر الشراء ${targetPO.poNumber} نهائياً — المخزون والمالية مفعلان`,
-        message: `Department, Company Manager, and Holding Owner consents complete ($${targetPO.totalAmountUSD.toLocaleString()}). Treasury disbursement & Warehouse receiving unlocked.`,
-        messageKu: `هەر سێ قۆناغی پەسەندکردن (بەشی کۆمپانیا، بەڕێوەبەری کۆمپانیا، خاوەنی هۆڵدینگ) تەواو بوون. کۆگا و دارایی ئامادەن بۆ جێبەجێکردن.`,
+        title: `PO ${targetPO.poNumber} Finalized — Execution Unlocked`,
+        titleKu: `✅ داواکاری ${targetPO.poNumber} بە تەواوی پەسەندکرا — جێبەجێکردن کرایەوە`,
+        titleAr: `✅ تم اعتماد أمر الشراء ${targetPO.poNumber} نهائياً — تم فتح التنفيذ`,
+        message: `Inventory, Finance, Project Management, and Holding Owner approvals complete ($${targetPO.totalAmountUSD.toLocaleString()}). Treasury disbursement & Warehouse receiving unlocked.`,
+        messageKu: `هەر چوار قۆناغی پەسەندکردن (کۆگا، دارایی، بەڕێوەبردنی پڕۆژە، خاوەنی هۆڵدینگ) تەواو بوون. کۆگا و دارایی ئامادەن بۆ جێبەجێکردن.`,
         type: 'OWNER_APPROVAL_REQUIRED',
         relatedId: targetPO.id,
       });
@@ -2903,7 +2901,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       addNotification({
         title: `Warehouse Inward Cleared: ${targetPO.poNumber}`,
         titleKu: `📦 کۆگا: وەرگرتنی ${targetPO.poNumber} ڕێگەپێدرا`,
-        message: `All 3 approval tiers complete. Cargo cleared for physical gate scan and inventory shelving.`,
+        message: `All 4 approval tiers complete. Cargo cleared for physical gate scan and inventory shelving.`,
         type: 'GATE_ALERT',
         relatedId: targetPO.id,
         targetRole: 'WAREHOUSE_OFFICER',
@@ -2946,7 +2944,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const submitPurchaseRequest = (poData: Omit<PurchaseOrder, 'id' | 'poNumber' | 'createdDate' | 'status'> & { transactionType?: TransactionType }) => {
-    const poNumber = `PO-SAS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const poNumber = `PO-S4E-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const txType: TransactionType = poData.transactionType || 'PURCHASE_ORDER';
     const comp = companies.find(c => c.id === poData.companyId);
     const proj = projects.find(p => p.id === poData.projectId);
@@ -3052,36 +3050,36 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     }
 
-    // 1. Level 1 Alert -> Relevant Company Department
+    // 1. Level 1 Alert -> Inventory / Warehouse Officer
     addNotification({
-      title: `Tier 1 Consent Required (${deptInfo.departmentName}): ${poNumber}`,
-      titleKu: `🏛️ قۆناغی ١ (${deptInfo.departmentNameKu}): پەسەندکردنی داواکاری ${poNumber}`,
-      titleAr: `🏛️ المستوى ١ (${deptInfo.departmentNameAr}): اعتماد طلب الشراء ${poNumber}`,
-      message: `${poData.requestedBy} requested $${poData.totalAmountUSD.toLocaleString()} for ${poData.purpose}. Inventory pre-check: ${inventorySync.preCheckSummary}.`,
-      messageKu: `داواکاری نوێی کڕین بە بڕی $${poData.totalAmountUSD.toLocaleString()} پێویستی بە ڕەزامەندی سەرەتایی بەش هەیە پێش ناردن بۆ بەڕێوەبەری کۆمپانیا.`,
-      type: 'OWNER_APPROVAL_REQUIRED',
-      relatedId: newPO.id,
-      targetRole: 'DEPARTMENT_HEAD',
-    });
-
-    // 2. Inventory Pre-Check Alert -> Warehouse Officer
-    addNotification({
-      title: `Inventory Stock Linked (${preCheckStatus}): ${poNumber}`,
-      titleKu: `📦 کۆگا: پشکنینی خۆکار بۆ داواکاری ${poNumber}`,
-      message: `${inventorySync.preCheckSummary}. Receiving stays locked until Department, Company Manager & Holding Owner approve.`,
+      title: `Tier 1 Inventory Verification Required: ${poNumber}`,
+      titleKu: `📦 قۆناغی ١ (کۆگا): پشکنینی بەردەستبوونی کاڵا بۆ ${poNumber}`,
+      titleAr: `📦 المستوى ١ (المخزون): مطلوب فحص توفر الأصناف لطلب ${poNumber}`,
+      message: `${poData.requestedBy} requested $${poData.totalAmountUSD.toLocaleString()} for ${poData.purpose}. ${inventorySync.preCheckSummary}. Routed to Inventory -> Finance -> Project Management -> Holding Owner.`,
+      messageKu: `داواکاری نوێی کڕین بە بڕی $${poData.totalAmountUSD.toLocaleString()} پێویستی بە پشکنینی کۆگا هەیە پێش ناردن بۆ دارایی و بەڕێوەبردنی پڕۆژە و خاوەنی هۆڵدینگ.`,
       type: 'GATE_ALERT',
       relatedId: newPO.id,
       targetRole: 'WAREHOUSE_OFFICER',
     });
 
-    // 3. Finance Budget Encumbrance Alert -> Finance Head
+    // 2. Finance Budget Encumbrance Notice -> Finance Head (queued after Inventory)
     addNotification({
       title: `Finance Encumbrance Held (${encumbranceRef}): ${poNumber}`,
       titleKu: `💰 دارایی: ڕاگرتنی بودجەی کاتی (${encumbranceRef}) بۆ ${poNumber}`,
-      message: `$${poData.totalAmountUSD.toLocaleString()} flagged (${withinBudget ? 'Within Budget' : 'Over Budget Variance'}). Disbursal remains strictly frozen pending 3-level consent.`,
+      message: `$${poData.totalAmountUSD.toLocaleString()} reserved (${withinBudget ? 'Within Budget' : 'Over Budget Variance'}). Queued as Tier 2 after Inventory verification.`,
       type: 'BUDGET_THRESHOLD_ALERT',
       relatedId: newPO.id,
       targetRole: 'FINANCE_HEAD',
+    });
+
+    // 3. Project Management Queue Notice -> Project Manager (queued after Finance)
+    addNotification({
+      title: `Project Management Review Queued (Tier 3): ${poNumber}`,
+      titleKu: `📋 بەڕێوەبردنی پڕۆژە: داواکاری ${poNumber} لە ڕیزدایە (قۆناغی ٣)`,
+      message: `Sub-company purchase request ($${poData.totalAmountUSD.toLocaleString()}) awaits Inventory & Finance clearance before Project Management approval and final Holding Owner sign-off.`,
+      type: 'PROJECT_ALERT',
+      relatedId: newPO.id,
+      targetRole: 'PROJECT_MANAGER',
     });
   };
 
@@ -3389,7 +3387,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         description: `خۆکارانە لە پارەی پڕۆژەی (${targetProjName}) کەمکرایەوە و بۆ بەشی کڕین زیادکرا بەهۆی وەرگرتنی کەلوپەل بۆ پڕۆژە (PO: ${targetPO.poNumber}) پێش خەرجکردنی دارایی.`,
         sourceModule: 'WORKFLOW_ENGINE_AUTO',
         referencePoId: targetPO.id,
-        postedBy: 'SAS4ERP Project-to-Procurement Auto Escrow Engine'
+        postedBy: 'Shaduman4Erp Project-to-Procurement Auto Escrow Engine'
       };
       setFinanceLedgers(prev => [escrowLedgerEntry, ...prev]);
 
@@ -3948,7 +3946,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         description: `خۆکارانە لە پارەی پڕۆژەی (${targetProjName}) کەمکرایەوە و بۆ بەشی کڕین زیادکرا بەهۆی گەیشتنی کەلوپەل بۆ پڕۆژە (PO: ${po.poNumber}) پێش خەرجکردنی دارایی.`,
         sourceModule: 'WORKFLOW_ENGINE_AUTO',
         referencePoId: po.id,
-        postedBy: 'SAS4ERP Project-to-Procurement Auto Escrow Engine'
+        postedBy: 'Shaduman4Erp Project-to-Procurement Auto Escrow Engine'
       };
       setFinanceLedgers(prev => [escrowLedgerEntry, ...prev]);
 
@@ -4042,7 +4040,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       description: `Automated Journal Entry on Gate Barcode Scan for ${po.poNumber} (${po.items.length} items arrived at site)`,
       sourceModule: 'GATE_SCAN_AUTO',
       referencePoId: po.id,
-      postedBy: 'SAS4ERP Gate-to-Finance Automated Engine',
+      postedBy: 'Shaduman4Erp Gate-to-Finance Automated Engine',
     };
     setFinanceLedgers(prev => {
       const updated = [autoFinanceEntry, ...prev];
@@ -4342,7 +4340,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const addCorrespondence = (letter: Omit<CorrespondenceLetter, 'id' | 'letterNumber'>) => {
     const isProject = !!letter.projectId && letter.projectId !== 'ALL';
-    const letterNumber = `SAS-${letter.type === 'OUTBOUND' ? 'OUT' : 'IN'}/2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const letterNumber = `S4E-${letter.type === 'OUTBOUND' ? 'OUT' : 'IN'}/2026-${Math.floor(1000 + Math.random() * 9000)}`;
     
     // Strict Workflow Rule: If letter originates from a project, it MUST start at PENDING_PM_APPROVAL and is BLOCKED from holding!
     const initialStage: LetterApprovalStage = letter.approvalStage || (isProject ? 'PENDING_PM_APPROVAL' : 'PENDING_GM_APPROVAL');
@@ -4632,6 +4630,18 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setProjectReports([]);
     setAnomalyAlerts([]);
     setGeneralManagers([]);
+    setWarehouseItems([]);
+    setCamps([]);
+    setHseLogs([]);
+    setTechnicalEquipments([]);
+    setCorrespondence([]);
+    setDispatchShipments([]);
+    setVirtualMeetings([]);
+    setItAssets([]);
+    setIntercompanyInvoices([]);
+    setDirectMessages([]);
+    setSelectedCompanyId('ALL');
+    setSelectedProjectId('ALL');
     setHolding(prev => ({
       ...prev,
       totalCompanies: 0,
@@ -4641,20 +4651,34 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       totalRevenueUSD: 0,
       totalExpensesUSD: 0,
     }));
-    try {
-      localStorage.setItem('sas4erp_companies', JSON.stringify([]));
-      localStorage.setItem('sas4erp_projects', JSON.stringify([]));
-      localStorage.setItem('sas4erp_pos', JSON.stringify([]));
-      localStorage.setItem('sas4erp_gate_logs', JSON.stringify([]));
-      localStorage.setItem('sas4erp_foreign_workers', JSON.stringify([]));
-      localStorage.setItem('sas4erp_employees', JSON.stringify([]));
-      localStorage.setItem('sas4erp_finance_ledgers', JSON.stringify([]));
-      localStorage.setItem('sas4erp_general_managers', JSON.stringify([]));
-    } catch (_) {}
+    const keysToClear = [
+      'sas4erp_companies',
+      'sas4erp_projects',
+      'sas4erp_pos',
+      'sas4erp_gate_logs',
+      'sas4erp_foreign_workers',
+      'sas4erp_employees',
+      'sas4erp_finance_ledgers',
+      'sas4erp_general_managers',
+      'sas4erp_project_reports',
+      'sas4erp_camps',
+      'sas4erp_hse_logs',
+      'sas4erp_technical_equipments',
+      'sas4erp_correspondence',
+      'sas4erp_warehouse_items',
+      'sas4erp_virtual_meetings',
+      'sas4erp_dispatch_shipments',
+      'sas4erp_it_assets',
+      'sas4erp_intercompany_invoices',
+      'sas4erp_direct_messages',
+    ];
+    for (const key of keysToClear) {
+      safeWriteStorage(key, []);
+    }
 
     addNotification({
-      titleKu: 'تەواوی داتای تاقیکاری بە سەرکەوتوویی سڕایەوە',
-      title: 'All Mock & Dummy Data Cleared',
+      titleKu: 'تەواوی داتای نموونەیی بە سەرکەوتوویی سڕایەوە',
+      title: 'All Sample Data Cleared',
       messageKu: 'سیستەم ئێستا تەواو خاوێنە و دەتوانیت کۆمپانیا و پڕۆژە ڕاستەقینەکانی خۆت زیاد بکەیت.',
       message: 'Workspace cleared. You can now register real companies, projects, and staff.',
       type: 'FINANCE_ENTRY'

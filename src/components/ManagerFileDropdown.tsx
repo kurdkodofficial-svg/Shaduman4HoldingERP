@@ -29,7 +29,7 @@ import { useERP } from '../context/ERPContext';
 import { generateEnterpriseUserManualDocx } from '../utils/userManualDocxGenerator';
 import { openUserManualPrintView } from '../utils/userManualPdfGenerator';
 import { convertDocxToPdfView, convertPdfToDocx } from '../utils/documentConverter';
-import { generateWhyChooseSAS4ERPDocx, openWhyChooseSAS4ERPPdfView } from '../utils/whyChooseSAS4ERPGenerator';
+import { generateWhyChooseSAS4ERPDocx, openWhyChooseSAS4ERPPdfView } from '../utils/whyChooseShaduman4ErpGenerator';
 
 interface ManagerFileDropdownProps {
   isOpen: boolean;
@@ -106,7 +106,7 @@ export const ManagerFileDropdown: React.FC<ManagerFileDropdownProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SAS4ERP_Executive_Manager_Manual_${new Date().toISOString().split('T')[0]}.docx`;
+      a.download = `Shaduman4Erp_Executive_Manager_Manual_${new Date().toISOString().split('T')[0]}.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -130,12 +130,12 @@ export const ManagerFileDropdown: React.FC<ManagerFileDropdownProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Bo_Chi_Am_Systema_Bakarbenm_SAS4ERP.docx`;
+      a.download = `Bo_Chi_Am_Systema_Bakarbenm_Shaduman4Erp.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showNotification(language === 'ku' ? 'فایلی «بۆچی ئەم سیستەمە بەکاربێنم» بە سەرکەوتوویی دابەزێنرا!' : '"Why Choose SAS4ERP" Word document downloaded!');
+      showNotification(language === 'ku' ? 'فایلی «بۆچی ئەم سیستەمە بەکاربێنم» بە سەرکەوتوویی دابەزێنرا!' : '"Why Choose Shaduman4Erp" Word document downloaded!');
     } catch (err: any) {
       showNotification(err?.message || 'Error generating file');
     } finally {
@@ -411,12 +411,12 @@ export const ManagerFileDropdown: React.FC<ManagerFileDropdownProps> = ({
                   </div>
                 </div>
 
-                {/* Card 2: Why Choose SAS4ERP Dossier */}
+                {/* Card 2: Why Choose Shaduman4Erp Dossier */}
                 <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-extrabold text-xs text-amber-950">
-                        {language === 'ku' ? '⭐ فایلی «بۆچی ئەم سیستەمە بەکاربێنم»' : '"Why Choose SAS4ERP" Dossier'}
+                        {language === 'ku' ? '⭐ فایلی «بۆچی ئەم سیستەمە بەکاربێنم»' : '"Why Choose Shaduman4Erp" Dossier'}
                       </span>
                       <span className="text-[10px] bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded">بۆ خاوەنکاران</span>
                     </div>
@@ -526,7 +526,7 @@ export const ManagerFileDropdown: React.FC<ManagerFileDropdownProps> = ({
           <div className="bg-slate-50 px-4 py-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-medium">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-              <span>SAS4ERP Executive Governance System</span>
+              <span>Shaduman4Erp Executive Governance System</span>
             </span>
             <button
               onClick={onClose}

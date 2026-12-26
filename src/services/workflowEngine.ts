@@ -26,12 +26,12 @@ export const defaultHoldingThresholdPolicy: HoldingThresholdPolicy = {
 export const defaultWorkflowRules: ApprovalChainRule[] = [
   {
     id: 'rule-std-procurement',
-    nameEn: 'Automated 3-Tier Procurement Approval Chain',
-    nameKu: 'زنجیرەی خۆکارانەی ٣ قۆناغی کڕین (بەش -> بەڕێوەبەری کۆمپانیا -> خاوەنی هۆڵدینگ)',
-    nameAr: 'سلسلة اعتماد المشتريات الثلاثية (القسم -> مدير الشركة -> مالك المجموعة)',
-    descriptionEn: 'Mandatory 3-tier consent pipeline: Relevant Company Department -> Company Manager -> Holding Owner Final Approval. Purchases stay locked across Inventory and Finance until all 3 consents complete.',
-    descriptionKu: 'ڕێڕەوی ناچاری ٣ قۆناغی کڕین: بەشی پەیوەندیداری کۆمپانیا -> بەڕێوەبەری کۆمپانیا -> واژۆی کۆتایی خاوەنی هۆڵدینگ. کۆگا و دارایی دەستبەسەرن تا هەر ٣ واژۆکە تەواو نەبن.',
-    descriptionAr: 'مسار الموافقات الثلاثي الإلزامي: القسم المختص بالشركة -> مدير الشركة -> الموافقة النهائية لمالك المجموعة. تبقى عمليات المخزون والمالية مقيدة حتى اكتمال الموافقات الثلاث.',
+    nameEn: 'Automated 4-Tier Procurement Approval Chain',
+    nameKu: 'زنجیرەی خۆکارانەی ٤ قۆناغی کڕین (کۆگا ← دارایی ← بەڕێوەبردنی پڕۆژە ← خاوەنی هۆڵدینگ)',
+    nameAr: 'سلسلة اعتماد المشتريات الرباعية (المخزون ← المالية ← إدارة المشروع ← مالك المجموعة)',
+    descriptionEn: 'Mandatory 4-tier sequential approval pipeline for every sub-company purchase request: Inventory Check -> Finance Review -> Project Management -> Holding Owner Explicit Approval. Execution, payment, and receiving remain locked until all 4 tiers sign.',
+    descriptionKu: 'ڕێڕەوی ناچاری ٤ قۆناغی بۆ هەموو داواکارییەکی کڕین لە کۆمپانیاکانەوە: پشکنینی کۆگا ← وردبینی دارایی ← بەڕێوەبردنی پڕۆژە ← ڕەزامەندی کۆتایی خاوەنی هۆڵدینگ. جێبەجێکردن و پارەدان دەستبەسەرن تا هەر ٤ قۆناغەکە تەواو نەبن.',
+    descriptionAr: 'مسار الموافقات الرباعي الإلزامي لكل طلب شراء من الشركات التابعة: فحص المخزون ← مراجعة المالية ← إدارة المشروع ← الموافقة الصريحة النهائية لمالك المجموعة. يبقى التنفيذ والصرف مقفلين حتى اكتمال المراحل الأربع.',
     companyId: 'ALL',
     projectId: 'ALL',
     transactionType: 'PURCHASE_ORDER',
@@ -41,35 +41,44 @@ export const defaultWorkflowRules: ApprovalChainRule[] = [
     steps: [
       {
         stepNumber: 1,
-        role: 'DEPARTMENT_HEAD',
-        titleEn: 'Level 1: Relevant Company Department Consent',
-        titleKu: 'قۆناغی ١: ڕەزامەندی بەشی پەیوەندیداری کۆمپانیا',
-        titleAr: 'المستوى ١: موافقة القسم المختص بالشركة',
+        role: 'WAREHOUSE_OFFICER',
+        titleEn: 'Level 1: Inventory & Warehouse Verification',
+        titleKu: 'قۆناغی ١: پشکنینی کۆگا و بوونی کاڵا',
+        titleAr: 'المستوى ١: فحص المخزون وتوفر الأصناف',
         minAmountUSD: 0,
-        slaHours: 24
+        slaHours: 12
       },
       {
         stepNumber: 2,
-        role: 'GENERAL_MANAGER',
-        titleEn: 'Level 2: Company Manager Approval',
-        titleKu: 'قۆناغی ٢: ڕەزامەندی بەڕێوەبەری کۆمپانیا',
-        titleAr: 'المستوى ٢: موافقة مدير الشركة',
+        role: 'FINANCE_HEAD',
+        titleEn: 'Level 2: Finance & Budget Review',
+        titleKu: 'قۆناغی ٢: وردبینی دارایی و بودجە',
+        titleAr: 'المستوى ٢: مراجعة المالية والميزانية',
         minAmountUSD: 0,
         slaHours: 24
       },
       {
         stepNumber: 3,
+        role: 'PROJECT_MANAGER',
+        titleEn: 'Level 3: Project Management Approval',
+        titleKu: 'قۆناغی ٣: پەسەندکردنی بەڕێوەبردنی پڕۆژە',
+        titleAr: 'المستوى ٣: اعتماد إدارة المشروع',
+        minAmountUSD: 0,
+        slaHours: 24
+      },
+      {
+        stepNumber: 4,
         role: 'HOLDING_OWNER',
-        titleEn: 'Level 3: Holding Owner Final Approval & Seal',
-        titleKu: 'قۆناغی ٣: ڕەزامەندی کۆتایی خاوەنی هۆڵدینگ',
-        titleAr: 'المستوى ٣: الموافقة النهائية لمالك المجموعة',
+        titleEn: 'Level 4: Holding Owner Explicit Final Approval',
+        titleKu: 'قۆناغی ٤: ڕەزامەندی کۆتایی و واژۆی خاوەنی هۆڵدینگ',
+        titleAr: 'المستوى ٤: الموافقة النهائية الصريحة لمالك المجموعة',
         minAmountUSD: 0,
         requiresOwnerSignature: true,
         slaHours: 48
       }
     ],
     createdAt: '2026-01-10',
-    updatedAt: '2026-11-14'
+    updatedAt: '2026-12-25'
   },
   {
     id: 'rule-capex-machinery',
@@ -288,23 +297,28 @@ export function generateInitialWorkflowState(
     .filter(step => amountUSD >= step.minAmountUSD)
     .map((s, idx) => ({ ...s, stepNumber: idx + 1 }));
 
-  const activeSteps: WorkflowActiveStepState[] = applicableSteps.map((s, idx) => {
-    const isDeptStep = idx === 0 && s.role === 'DEPARTMENT_HEAD';
-    const stepTitleEn = isDeptStep && departmentLabel
-      ? `Level 1: ${departmentLabel} Consent`
-      : s.titleEn;
+  const activeSteps: WorkflowActiveStepState[] = applicableSteps.map((s) => {
+    const isDeptStep = s.role === 'DEPARTMENT_HEAD';
+    const approverHint =
+      s.role === 'WAREHOUSE_OFFICER'
+        ? `${companyName} Inventory Officer`
+        : s.role === 'FINANCE_HEAD'
+          ? `${companyName} Finance Head`
+          : s.role === 'PROJECT_MANAGER'
+            ? `${companyName} Project Manager`
+            : s.role === 'GENERAL_MANAGER'
+              ? `${companyName} Manager`
+              : isDeptStep && departmentLabel
+                ? `${departmentLabel} Lead`
+                : undefined;
 
     return {
       stepNumber: s.stepNumber,
       role: s.role,
-      titleEn: stepTitleEn,
+      titleEn: isDeptStep && departmentLabel ? `${departmentLabel} Consent` : s.titleEn,
       titleKu: s.titleKu,
       titleAr: s.titleAr,
-      approverName: isDeptStep && departmentLabel
-        ? `${departmentLabel} Lead`
-        : s.role === 'GENERAL_MANAGER'
-          ? `${companyName} Manager`
-          : undefined,
+      approverName: approverHint,
       status: 'PENDING'
     };
   });
@@ -352,7 +366,7 @@ export function advanceWorkflowStep(
   comments: string = ''
 ): WorkflowRequestState {
   const timestamp = new Date().toISOString();
-  const signatureHash = `SIG-SAS-${performerRole.substring(0, 3)}-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
+  const signatureHash = `SIG-S4E-${performerRole.substring(0, 3)}-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
 
   const updatedSteps = currentState.steps.map(s => {
     if (s.stepNumber === stepNumber) {

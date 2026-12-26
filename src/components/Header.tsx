@@ -30,7 +30,11 @@ import {
   SlidersHorizontal,
   User,
   Image as ImageIcon,
-  Rocket
+  Rocket,
+  Trash2,
+  Languages,
+  Loader2,
+  Sparkles
 } from 'lucide-react';
 import { useERP } from '../context/ERPContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -89,9 +93,19 @@ export const Header: React.FC = () => {
     isOwnerVerifyModalOpen,
     setIsOwnerVerifyModalOpen,
     systemLicense,
+    clearAllMockData,
   } = useERP();
 
-  const { language, setLanguage, t, isRtl } = useLanguage();
+  const {
+    language,
+    setLanguage,
+    t,
+    isRtl,
+    autoTranslateEnabled,
+    setAutoTranslateEnabled,
+    isTranslating,
+    setIsTranslationStudioOpen,
+  } = useLanguage();
   const { firebaseUser, activeTenant } = useFirebase();
 
   const isRoleLockedByServer = Boolean(
@@ -109,6 +123,7 @@ export const Header: React.FC = () => {
   const [isKelegramQuickOpen, setIsKelegramQuickOpen] = useState(false);
   const [isAnnotationStudioOpen, setIsAnnotationStudioOpen] = useState(false);
   const [isRoarAiModalOpen, setIsRoarAiModalOpen] = useState(false);
+  const [isClearDataModalOpen, setIsClearDataModalOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
 
   const headerRef = useRef<HTMLElement>(null);
@@ -229,22 +244,24 @@ export const Header: React.FC = () => {
             {holding.logoUrl ? (
               <img
                 src={holding.logoUrl}
-                alt={holdingDisplayName || 'SAS ERP'}
+                alt={holdingDisplayName || holding.systemPlatformName || 'Shaduman4Erp'}
                 className="w-8 h-8 rounded-xl object-contain bg-white border border-black/[0.08] p-0.5 shrink-0"
               />
             ) : (
-              <div className="w-8 h-8 rounded-xl bg-[#141416] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0">
-                SAS
+              <div className="w-8 h-8 rounded-xl bg-[#141416] flex items-center justify-center text-white font-bold text-[11px] tracking-wider shrink-0">
+                S4E
               </div>
             )}
             <div className="min-w-0 leading-tight">
               <div className="font-bold text-sm tracking-tight text-neutral-950 whitespace-nowrap">
-                {holdingDisplayName || 'SAS ERP'}
+                {holdingDisplayName || holding.systemPlatformName || 'Shaduman4Erp'}
               </div>
-              <div className="text-[11px] text-neutral-500 truncate max-w-[160px] sm:max-w-[200px]">
-                {holdingDisplayName
-                  ? (holding.chairmanName || 'SAS Enterprise ERP')
-                  : t('setHoldingNamePrompt')}
+              <div className="text-[11px] font-medium text-neutral-500 truncate max-w-[200px] sm:max-w-[260px]">
+                {getUIText(language, {
+                  ku: 'سیستەمی ERP فرەزمان لە یەک سیستەمدا',
+                  ar: 'نظام ERP متعدد اللغات في نظام واحد',
+                  en: 'Multilingual ERP System in One Platform',
+                })}
               </div>
             </div>
           </button>
@@ -566,7 +583,7 @@ export const Header: React.FC = () => {
 
                     <a
                       href={getApiUrl('/api/export-codebase-zip')}
-                      download="SAS4ERP-Full-Source-Code.zip"
+                      download="Shaduman4Erp-Full-Source-Code.zip"
                       onClick={() => setIsToolsMenuOpen(false)}
                       id="download-source-code-header-btn"
                       className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer text-start"
@@ -583,6 +600,33 @@ export const Header: React.FC = () => {
                   </div>
               </SkiperSpringPopover>
             </div>
+          )}
+
+          {/* 1-Click Delete Sample Data Button */}
+          {!isMasterVendorOwner && canManageHolding && (
+            <button
+              type="button"
+              onClick={() => {
+                closeAllDropdowns();
+                setIsClearDataModalOpen(true);
+              }}
+              id="header-clear-sample-data-btn"
+              className="h-9 px-2.5 rounded-xl border border-black/[0.08] bg-white hover:bg-rose-50 hover:border-rose-200 text-neutral-700 hover:text-rose-600 transition cursor-pointer flex items-center gap-1.5 shrink-0 active:scale-[0.97]"
+              title={getUIText(language, {
+                ku: 'سڕینەوەی هەموو زانیارییە نموونەییەکان بە یەک کلیک',
+                ar: 'حذف جميع البيانات التجريبية بنقرة واحدة',
+                en: 'Delete all sample data in one click',
+              })}
+            >
+              <Trash2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">
+                {getUIText(language, {
+                  ku: 'سڕینەوەی نموونەیی',
+                  ar: 'حذف التجريبي',
+                  en: 'Clear Sample Data',
+                })}
+              </span>
+            </button>
           )}
 
           {/* Kelegram Quick Messenger Button */}
@@ -733,11 +777,14 @@ export const Header: React.FC = () => {
             >
               <Globe className="w-3.5 h-3.5 text-neutral-500" />
               <span className="uppercase">{language}</span>
+              {isTranslating && (
+                <Loader2 className="w-3 h-3 text-emerald-600 animate-spin" aria-label="Translating" />
+              )}
             </button>
 
             <SkiperSpringPopover
               isOpen={isLangMenuOpen}
-              className={`absolute ${dropdownAlign} mt-2 w-48 bg-white border border-black/[0.08] rounded-2xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.16)] p-1.5 z-50`}
+              className={`absolute ${dropdownAlign} mt-2 w-60 bg-white border border-black/[0.08] rounded-2xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.16)] p-1.5 z-50`}
             >
                 {[
                   { id: 'ku' as const, label: 'کوردی سۆرانی' },
@@ -758,6 +805,57 @@ export const Header: React.FC = () => {
                     {language === lang.id && <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900" />}
                   </button>
                 ))}
+
+                <div className="my-1.5 border-t border-black/[0.06]" />
+
+                <button
+                  type="button"
+                  id="header-auto-translate-toggle"
+                  onClick={() => setAutoTranslateEnabled(!autoTranslateEnabled)}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs hover:bg-black/[0.03] text-neutral-700 transition cursor-pointer"
+                  aria-pressed={autoTranslateEnabled}
+                >
+                  <span className="flex items-center gap-2 font-medium">
+                    <Sparkles className={`w-3.5 h-3.5 ${autoTranslateEnabled ? 'text-emerald-600' : 'text-neutral-400'}`} />
+                    <span>
+                      {getUIText(language, {
+                        en: 'Auto-Translate',
+                        ku: 'وەرگێڕانی ئۆتۆماتیکی',
+                        ar: 'الترجمة التلقائية',
+                      })}
+                    </span>
+                  </span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                      autoTranslateEnabled
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-neutral-100 text-neutral-500 border border-neutral-200'
+                    }`}
+                  >
+                    {autoTranslateEnabled
+                      ? getUIText(language, { en: 'ON', ku: 'چالاک', ar: 'مفعل' })
+                      : getUIText(language, { en: 'OFF', ku: 'ناچالاک', ar: 'معطل' })}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  id="header-translation-studio-btn"
+                  onClick={() => {
+                    setIsLangMenuOpen(false);
+                    setIsTranslationStudioOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-neutral-900 hover:bg-black/[0.04] transition cursor-pointer"
+                >
+                  <Languages className="w-3.5 h-3.5 text-neutral-700" />
+                  <span>
+                    {getUIText(language, {
+                      en: 'Translation Studio',
+                      ku: 'ستۆدیۆی وەرگێڕان',
+                      ar: 'استوديو الترجمة',
+                    })}
+                  </span>
+                </button>
             </SkiperSpringPopover>
           </div>
 
@@ -955,6 +1053,71 @@ export const Header: React.FC = () => {
         isOpen={isRoarAiModalOpen}
         onClose={() => setIsRoarAiModalOpen(false)}
       />
+
+      {/* 1-Click Clear Sample Data Confirmation Modal */}
+      {isClearDataModalOpen && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          onClick={() => setIsClearDataModalOpen(false)}
+        >
+          <div
+            dir={isRtl ? 'rtl' : 'ltr'}
+            className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-slate-900">
+                  {getUIText(language, {
+                    ku: 'سڕینەوەی هەموو زانیارییە نموونەییەکان',
+                    ar: 'حذف جميع البيانات التجريبية',
+                    en: 'Delete All Sample Data',
+                  })}
+                </h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  {getUIText(language, {
+                    ku: 'هەموو کۆمپانیا، پڕۆژە، داواکاری کڕین، دارایی، کۆگا و تۆمارە نموونەییەکانی هەر ١٦ بەشەکە دەسڕێنەوە بۆ ئەوەی بە پاک و خاوێنی دەست پێبکەیت.',
+                    ar: 'سيتم حذف جميع الشركات والمشاريع وأوامر الشراء والمالية والمستودعات وبيانات الأقسام الـ 16 التجريبية لتبدأ بمساحة عمل نظيفة.',
+                    en: 'All sample companies, projects, purchase orders, finance records, and all 16 module entries will be cleared so you can start with a clean workspace.',
+                  })}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setIsClearDataModalOpen(false)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+              >
+                {getUIText(language, {
+                  ku: 'پاشگەزبوونەوە',
+                  ar: 'إلغاء',
+                  en: 'Cancel',
+                })}
+              </button>
+              <button
+                type="button"
+                id="confirm-clear-sample-data-btn"
+                onClick={() => {
+                  clearAllMockData();
+                  setIsClearDataModalOpen(false);
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer"
+              >
+                {getUIText(language, {
+                  ku: 'بەڵێ، هەمووی بسڕەوە',
+                  ar: 'نعم، احذف الكل',
+                  en: 'Yes, Clear Everything',
+                })}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

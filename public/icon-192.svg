@@ -28,5 +28,5 @@
   <line x1="96" y1="74" x2="96" y2="132" stroke="#38bdf8" stroke-width="3"/>
   <!-- Crown on bottom center node -->
   <path d="M 88 124 L 92 116 L 96 122 L 100 116 L 104 124 Z" fill="#fbbf24"/>
-  <text x="96" y="170" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="16" letter-spacing="2">SAS4ERP</text>
+  <text x="96" y="170" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="16" letter-spacing="2">Shaduman4Erp</text>
 </svg>

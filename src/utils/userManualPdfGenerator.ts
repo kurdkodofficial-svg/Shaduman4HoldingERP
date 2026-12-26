@@ -1,5 +1,5 @@
 /**
- * Utility for exporting and printing the Complete Trilingual SAS4ERP User Manual as PDF
+ * Utility for exporting and printing the Complete Trilingual Shaduman4Erp User Manual as PDF
  * Uses browser-native typography rendering engine for 100% accurate Kurdish (Sorani),
  * Arabic RTL shaping, and English formatting with page-break controls across all 21 modules.
  */
@@ -20,13 +20,13 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
   const kuSection = options.includeKurdish ? `
     <div class="lang-section rtl" dir="rtl">
       <div class="section-badge">بەشی یەکەم • زمان: کوردی سۆرانی (٢١ بەش)</div>
-      <h1 class="main-title">ڕێبەری گشتگیری بەکارهێنانی سیستەمی کارگێڕی SAS4ERP</h1>
+      <h1 class="main-title">ڕێبەری گشتگیری بەکارهێنانی سیستەمی کارگێڕی Shaduman4Erp</h1>
       <p class="lead-text">
         دۆکیومێنتی فەرمی و دەستووری کارپێکردنی سەرجەم بەشەکان و پڕۆسە کارگێڕی و مەیدانییەکان بۆ خاوەنی هۆڵدینگ، بەڕێوەبەرانی گشتی، بەڕێوەبەرانی پڕۆژە و کارمەندان.
       </p>
 
       <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 20px;">
-        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ خاڵە جیاکارییە سەرەکییەکانی SAS4ERP لەگەڵ سیستەمەکانی تر:</h3>
+        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ خاڵە جیاکارییە سەرەکییەکانی Shaduman4Erp لەگەڵ سیستەمەکانی تر:</h3>
         <ul style="margin: 0; padding-right: 18px; font-size: 12px; color: #1e293b;">
           <li><strong>١. بەکارهێنانی ٣ زمانی هاوکات لە یەک سیستەمدا:</strong> هەر بەکارهێنەرێک (خاوەن هۆڵدینگ بە کوردی، ئەندازیار بە ئینگلیزی، بەڵێندەر بە عەرەبی) لە یەک ساتدا بە زمانی دڵخوازی خۆی داتاکان دەبینێت.</li>
           <li><strong>٢. دروستبوونی خۆکارانەی ٩ بەش و کەمپی نیشتەجێبوون:</strong> دەستبەجێ بە تۆمارکردنی هەر کۆمپانیا یان پڕۆژەیەک، هەموو بەشەکانی بۆ دادەمەزرێت بەبێ پێویستی بە دروستکردنی دەستی.</li>
@@ -38,7 +38,7 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
       </div>
 
       <h2>١. لایسنس، ماوەی تاقیکردنەوەی ١٤ ڕۆژ و قفڵی ئامێر (Hardware Lock)</h2>
-      <p>سیستەمی SAS4ERP بە شێوەی خزمەتگوزاری پێشکەش دەکرێت. کاتێک کۆمپانیایەک یان هۆڵدینگێک وەریدەگرێت، ئەم پرۆسانە پێویستە جێبەجێ بکرێن:</p>
+      <p>سیستەمی Shaduman4Erp بە شێوەی خزمەتگوزاری پێشکەش دەکرێت. کاتێک کۆمپانیایەک یان هۆڵدینگێک وەریدەگرێت، ئەم پرۆسانە پێویستە جێبەجێ بکرێن:</p>
       <ul>
         <li><strong>ماوەی تاقیکردنەوەی ١٤ ڕۆژ (14-Day Free Trial):</strong> کاتێک سیستەم لەسەر ئامێر دادەنرێت، بۆ ماوەی دوو هەفتە بە تەواوی تایبەتمەندییەکانەوە بەخۆڕایی کار دەکات بێ داواکردنی کلیل.</li>
         <li><strong>کلیل و بەستنەوەی ئامێر (Hardware Lock):</strong> خاوەنی سیستەم کلیلی چالاککردن دەدات، و سیستمەکە کلیلیەکە دەبەستێتەوە بە ئامێرەکەوە تا کەسی تر نەتوانێت بیبات.</li>
@@ -119,13 +119,13 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
   const enSection = options.includeEnglish ? `
     <div class="lang-section ltr" dir="ltr">
       <div class="section-badge">Section 2 • Language: English (All 21 Modules)</div>
-      <h1 class="main-title">SAS4ERP Enterprise Operations Manual & Guide</h1>
+      <h1 class="main-title">Shaduman4Erp Enterprise Operations Manual & Guide</h1>
       <p class="lead-text">
         Official comprehensive technical and field documentation for Holding Owners, Managing Directors, Project Managers, and Operational Staff across all 21 modules.
       </p>
 
       <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 20px;">
-        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ Core Strategic Differentiators of SAS4ERP vs Legacy Systems:</h3>
+        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ Core Strategic Differentiators of Shaduman4Erp vs Legacy Systems:</h3>
         <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #1e293b;">
           <li><strong>1. Simultaneous Native Trilingual Operation:</strong> Every persona interacts in their native language simultaneously (Kurdish, English, Arabic) against unified live ledgers.</li>
           <li><strong>2. 0-Second Automated Department & Camp Provisioning:</strong> Instant automated creation of 9 specialized departments, housing camps, and GM profiles per entity.</li>
@@ -213,13 +213,13 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
   const arSection = options.includeArabic ? `
     <div class="lang-section rtl" dir="rtl">
       <div class="section-badge">الجزء الثالث • اللغة: العربية (٢١ قسماً)</div>
-      <h1 class="main-title">دليل التشغيل والاستخدام الشامل لمنظومة SAS4ERP</h1>
+      <h1 class="main-title">دليل التشغيل والاستخدام الشامل لمنظومة Shaduman4Erp</h1>
       <p class="lead-text">
         الوثيقة الرسمية المتكاملة لإدارة المجموعة، الشركات التابعة، المشاريع الميدانية، واعتماد الصلاحيات لمالك المجموعة، المدراء العامين، ومدراء المشاريع والموظفين.
       </p>
 
       <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 20px;">
-        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ الخصائص الاستراتيجية الحصرية لمنظومة SAS4ERP مقارنة بالأنظمة التقليدية:</h3>
+        <h3 style="margin: 0 0 8px 0; color: #1e3a8a; font-size: 14px;">★ الخصائص الاستراتيجية الحصرية لمنظومة Shaduman4Erp مقارنة بالأنظمة التقليدية:</h3>
         <ul style="margin: 0; padding-right: 18px; font-size: 12px; color: #1e293b;">
           <li><strong>١. تشغيل ثلاث لغات متزامنة في نظام واحد:</strong> إمكانية تفاعل كل مستخدم بلغته المفضلة في نفس اللحظة (الكردية، الإنجليزية، العربية) على نفس قاعدة البيانات.</li>
           <li><strong>٢. التوليد التلقائي الفوري لـ ٩ أقسام وسكن العمال:</strong> إنشاء آلي مباشر للأقسام وسكن العمال وملف المدير العام لأي شركة أو مشروع جديد.</li>
@@ -309,7 +309,7 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
     <html lang="en">
     <head>
       <meta charset="UTF-8">
-      <title>SAS4ERP Comprehensive Enterprise User Manual (21 Modules)</title>
+      <title>Shaduman4Erp Comprehensive Enterprise User Manual (21 Modules)</title>
       <style>
         @page {
           size: A4;
@@ -487,7 +487,7 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
         <!-- Floating Interactive Print Bar -->
         <div class="action-banner no-print">
           <div>
-            <h3 style="margin: 0; font-size: 16px;">SAS4ERP Printable PDF User Manual (21 Modules)</h3>
+            <h3 style="margin: 0; font-size: 16px;">Shaduman4Erp Printable PDF User Manual (21 Modules)</h3>
             <p style="margin: 4px 0 0 0; font-size: 12px; opacity: 0.9;">
               Click the button on the right to open the print dialog and choose "Save as PDF" for an executive high-resolution manual.
             </p>
@@ -499,14 +499,14 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
 
         <!-- Cover Header -->
         <div class="header-cover">
-          <span class="cover-tag">SAS4ERP Enterprise Documentation</span>
-          <h1 class="cover-title">SAS HOLDING ENTERPRISE ERP SYSTEM</h1>
+          <span class="cover-tag">Shaduman4Erp Enterprise Documentation</span>
+          <h1 class="cover-title">SHADUMAN4ERP ENTERPRISE ERP SYSTEM</h1>
           <p class="cover-subtitle">
             Comprehensive Operational Manual & Governance Guide (Kurdish • English • Arabic)
           </p>
 
           <div class="metadata-box">
-            <div><strong>System Edition:</strong> SAS4ERP Enterprise v5.0 (21 Modules)</div>
+            <div><strong>System Edition:</strong> Shaduman4Erp Enterprise v5.0 (21 Modules)</div>
             <div><strong>Date:</strong> November 2026</div>
             <div><strong>Target Audience:</strong> Holding Chairman, GMs, PMs & Engineers</div>
             <div><strong>Format:</strong> High-Resolution Multi-Page PDF Document</div>
@@ -519,7 +519,7 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
         ${arSection}
 
         <div class="footer">
-          SAS Holding Enterprise Group • Automated Dossier Export • All Rights Reserved 2026
+          Shaduman4Erp Holding Enterprise Group • Automated Dossier Export • All Rights Reserved 2026
         </div>
       </div>
 

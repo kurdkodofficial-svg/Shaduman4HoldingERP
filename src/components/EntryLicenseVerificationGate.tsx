@@ -95,7 +95,7 @@ export const EntryLicenseVerificationGate: React.FC<EntryLicenseVerificationGate
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             licenseKey: inputKey,
-            holdingName: holdingName || 'SAS Holding Enterprise',
+            holdingName: holdingName || 'Shaduman4Erp Holding Enterprise',
             email: supervisorEmail || 'admin@sasholding.com'
           })
         });
@@ -319,7 +319,7 @@ export const EntryLicenseVerificationGate: React.FC<EntryLicenseVerificationGate
 
           <div className="pt-3 border-t border-slate-800 text-center">
             <span className="text-[11px] text-slate-500 font-mono">
-              SAS Holding Infrastructure Engine v4.5 • Hardware Lock Enforced
+              Shaduman4Erp Holding Infrastructure Engine v4.5 • Hardware Lock Enforced
             </span>
           </div>
         </div>

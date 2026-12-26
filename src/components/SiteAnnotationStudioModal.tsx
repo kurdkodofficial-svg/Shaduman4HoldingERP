@@ -398,7 +398,7 @@ export const SiteAnnotationStudioModal: React.FC<SiteAnnotationStudioModalProps>
     const a = document.createElement('a');
     const stamp = new Date().toISOString().split('T')[0];
     a.href = url;
-    a.download = `SAS4ERP_Annotated_${stamp}.png`;
+    a.download = `Shaduman4Erp_Annotated_${stamp}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

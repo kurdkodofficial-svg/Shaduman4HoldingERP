@@ -38,7 +38,7 @@ export const exportKpiToExcel = (
 
   // 1. Sheet 1: Sectors Budget vs Actual Summary
   const summaryAoa: any[][] = [
-    ['SAS ENTERPRISE SYSTEM — EXECUTIVE KPI PERFORMANCE REPORT'],
+    ['SHADUMAN4ERP ENTERPRISE SYSTEM — EXECUTIVE KPI PERFORMANCE REPORT'],
     [`Holding Name: ${holdingName}`, '', `Holding Owner / Chairman: ${chairmanName}`, '', `Generated: ${timestamp}`],
     [`Reporting Horizon: ${timeHorizon}`, '', `Base Currency: USD ($)`, '', `Consolidated Utilization: ${overallUtil}%`],
     [],
@@ -124,7 +124,7 @@ export const exportKpiToExcel = (
 
   // 2. Sheet 2: Expense Subcategories Detailed
   const subcatAoa: any[][] = [
-    ['SAS4ERP — DETAILED SECTOR EXPENSE SUBCATEGORIES BREAKDOWN'],
+    ['Shaduman4Erp — DETAILED SECTOR EXPENSE SUBCATEGORIES BREAKDOWN'],
     [`Holding Name: ${holdingName}`, '', `Date: ${timestamp}`],
     [],
     [
@@ -176,7 +176,7 @@ export const exportKpiToExcel = (
 
   // 3. Sheet 3: Monthly Spending Trends
   const trendAoa: any[][] = [
-    ['SAS4ERP — MONTHLY BUDGET BASELINE VS ACTUAL SPENDING TRENDS'],
+    ['Shaduman4Erp — MONTHLY BUDGET BASELINE VS ACTUAL SPENDING TRENDS'],
     [`Holding Name: ${holdingName}`, '', `Reporting Period: Jan - Sep 2026`],
     [],
     ['Month', 'Sector Code', 'Sector Name', 'Monthly Budget Baseline ($)', 'Monthly Actual Spent ($)', 'Variance ($)', 'Trajectory']
@@ -212,7 +212,7 @@ export const exportKpiToExcel = (
   const algorithm = options.forecastAlgorithm || 'LINEAR_REGRESSION';
   const forecast = computeSpendingForecast(sectors, algorithm);
   const forecastAoa: any[][] = [
-    ['SAS4ERP — HOLDING EXPENDITURE TREND PREDICTION & FORECASTING MODEL'],
+    ['Shaduman4Erp — HOLDING EXPENDITURE TREND PREDICTION & FORECASTING MODEL'],
     [`Holding Name: ${holdingName}`, '', `Date: ${timestamp}`],
     [`Forecasting Model: ${algorithm === 'LINEAR_REGRESSION' ? 'Ordinary Least Squares (OLS) Linear Regression' : '3-Month Weighted Moving Average'}`, '', `Model Confidence (R²): ${(forecast.rSquared * 100).toFixed(1)}%`],
     [`Next Target Month: ${forecast.targetMonth}`, '', `Projected Next Month Total: $${(forecast.predictedNextMonthTotalUSD / 1000000).toFixed(2)}M ($${forecast.predictedNextMonthTotalUSD.toLocaleString()})`],
@@ -264,7 +264,7 @@ export const exportKpiToExcel = (
   XLSX.utils.book_append_sheet(wb, wsForecast, 'Trend_Prediction_Forecast');
 
   // Trigger download
-  const filename = `SAS4ERP_Holding_KPI_Budget_vs_Actual_${dateStr}.xlsx`;
+  const filename = `Shaduman4Erp_Holding_KPI_Budget_vs_Actual_${dateStr}.xlsx`;
   XLSX.writeFile(wb, filename);
   return filename;
 };
@@ -306,7 +306,7 @@ export const exportKpiToPdf = (
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
   doc.setFont('helvetica', 'bold');
-  doc.text('SAS ENTERPRISE SYSTEM', 14, 11);
+  doc.text('SHADUMAN4ERP ENTERPRISE SYSTEM', 14, 11);
 
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
@@ -461,7 +461,7 @@ export const exportKpiToPdf = (
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
-  doc.text('SAS4ERP — DETAILED EXPENDITURE SUBCATEGORIES BY HOLDING SECTOR', 14, 11);
+  doc.text('Shaduman4Erp — DETAILED EXPENDITURE SUBCATEGORIES BY HOLDING SECTOR', 14, 11);
   doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225);
   doc.text('Itemized breakdown of capital allocation, burn rates, and variance per sector', 14, 16);
@@ -531,7 +531,7 @@ export const exportKpiToPdf = (
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
-  doc.text('SAS4ERP — EXPENDITURE TREND PREDICTION & NEXT-MONTH FORECAST', 14, 11);
+  doc.text('Shaduman4Erp — EXPENDITURE TREND PREDICTION & NEXT-MONTH FORECAST', 14, 11);
   doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225);
   doc.text(`Predictive model: ${algorithm === 'LINEAR_REGRESSION' ? 'Ordinary Least Squares (OLS) Linear Regression' : '3-Month Weighted Moving Average'} | Target: ${forecast.targetMonth}`, 14, 16);
@@ -635,19 +635,19 @@ export const exportKpiToPdf = (
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184); // slate-400
     doc.text(
-      `SAS4ERP Executive Portal — Official Corporate Report — Page ${i} of ${pageCount}`,
+      `Shaduman4Erp Executive Portal — Official Corporate Report — Page ${i} of ${pageCount}`,
       14,
       202
     );
     doc.text(
-      `Document Reference: SAS4ERP-KPI-${dateStr}-EXP`,
+      `Document Reference: Shaduman4Erp-KPI-${dateStr}-EXP`,
       283,
       202,
       { align: 'right' }
     );
   }
 
-  const filename = `SAS4ERP_Holding_KPI_Budget_vs_Actual_${dateStr}.pdf`;
+  const filename = `Shaduman4Erp_Holding_KPI_Budget_vs_Actual_${dateStr}.pdf`;
   doc.save(filename);
   return filename;
 };
@@ -657,14 +657,14 @@ export const exportKpiToPdf = (
  */
 export const exportSingleSectorToExcel = (
   sector: HoldingSectorKpi,
-  holdingName: string = 'SAS4ERP Holding Group'
+  holdingName: string = 'Shaduman4Erp Holding Group'
 ) => {
   const wb = XLSX.utils.book_new();
   const dateStr = new Date().toISOString().split('T')[0];
 
   // Sheet 1: Subcategories
   const subRows: any[][] = [
-    [`SAS4ERP — ${sector.name.toUpperCase()} (${sector.code})`],
+    [`Shaduman4Erp — ${sector.name.toUpperCase()} (${sector.code})`],
     [`Holding Name: ${holdingName}`, '', `Date: ${new Date().toLocaleString()}`],
     [`Budget: ${formatUSDExact(sector.annualBudgetUSD)}`, `Spent: ${formatUSDExact(sector.spentUSD)}`, `Variance: ${formatUSDExact(sector.varianceUSD)}`, `Utilization: ${sector.utilizationRate}%`],
     [],
@@ -694,7 +694,7 @@ export const exportSingleSectorToExcel = (
   wsVch['!cols'] = [{ wch: 14 }, { wch: 18 }, { wch: 40 }, { wch: 28 }, { wch: 26 }, { wch: 26 }, { wch: 18 }, { wch: 18 }];
   XLSX.utils.book_append_sheet(wb, wsVch, 'Audit_Vouchers');
 
-  const filename = `SAS4ERP_Sector_${sector.code}_Expense_Breakdown_${dateStr}.xlsx`;
+  const filename = `Shaduman4Erp_Sector_${sector.code}_Expense_Breakdown_${dateStr}.xlsx`;
   XLSX.writeFile(wb, filename);
   return filename;
 };
@@ -704,7 +704,7 @@ export const exportSingleSectorToExcel = (
  */
 export const exportSingleSectorToPdf = (
   sector: HoldingSectorKpi,
-  holdingName: string = 'SAS4ERP Holding Group'
+  holdingName: string = 'Shaduman4Erp Holding Group'
 ) => {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const dateStr = new Date().toISOString().split('T')[0];
@@ -718,7 +718,7 @@ export const exportSingleSectorToPdf = (
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('SAS4ERP ENTERPRISE HOLDING SUITE', 14, 10);
+  doc.text('Shaduman4Erp ENTERPRISE HOLDING SUITE', 14, 10);
   doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225);
   doc.text('EXECUTIVE SECTOR AUDIT & DETAILED EXPENSE STATEMENT', 14, 16);
@@ -816,7 +816,7 @@ export const exportSingleSectorToPdf = (
     }
   });
 
-  const filename = `SAS4ERP_Sector_${sector.code}_Expense_Statement_${dateStr}.pdf`;
+  const filename = `Shaduman4Erp_Sector_${sector.code}_Expense_Statement_${dateStr}.pdf`;
   doc.save(filename);
   return filename;
 };

@@ -25,7 +25,7 @@ export const PWAInstallButton: React.FC = () => {
             ? 'تثبيت التطبيق على جهازك (PWA)'
             : language === 'ku'
             ? 'داگرتن و دامەزراندنی ئەپ لەسەر ئامێرەکەت (PWA)'
-            : 'Install SAS4ERP App (PWA)'
+            : 'Install Shaduman4Erp App (PWA)'
         }
       >
         <Download className="w-3.5 h-3.5" />

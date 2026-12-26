@@ -542,7 +542,7 @@ export const HardwareAssetTrackingView: React.FC = () => {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `SAS_Holding_ERP_User_Manual_Trilingual_2026.docx`;
+                a.download = `Shaduman4Erp_ERP_User_Manual_Trilingual_2026.docx`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -991,7 +991,7 @@ export const HardwareAssetTrackingView: React.FC = () => {
               <div className="flex items-center justify-between border-b-2 border-slate-900 pb-3">
                 <div>
                   <h4 className="font-black text-sm uppercase tracking-wider text-slate-900">
-                    SAS HOLDING GROUP
+                    SHADUMAN4ERP HOLDING GROUP
                   </h4>
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">
                     IT INFRASTRUCTURE ASSET

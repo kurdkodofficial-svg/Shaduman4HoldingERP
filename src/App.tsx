@@ -40,6 +40,8 @@ import { UserRolesManagementModal } from './components/UserRolesManagementModal'
 import { VendorLicenseHubModule } from './components/VendorLicenseHubModule';
 import { LicenseActivationModal } from './components/LicenseActivationModal';
 import { SupabaseAuthModal } from './components/SupabaseAuthModal';
+import { AutoDomTranslator } from './components/translation/AutoDomTranslator';
+import { TranslationStudioModal } from './components/translation/TranslationStudioModal';
 import { hasModuleAccess, ALL_SYSTEM_MODULES } from './utils/rbacPermissions';
 import { useLanguage } from './context/LanguageContext';
 
@@ -171,6 +173,8 @@ const MainContent: React.FC = () => {
       <SkylineBackgroundModal />
       <UserRolesManagementModal />
       <SupabaseAuthModal />
+      <TranslationStudioModal />
+      <AutoDomTranslator />
 
       {/* Global System License & Hardware Lock Activation Modal */}
       <LicenseActivationModal
@@ -209,7 +213,7 @@ class AppErrorBoundary extends React.Component<
         <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6 text-center">
           <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-2xl">
             <div className="text-3xl">🛡️</div>
-            <h2 className="text-lg font-black">SAS4ERP Recovery Mode</h2>
+            <h2 className="text-lg font-black">Shaduman4Erp Recovery Mode</h2>
             <p className="text-xs text-slate-400 font-mono break-words">{this.state.errorMessage}</p>
             <button
               onClick={() => {

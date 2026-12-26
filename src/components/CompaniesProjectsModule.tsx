@@ -1159,7 +1159,6 @@ export const CompaniesProjectsModule: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700 mb-1">بەڕێوەبەری گشتی (GM)</label>
                   <input
                     type="text"
-                    required
                     value={editingCompany.generalManager || ''}
                     onChange={(e) => setEditingCompany({ ...editingCompany, generalManager: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3 py-2 text-xs focus:bg-white focus:border-blue-500 focus:outline-none"
@@ -1653,7 +1652,7 @@ export const CompaniesProjectsModule: React.FC = () => {
             </div>
 
             <div className="p-3 bg-blue-50/70 border border-blue-200/80 rounded-2xl text-[11px] text-blue-900 leading-relaxed">
-              <strong>سیستەمی SAS4ERP:</strong> بەشە سەرەکییەکان (دارایی، سکیوریتی و HSE، سەرچاوە مرۆییەکان HR، کارگێڕی، کڕین، کۆگا و ئەندازیاری) خۆکارانە بوونیان هەیە. دەتوانیت هەر بەشێکی زیاتری تر لەم فۆڕمەوە زیاد بکەیت.
+              <strong>سیستەمی Shaduman4Erp:</strong> بەشە سەرەکییەکان (دارایی، سکیوریتی و HSE، سەرچاوە مرۆییەکان HR، کارگێڕی، کڕین، کۆگا و ئەندازیاری) خۆکارانە بوونیان هەیە. دەتوانیت هەر بەشێکی زیاتری تر لەم فۆڕمەوە زیاد بکەیت.
             </div>
 
             <form onSubmit={handleSaveCustomDept} className="space-y-3">

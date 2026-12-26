@@ -142,7 +142,7 @@ export const DigitalSignatureStudio: React.FC<DigitalSignatureStudioProps> = ({
     const epoch = now.getTime();
     const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
     const key = `KEY-SHA256-${randomHex}-${epoch.toString().slice(-6)}`;
-    const cert = `SAS-CERT-${now.getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}-${stampScope}`;
+    const cert = `S4E-CERT-${now.getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}-${stampScope}`;
     const hash = `HMAC-SHA256:${Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('')}`;
 
     setEncryptedTimestamp(isoTime);
@@ -292,7 +292,7 @@ export const DigitalSignatureStudio: React.FC<DigitalSignatureStudioProps> = ({
   const currentEntityDetails = useMemo(() => {
     if (stampScope === 'HOLDING') {
       return {
-        name: holding.name || 'SAS Holding International',
+        name: holding.name || 'Shaduman4Erp Holding',
         nameKu: holding.nameKu || 'هۆڵدینگی نێودەوڵەتی ساس',
         nameAr: holding.nameAr || 'مجموعة ساس الدولية القابضة',
         code: 'HOLDING-HQ',
@@ -1081,7 +1081,7 @@ export const DigitalSignatureStudio: React.FC<DigitalSignatureStudioProps> = ({
                   OFFICIAL EXECUTIVE AUTHORIZATION VOUCHER
                 </span>
                 <h1 className="text-xl font-black text-slate-900 tracking-tight">
-                  {holding.name || 'SAS HOLDING INTERNATIONAL'}
+                  {holding.name || 'SHADUMAN4ERP HOLDING'}
                 </h1>
                 <p className="text-xs text-slate-600 font-semibold">
                   {currentEntityDetails.name} • {selectedPO?.poNumber || 'VOUCHER-REQ'}

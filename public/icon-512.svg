@@ -28,6 +28,6 @@
   <line x1="256" y1="190" x2="256" y2="350" stroke="#38bdf8" stroke-width="8"/>
   <!-- Crown inside center node -->
   <path d="M 236 330 L 246 312 L 256 324 L 266 312 L 276 330 Z" fill="#ffffff"/>
-  <text x="256" y="445" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="44" letter-spacing="4">SAS4ERP</text>
+  <text x="256" y="445" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="44" letter-spacing="4">Shaduman4Erp</text>
   <text x="256" y="475" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="600" font-size="18" letter-spacing="1">OFFLINE &amp; MESH RESILIENT</text>
 </svg>

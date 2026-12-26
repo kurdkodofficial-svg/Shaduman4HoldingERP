@@ -347,7 +347,7 @@ export const RealtimeCameraQrScannerModal: React.FC<RealtimeCameraQrScannerModal
           destinationSiteName: chosenSite.nameEn,
           purpose: checkoutPurpose,
           expectedReturnDate,
-          authorizedBy: 'SAS IT Infrastructure Lead',
+          authorizedBy: 'Shaduman4Erp IT Infrastructure Lead',
           notes: checkoutNotes.trim() || 'Checked out via Real-Time Camera QR Scanner'
         })
       });
@@ -386,7 +386,7 @@ export const RealtimeCameraQrScannerModal: React.FC<RealtimeCameraQrScannerModal
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          receivedBy: 'SAS IT Asset Controller',
+          receivedBy: 'Shaduman4Erp IT Asset Controller',
           notes: 'Returned to warehouse inventory via Real-Time Camera QR Scanner'
         })
       });

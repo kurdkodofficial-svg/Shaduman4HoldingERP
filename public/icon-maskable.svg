@@ -23,6 +23,6 @@
     <line x1="362" y1="170" x2="256" y2="330" stroke="#fbbf24" stroke-width="8"/>
     <line x1="256" y1="190" x2="256" y2="330" stroke="#38bdf8" stroke-width="8"/>
     <path d="M 236 310 L 246 292 L 256 304 L 266 292 L 276 310 Z" fill="#ffffff"/>
-    <text x="256" y="420" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="44" letter-spacing="4">SAS4ERP</text>
+    <text x="256" y="420" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="900" font-size="44" letter-spacing="4">Shaduman4Erp</text>
   </g>
 </svg>

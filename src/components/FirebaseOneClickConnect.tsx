@@ -177,7 +177,7 @@ export const FirebaseOneClickConnect: React.FC<FirebaseOneClickConnectProps> = (
         .replace(/[^a-zA-Z0-9_-]/g, '_')
         .slice(0, 40);
       a.href = url;
-      a.download = `SAS4ERP_Backup_${safeName}_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `Shaduman4Erp_Backup_${safeName}_${new Date().toISOString().split('T')[0]}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -241,7 +241,7 @@ export const FirebaseOneClickConnect: React.FC<FirebaseOneClickConnectProps> = (
             parsed.holding?.nameKu ||
             parsed.holding?.name ||
             parsed.tenantCode ||
-            'SAS4ERP Backup',
+            'Shaduman4Erp Backup',
           companiesCount: Array.isArray(parsed.companies) ? parsed.companies.length : 0,
           projectsCount: Array.isArray(parsed.projects) ? parsed.projects.length : 0,
           poCount: Array.isArray(parsed.purchaseOrders) ? parsed.purchaseOrders.length : 0,
@@ -251,10 +251,10 @@ export const FirebaseOneClickConnect: React.FC<FirebaseOneClickConnectProps> = (
       } catch {
         setRestoreError(
           language === 'ku'
-            ? 'فایلەکە باکئەپێکی دروستی SAS4ERP نییە (JSON نادروستە).'
+            ? 'فایلەکە باکئەپێکی دروستی Shaduman4Erp نییە (JSON نادروستە).'
             : language === 'ar'
-              ? 'الملف ليس نسخة احتياطية صالحة لنظام SAS4ERP.'
-              : 'Selected file is not a valid SAS4ERP JSON backup.'
+              ? 'الملف ليس نسخة احتياطية صالحة لنظام Shaduman4Erp.'
+              : 'Selected file is not a valid Shaduman4Erp JSON backup.'
         );
       }
     };

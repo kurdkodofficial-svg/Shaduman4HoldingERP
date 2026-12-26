@@ -1044,7 +1044,7 @@ export const ProjectReportsModule: React.FC<ProjectReportsModuleProps> = ({
             <div className="border border-slate-300 rounded-2xl p-8 bg-amber-50/10 shadow-inner relative space-y-6 text-slate-800">
               {/* Watermark */}
               <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none select-none">
-                <span className="text-7xl font-black text-slate-900 rotate-[-25deg]">SAS4ERP HOLDING</span>
+                <span className="text-7xl font-black text-slate-900 rotate-[-25deg]">Shaduman4Erp HOLDING</span>
               </div>
 
               {/* Header */}
@@ -1120,7 +1120,7 @@ export const ProjectReportsModule: React.FC<ProjectReportsModuleProps> = ({
                     )}
                   </div>
                   <div className="text-[9px] text-slate-400 text-center font-mono mt-1">
-                    Stamp ID: PM-SAS-CERT-{previewingReport.id}
+                    Stamp ID: PM-S4E-CERT-{previewingReport.id}
                   </div>
                 </div>
 

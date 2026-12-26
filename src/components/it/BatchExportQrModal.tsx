@@ -219,7 +219,7 @@ export const BatchExportQrModal: React.FC<BatchExportQrModalProps> = ({
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
-        doc.text('SAS HOLDING ERP - IT INFRASTRUCTURE & HARDWARE OPERATIONS', marginX, 9.5);
+        doc.text('SHADUMAN4ERP - IT INFRASTRUCTURE & HARDWARE OPERATIONS', marginX, 9.5);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
@@ -240,7 +240,7 @@ export const BatchExportQrModal: React.FC<BatchExportQrModalProps> = ({
         doc.setFontSize(7);
         doc.setTextColor(148, 163, 184); // Slate 400
         doc.text(
-          `CONFIDENTIAL - SAS HOLDING ERP CRYPTOGRAPHIC HARDWARE REGISTRY - PAGE ${pageIndex + 1} OF ${totalPages}`,
+          `CONFIDENTIAL - SHADUMAN4ERP CRYPTOGRAPHIC HARDWARE REGISTRY - PAGE ${pageIndex + 1} OF ${totalPages}`,
           pageWidth / 2,
           pageHeight - 7,
           { align: 'center' }
@@ -284,7 +284,7 @@ export const BatchExportQrModal: React.FC<BatchExportQrModalProps> = ({
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7);
-        doc.text('SAS HOLDING', x + 3, y + 5.5);
+        doc.text('SHADUMAN4ERP', x + 3, y + 5.5);
 
         // Asset Tag Badge on Right
         doc.setFillColor(245, 158, 11); // Amber
@@ -393,7 +393,7 @@ export const BatchExportQrModal: React.FC<BatchExportQrModalProps> = ({
         }
       }
 
-      const filename = `SAS_Holding_Hardware_QR_Sheet_30D_Maintenance_${dateStr}.pdf`;
+      const filename = `Shaduman4Erp_Hardware_QR_Sheet_30D_Maintenance_${dateStr}.pdf`;
       doc.save(filename);
 
       onExportSuccess({

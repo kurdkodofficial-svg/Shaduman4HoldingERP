@@ -62,7 +62,7 @@ export const INITIAL_KELEGRAM_CHATS: KelegramChat[] = [
     lastMessageText: 'سیستەم ئامادەیە! کلیک لە دوگمەکانی خوارەوە بکە بۆ زانیاری خێرا.',
     lastMessageTime: '11:15',
     folder: 'bots',
-    bio: 'بۆتی ناوخۆیی سیستەمی SAS4ERP بۆ ڕاپۆرتی خێرا، چاودێری بودجە، پرۆژەکان، و زەنگی ئاگاداری.',
+    bio: 'بۆتی ناوخۆیی سیستەمی Shaduman4Erp بۆ ڕاپۆرتی خێرا، چاودێری بودجە، پرۆژەکان، و زەنگی ئاگاداری.',
     username: 'KelegramERPBot',
   },
   {
@@ -252,7 +252,7 @@ export const INITIAL_KELEGRAM_MESSAGES: Record<string, KelegramMessage[]> = {
       senderName: 'بۆتی هۆشمەندی کەڵەگرام',
       text: `بەخێربێیت بۆ کەڵەگرام 🚀
 
-ئەمە بۆتی هۆشمەندی ناوخۆیی سیستەمی SAS4ERP یە. دەتوانیت لە ڕێگەی فەرمانە خێراکان یان دوگمەکانی خوارەوە دەستبەجێ زانیاری و دۆخی کۆمپانیاکان وەربگریت:`,
+ئەمە بۆتی هۆشمەندی ناوخۆیی سیستەمی Shaduman4Erp یە. دەتوانیت لە ڕێگەی فەرمانە خێراکان یان دوگمەکانی خوارەوە دەستبەجێ زانیاری و دۆخی کۆمپانیاکان وەربگریت:`,
       timestamp: '09:00',
       status: 'read',
       isOutgoing: false,

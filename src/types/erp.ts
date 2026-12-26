@@ -169,7 +169,7 @@ export interface HoldingGroup {
   totalExpensesUSD: number;
   logoUrl?: string;
   isConfigured: boolean;
-  systemPlatformName?: string; // 'SAS4ERP'
+  systemPlatformName?: string; // 'Shaduman4Erp'
   defaultSignatureUrl?: string; // Holding Owner electronic signature
   defaultSealUrl?: string; // Holding corporate seal
 }

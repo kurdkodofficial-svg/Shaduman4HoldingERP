@@ -169,7 +169,7 @@ export const LicenseActivationModal: React.FC<LicenseActivationModalProps> = ({
       await fetch(getApiUrl('/api/license/reset-trial'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ holdingName: holdingName || 'SAS Holding Evaluation Client' })
+        body: JSON.stringify({ holdingName: holdingName || 'Shaduman4Erp Evaluation Client' })
       });
     } catch {}
   };
@@ -297,7 +297,7 @@ export const LicenseActivationModal: React.FC<LicenseActivationModalProps> = ({
                 <h3 className="font-black text-slate-900 text-base sm:text-lg">
                   {isMasterUnlocked && activeTab === 'generator'
                     ? (language === 'ku' ? '👑 ستۆدیۆی خاوەنی سەکۆ (Vendor Key Studio)' : '👑 Platform Owner Key Studio')
-                    : (language === 'ku' ? 'سیستەمی کاراکردن و نوێکردنەوەی لایسنس' : 'SAS4ERP License & Node Authorization')}
+                    : (language === 'ku' ? 'سیستەمی کاراکردن و نوێکردنەوەی لایسنس' : 'Shaduman4Erp License & Node Authorization')}
                 </h3>
                 <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase border ${
                   license.licenseType === 'VIP_OWNER_GIFT'
@@ -607,7 +607,7 @@ export const LicenseActivationModal: React.FC<LicenseActivationModalProps> = ({
 
             {/* Discreet Vendor PIN Access Trigger in footer (clients only see a muted copyright & PIN gate link) */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-              <span className="text-[11px] font-mono text-slate-400">SAS4ERP Sovereign OS • Hardware-Bound Node Lock</span>
+              <span className="text-[11px] font-mono text-slate-400">Shaduman4Erp Sovereign OS • Hardware-Bound Node Lock</span>
               <button
                 type="button"
                 onClick={() => {
@@ -776,7 +776,7 @@ export const LicenseActivationModal: React.FC<LicenseActivationModalProps> = ({
                     type="text"
                     value={genClientHw}
                     onChange={(e) => setGenClientHw(e.target.value)}
-                    placeholder="SAS-NODE-XXXX-XXXX"
+                    placeholder="S4E-NODE-XXXX-XXXX"
                     className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 font-mono text-xs text-slate-900 uppercase font-semibold focus:outline-none focus:border-amber-500"
                   />
                 </div>

@@ -67,9 +67,9 @@ export const RoarAiDeployModal: React.FC<RoarAiDeployModalProps> = ({ isOpen, on
             <div className="min-w-0">
               <h2 className="text-sm font-bold text-neutral-950 truncate">
                 {getUIText(language, {
-                  ku: 'بڵاوکردنەوەی SAS4ERP لەسەر Roar AI',
-                  ar: 'نشر نظام SAS4ERP على منصة Roar AI',
-                  en: 'Deploy SAS4ERP to Roar AI',
+                  ku: 'بڵاوکردنەوەی Shaduman4Erp لەسەر Roar AI',
+                  ar: 'نشر نظام Shaduman4Erp على منصة Roar AI',
+                  en: 'Deploy Shaduman4Erp to Roar AI',
                 })}
               </h2>
               <p className="text-xs text-neutral-500 truncate">
@@ -113,7 +113,7 @@ export const RoarAiDeployModal: React.FC<RoarAiDeployModalProps> = ({ isOpen, on
             </div>
             <a
               href={getApiUrl('/api/export-codebase-zip?target=roar-ai')}
-              download="SAS4ERP-RoarAI-Deploy-Ready.zip"
+              download="Shaduman4Erp-RoarAI-Deploy-Ready.zip"
               className="h-9 px-4 rounded-xl bg-[#141416] hover:bg-[#27272A] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />

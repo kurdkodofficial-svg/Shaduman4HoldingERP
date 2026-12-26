@@ -269,7 +269,7 @@ export const WHY_CHOOSE_POINTS = [
 ];
 
 /**
- * Generates Microsoft Word document (.docx) for "Why Choose SAS4ERP" with Comparison Table
+ * Generates Microsoft Word document (.docx) for "Why Choose Shaduman4Erp" with Comparison Table
  */
 export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions = {}): Promise<Blob> {
   const includeKu = options.includeKurdish !== false;
@@ -285,7 +285,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
       spacing: { after: 120, before: 200 },
       children: [
         new TextRun({
-          text: 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی SAS4ERP)',
+          text: 'بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی Shaduman4Erp)',
           bold: true,
           size: 34,
           color: '1E3A8A'
@@ -297,7 +297,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
       spacing: { after: 150 },
       children: [
         new TextRun({
-          text: 'Why Choose SAS4ERP? — Strategic Differentiators & Comparative Matrix',
+          text: 'Why Choose Shaduman4Erp? — Strategic Differentiators & Comparative Matrix',
           bold: true,
           size: 24,
           color: '2563EB'
@@ -309,7 +309,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
       spacing: { after: 260 },
       children: [
         new TextRun({
-          text: 'لماذا استخدام منظومة SAS4ERP؟ — جدول المقارنة الاستراتيجي والمزايا التنافسية الحصرية',
+          text: 'لماذا استخدام منظومة Shaduman4Erp؟ — جدول المقارنة الاستراتيجي والمزايا التنافسية الحصرية',
           bold: true,
           size: 22,
           color: '0F172A'
@@ -340,7 +340,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
                 new Paragraph({
                   children: [
                     new TextRun({ text: 'وەشان / Edition: ', bold: true }),
-                    new TextRun({ text: 'SAS4ERP Industrial v5.0 (November 2026)' })
+                    new TextRun({ text: 'Shaduman4Erp Industrial v5.0 (November 2026)' })
                   ]
                 })
               ]
@@ -359,7 +359,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
       spacing: { before: 200, after: 120 },
       children: [
         new TextRun({
-          text: 'خشتەی بەراوردی سیستەمی SAS4ERP لەگەڵ سیستەمەکانی تر (SAP, Oracle, Odoo)',
+          text: 'خشتەی بەراوردی سیستەمی Shaduman4Erp لەگەڵ سیستەمەکانی تر (SAP, Oracle, Odoo)',
           bold: true,
           size: 26,
           color: '1E3A8A'
@@ -377,7 +377,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
             }),
             new TableCell({
               shading: { fill: '2563EB', type: ShadingType.CLEAR },
-              children: [new Paragraph({ children: [new TextRun({ text: 'SAS4ERP Holding System', bold: true, color: 'FFFFFF' })] })]
+              children: [new Paragraph({ children: [new TextRun({ text: 'Shaduman4Erp Holding System', bold: true, color: 'FFFFFF' })] })]
             }),
             new TableCell({
               shading: { fill: '64748B', type: ShadingType.CLEAR },
@@ -425,7 +425,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { before: 300, after: 140 },
         children: [
           new TextRun({
-            text: 'بەشی کوردی: بۆچی سیستەمی SAS4ERP هەڵبژێرم؟ (١٤ خاڵی جیاکەرەوە)',
+            text: 'بەشی کوردی: بۆچی سیستەمی Shaduman4Erp هەڵبژێرم؟ (١٤ خاڵی جیاکەرەوە)',
             bold: true,
             size: 26,
             color: '1E3A8A'
@@ -436,7 +436,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { after: 180 },
         children: [
           new TextRun({
-            text: 'سیستەمی SAS4ERP سەکۆیەکی گشتگیری فەرماندەیی باڵای هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە بە تایبەتمەندی ٣ زمانی هاوکات، ئۆتۆماتیککردنی بەشەکان، هاوردەکردنی Drag & Drop، و ڕێگری لە فێڵکردن:',
+            text: 'سیستەمی Shaduman4Erp سەکۆیەکی گشتگیری فەرماندەیی باڵای هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە بە تایبەتمەندی ٣ زمانی هاوکات، ئۆتۆماتیککردنی بەشەکان، هاوردەکردنی Drag & Drop، و ڕێگری لە فێڵکردن:',
             italics: true,
             color: '475569'
           })
@@ -474,7 +474,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { before: 340, after: 140 },
         children: [
           new TextRun({
-            text: 'English Section: Why Choose SAS4ERP? (14 Core Differentiators)',
+            text: 'English Section: Why Choose Shaduman4Erp? (14 Core Differentiators)',
             bold: true,
             size: 26,
             color: '1E3A8A'
@@ -485,7 +485,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { after: 180 },
         children: [
           new TextRun({
-            text: 'SAS4ERP is engineered specifically for multi-subsidiary industrial conglomerates and strategic national project portfolios. Below are the key differentiators that set it apart from legacy ERP systems:',
+            text: 'Shaduman4Erp is engineered specifically for multi-subsidiary industrial conglomerates and strategic national project portfolios. Below are the key differentiators that set it apart from legacy ERP systems:',
             italics: true,
             color: '475569'
           })
@@ -523,7 +523,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { before: 340, after: 140 },
         children: [
           new TextRun({
-            text: 'القسم العربي: لماذا اختار منظومة SAS4ERP؟ (١٤ ميزة تنافسية حصرية)',
+            text: 'القسم العربي: لماذا اختار منظومة Shaduman4Erp؟ (١٤ ميزة تنافسية حصرية)',
             bold: true,
             size: 26,
             color: '1E3A8A'
@@ -534,7 +534,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
         spacing: { after: 180 },
         children: [
           new TextRun({
-            text: 'تعد منظومة SAS4ERP منصة استراتيجية لقيادة وإدارة المجموعات الاستثمارية والهولدينغ الصناعي الكبرى، وتتميز بحزمة من الخصائص الميدانية والرقابية الحصرية ومصفوفة المقارنة المباشرة مع الأنظمة التقليدية:',
+            text: 'تعد منظومة Shaduman4Erp منصة استراتيجية لقيادة وإدارة المجموعات الاستثمارية والهولدينغ الصناعي الكبرى، وتتميز بحزمة من الخصائص الميدانية والرقابية الحصرية ومصفوفة المقارنة المباشرة مع الأنظمة التقليدية:',
             italics: true,
             color: '475569'
           })
@@ -589,7 +589,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
 }
 
 /**
- * Opens a print-to-PDF view for "Why Choose SAS4ERP" with Comparison Matrix
+ * Opens a print-to-PDF view for "Why Choose Shaduman4Erp" with Comparison Matrix
  */
 export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
   const printWindow = window.open('', '_blank');
@@ -604,12 +604,12 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
 
   const comparisonTableHtml = `
     <div class="comparison-section">
-      <h2 style="font-size: 16pt; color: #1e3a8a; margin-bottom: 12px;">خشتەی بەراوردی فەرمی: SAS4ERP بەرامبەر سیستەمەکانی تر (SAP, Oracle, Odoo)</h2>
+      <h2 style="font-size: 16pt; color: #1e3a8a; margin-bottom: 12px;">خشتەی بەراوردی فەرمی: Shaduman4Erp بەرامبەر سیستەمەکانی تر (SAP, Oracle, Odoo)</h2>
       <table class="comp-table">
         <thead>
           <tr>
             <th style="width: 25%;">تایبەتمەندی / Feature</th>
-            <th style="width: 45%; background: #1e40af; color: white;">SAS4ERP Holding System</th>
+            <th style="width: 45%; background: #1e40af; color: white;">Shaduman4Erp Holding System</th>
             <th style="width: 30%; background: #64748b; color: white;">سیستەمەکانی تر (SAP, Odoo, Oracle)</th>
           </tr>
         </thead>
@@ -642,7 +642,7 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
       <div class="badge">بەشی کوردی سۆرانی</div>
       <h2>بۆچی ئەم سیستەمە بەکاربێنم؟ (١٤ خاڵی جیاکەرەوەی سەرەکی)</h2>
       <p class="intro-p">
-        سیستەمی کارگێڕی SAS4ERP سەکۆیەکی فەرماندەیی باڵای هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە بە تایبەتمەندی کارکردنی ٣ زمانی هاوکات، ئۆتۆماتیککردنی بەشەکان، هاوردەکردنی Drag & Drop، ڕێگری لە فێڵ و کارکردنی ئۆفلاین.
+        سیستەمی کارگێڕی Shaduman4Erp سەکۆیەکی فەرماندەیی باڵای هۆڵدینگە کە بۆ چاودێریکردن و ئاراستەکردنی کۆمپانیا باڵکێشەکان و پڕۆژە نیشتمانییەکان دروستکراوە بە تایبەتمەندی کارکردنی ٣ زمانی هاوکات، ئۆتۆماتیککردنی بەشەکان، هاوردەکردنی Drag & Drop، ڕێگری لە فێڵ و کارکردنی ئۆفلاین.
       </p>
       <div class="cards-grid">
         ${WHY_CHOOSE_POINTS.map(pt => `
@@ -658,7 +658,7 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
   const enContent = includeEn ? `
     <div class="lang-section ltr" dir="ltr">
       <div class="badge">English Section</div>
-      <h2>Why Choose SAS4ERP? (14 Core Differentiators)</h2>
+      <h2>Why Choose Shaduman4Erp? (14 Core Differentiators)</h2>
       <p class="intro-p">
         Built specifically for multi-company holding conglomerates and strategic national infrastructure projects with simultaneous trilingual operation, automated department provisioning, drag & drop data onboarding, offline resilience and AI-powered fraud safeguards.
       </p>
@@ -676,7 +676,7 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
   const arContent = includeAr ? `
     <div class="lang-section rtl" dir="rtl">
       <div class="badge">القسم العربي</div>
-      <h2>لماذا اختار منظومة SAS4ERP؟ (١٤ ميزة تنافسية حصرية)</h2>
+      <h2>لماذا اختار منظومة Shaduman4Erp؟ (١٤ ميزة تنافسية حصرية)</h2>
       <p class="intro-p">
         منظومة قيادية متطورة لإدارة المجموعات الاستثمارية والهولدينغ الصناعي الكبرى والمشاريع الاستراتيجية مع دعم تشغيل ثلاث لغات متزامنة، والتوليد الآلي لـ ٩ أقسام، واستيراد البيانات بالسحب والإفلات، ودعم كامل للتشغيل دون إنترنت ورادار الذكاء الاصطناعي لكشف المخاطر.
       </p>
@@ -696,7 +696,7 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
     <html lang="ku" dir="auto">
     <head>
       <meta charset="UTF-8">
-      <title>بۆچی ئەم سیستەمە بەکاربێنم - SAS4ERP Competitive Differentiators</title>
+      <title>بۆچی ئەم سیستەمە بەکاربێنم - Shaduman4Erp Competitive Differentiators</title>
       <style>
         @page { size: A4; margin: 18mm 15mm; }
         body {
@@ -809,8 +809,8 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
         </div>
 
         <div class="header-cover">
-          <h1>بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی SAS4ERP)</h1>
-          <p>Why Choose SAS4ERP Enterprise? • خشتەی بەراورد لەگەڵ SAP, Oracle, Odoo</p>
+          <h1>بۆچی ئەم سیستەمە بەکاربێنم؟ (خاڵە جیاکەرەوەکانی Shaduman4Erp)</h1>
+          <p>Why Choose Shaduman4Erp Enterprise? • خشتەی بەراورد لەگەڵ SAP, Oracle, Odoo</p>
         </div>
 
         ${comparisonTableHtml}

@@ -136,7 +136,7 @@ export class PrintManagerService {
           </style>
         </head>
         <body>
-          <div class="center bold" style="font-size: 13px;">SAS4ERP ENTERPRISE</div>
+          <div class="center bold" style="font-size: 13px;">Shaduman4Erp ENTERPRISE</div>
           <div class="center bold">OFFICIAL PURCHASE ORDER</div>
           <div class="center">${po.poNumber}</div>
           <div class="center" style="font-size: 9px;">${new Date().toLocaleString()}</div>
@@ -185,7 +185,7 @@ export class PrintManagerService {
           ` : ''}
 
           <div class="divider"></div>
-          <div class="center" style="font-size: 9px;">*** THANK YOU - SAS4ERP SYSTEM ***</div>
+          <div class="center" style="font-size: 9px;">*** THANK YOU - Shaduman4Erp SYSTEM ***</div>
         </body>
         </html>
       `;
@@ -234,7 +234,7 @@ export class PrintManagerService {
         <table class="header-table">
           <tr>
             <td>
-              <div class="subtitle">SAS4ERP HOLDING MANAGEMENT SYSTEM</div>
+              <div class="subtitle">Shaduman4Erp HOLDING MANAGEMENT SYSTEM</div>
               <h1 class="title">OFFICIAL PURCHASE ORDER</h1>
               <div style="font-size: 11px; color: #475569;">Central Corporate Procurement & Requisition Voucher</div>
             </td>
@@ -340,7 +340,7 @@ export class PrintManagerService {
         </div>
 
         <div class="footer">
-          SAS4ERP Cloud & Network Printing Dispatcher • Document ID: ${po.id} • Printed: ${new Date().toLocaleString()}
+          Shaduman4Erp Cloud & Network Printing Dispatcher • Document ID: ${po.id} • Printed: ${new Date().toLocaleString()}
         </div>
       </body>
       </html>
@@ -431,7 +431,7 @@ export class PrintManagerService {
         ` : ''}
 
         <div class="footer">
-          <div>SAS4ERP Automated Enterprise Reporting Engine • Confidential Document</div>
+          <div>Shaduman4Erp Automated Enterprise Reporting Engine • Confidential Document</div>
           <div>Cryptographic Verification Hash: ${report.verifiedHash || 'SIG-KPI-AUTHENTIC-2026'}</div>
         </div>
       </body>

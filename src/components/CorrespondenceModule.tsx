@@ -300,7 +300,7 @@ export const CorrespondenceModule: React.FC = () => {
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-md bg-blue-500/30 text-blue-200 font-mono text-[10px] font-bold tracking-wider">SAS4ERP GOVERNANCE PIPELINE</span>
+              <span className="px-2 py-0.5 rounded-md bg-blue-500/30 text-blue-200 font-mono text-[10px] font-bold tracking-wider">Shaduman4Erp GOVERNANCE PIPELINE</span>
               <span className="text-xs font-bold text-amber-400">یاسای پلەبەندی هۆلدینگ</span>
             </div>
             <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">

@@ -284,7 +284,7 @@ export const DepartmentInspectionModal: React.FC<DepartmentInspectionModalProps>
             <span className="text-[11px] text-slate-400 font-medium block">تۆماری بەستنەوە بە هۆلدینگ:</span>
             <span className="text-xs font-bold text-emerald-700 flex items-center gap-1 mt-1">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              بەستراوە بە SAS4ERP HQ
+              بەستراوە بە Shaduman4Erp HQ
             </span>
           </div>
         </div>

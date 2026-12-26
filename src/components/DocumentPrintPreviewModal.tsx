@@ -160,7 +160,7 @@ export const DocumentPrintPreviewModal: React.FC<DocumentPrintPreviewModalProps>
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black text-xl">
-                        SAS
+                        S4E
                       </div>
                     )}
                     <div>
@@ -171,7 +171,7 @@ export const DocumentPrintPreviewModal: React.FC<DocumentPrintPreviewModalProps>
                         {companyTitle} • {projectTitle}
                       </p>
                       <p className="text-[11px] text-slate-400 font-mono mt-0.5">
-                        {holding.headquarters || 'Executive Headquarters'} • Reg: {holding.legalRegistration || 'REG-SAS-2026'}
+                        {holding.headquarters || 'Executive Headquarters'} • Reg: {holding.legalRegistration || 'REG-S4E-2026'}
                       </p>
                     </div>
                   </div>
@@ -341,7 +341,7 @@ export const DocumentPrintPreviewModal: React.FC<DocumentPrintPreviewModalProps>
 
                 {/* Document Verification Footer Bar */}
                 <div className="flex items-center justify-between text-[10px] text-slate-400 mt-6 pt-3 border-t border-slate-200 font-mono">
-                  <span>SAS ERP Electronic Governance Platform • Validated Tamper-Evident Record</span>
+                  <span>Shaduman4Erp Electronic Governance Platform • Validated Tamper-Evident Record</span>
                   <span>Print Generated: {new Date().toLocaleString()}</span>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export const DocumentPrintPreviewModal: React.FC<DocumentPrintPreviewModalProps>
                     * {purchaseOrder.poNumber} *
                   </div>
                   <div className="text-[8px] text-slate-400">
-                    GATE SCAN CODE • SAS ERP DISPATCH
+                    GATE SCAN CODE • Shaduman4Erp DISPATCH
                   </div>
                 </div>
               </div>

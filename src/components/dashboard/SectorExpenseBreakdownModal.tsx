@@ -36,7 +36,7 @@ export const SectorExpenseBreakdownModal: React.FC<SectorExpenseBreakdownModalPr
   isOpen,
   onClose,
   sector,
-  holdingName = 'SAS4ERP Holding Group',
+  holdingName = 'Shaduman4Erp Holding Group',
   onEditSector,
 }) => {
   const { language } = useLanguage();

@@ -38,7 +38,7 @@ import { openUserManualPrintView } from '../utils/userManualPdfGenerator';
 import {
   generateWhyChooseSAS4ERPDocx,
   openWhyChooseSAS4ERPPdfView
-} from '../utils/whyChooseSAS4ERPGenerator';
+} from '../utils/whyChooseShaduman4ErpGenerator';
 import { getRemainingTrialDays } from '../utils/licenseManager';
 import {
   DashboardSettings,
@@ -141,7 +141,7 @@ export const HoldingOwnerDashboard: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SAS4ERP_Enterprise_User_Manual_Trilingual_${new Date().toISOString().split('T')[0]}.docx`;
+      a.download = `Shaduman4Erp_Enterprise_User_Manual_Trilingual_${new Date().toISOString().split('T')[0]}.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -164,7 +164,7 @@ export const HoldingOwnerDashboard: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Why_Choose_SAS4ERP_Comparison_Dossier_${new Date().toISOString().split('T')[0]}.docx`;
+      a.download = `Why_Choose_Shaduman4Erp_Comparison_Dossier_${new Date().toISOString().split('T')[0]}.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1513,7 +1513,7 @@ export const HoldingOwnerDashboard: React.FC = () => {
             <span>
               {isDownloadingWhyDocx
                 ? '...'
-                : getUIText(language, { en: 'Brief (.docx)', ku: 'بۆچی SAS4ERP', ar: 'ملف المقارنة' })}
+                : getUIText(language, { en: 'Brief (.docx)', ku: 'بۆچی Shaduman4Erp', ar: 'ملف المقارنة' })}
             </span>
           </button>
           <button

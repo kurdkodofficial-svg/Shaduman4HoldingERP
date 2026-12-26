@@ -164,7 +164,7 @@ export const SmartSyncRelayView: React.FC = () => {
         documentNumber: `DISCOVERY-RELAY-${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`,
         category: 'IT_INFRASTRUCTURE',
         contentSummary: language === 'ku'
-          ? `خشتەی لیسی دینامیکی و دیسکەڤەری بۆ ${nodes.length} پڕۆژە و لق. هەموو لقەکان بەبێ ئایپی جێگیر (Static IP) و بە پرۆتۆکۆڵی SAS-DYNAMIC-RELAY-V2 کاردەکەن.`
+          ? `خشتەی لیسی دینامیکی و دیسکەڤەری بۆ ${nodes.length} پڕۆژە و لق. هەموو لقەکان بەبێ ئایپی جێگیر (Static IP) و بە پرۆتۆکۆڵی S4E-DYNAMIC-RELAY-V2 کاردەکەن.`
           : `Dynamic IP discovery and relay routing status covering ${nodes.length} project sites. Zero static IP requirement achieved across Kurdistan & Iraq.`
       });
     }
@@ -195,7 +195,7 @@ export const SmartSyncRelayView: React.FC = () => {
                   Central Discovery Service: ONLINE
                 </span>
                 <span className="text-xs font-mono text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-full border border-slate-700">
-                  Protocol: SAS-DYNAMIC-RELAY-V2
+                  Protocol: S4E-DYNAMIC-RELAY-V2
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black text-white">

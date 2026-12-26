@@ -271,10 +271,10 @@ export const ElectronicSignatureModal: React.FC<ElectronicSignatureModalProps> =
     ctx.font = '9px monospace';
     ctx.fillText(sealHash, centerX, 212);
 
-    // Bottom arc text: SAS4ERP Platform Security
+    // Bottom arc text: Shaduman4Erp Platform Security
     ctx.fillStyle = '#92400e';
     ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('SAS ERP • TAMPER-EVIDENT SECURED', centerX, 280);
+    ctx.fillText('Shaduman4Erp • TAMPER-EVIDENT SECURED', centerX, 280);
 
     return sealCanvas.toDataURL('image/png');
   };
@@ -763,7 +763,7 @@ export const ElectronicSignatureModal: React.FC<ElectronicSignatureModalProps> =
             <span>
               {getUIText(language, {
                 en: 'Electronic signatures conform to Enterprise ERP Audit & Security Standards',
-                ku: 'واژۆ ئەلیکترۆنییەکان لەگەڵ ستانداردەکانی وردبینی SAS ERP گونجێنراون',
+                ku: 'واژۆ ئەلیکترۆنییەکان لەگەڵ ستانداردەکانی وردبینی Shaduman4Erp گونجێنراون',
                 ar: 'التواقيع الإلكترونية متوافقة مع معايير التدقيق والأمان المؤسسي'
               })}
             </span>

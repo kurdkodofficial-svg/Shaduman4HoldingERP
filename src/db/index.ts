@@ -174,7 +174,7 @@ export async function ensureExternalPostgresSchema(): Promise<void> {
         updated_at TIMESTAMP NOT NULL DEFAULT NOW()
       );
     `);
-    console.log('[SAS4ERP DB] External PostgreSQL schema verified (8 multi-tenant tables ready).');
+    console.log('[Shaduman4Erp DB] External PostgreSQL schema verified (8 multi-tenant tables ready).');
   } finally {
     client.release();
   }

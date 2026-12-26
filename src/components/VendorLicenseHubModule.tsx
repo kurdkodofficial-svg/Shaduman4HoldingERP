@@ -69,7 +69,7 @@ const INITIAL_SUBSCRIBERS: ClientSubscriberRecord[] = [
     contactName: 'ئەندازیار کاروان ئەحمەد',
     contactEmail: 'ceo@erbilheights.iq',
     contactPhone: '+964 750 445 1122',
-    hardwareFingerprint: 'SAS-NODE-4E89-B201',
+    hardwareFingerprint: 'S4E-NODE-4E89-B201',
     planTier: 'COMMERCIAL_1M',
     activeLicenseKey: 'SAS-MON-ERBILHEI-B201-1M-88A2',
     startDate: new Date(Date.now() - 25 * 86400000).toISOString(),
@@ -84,7 +84,7 @@ const INITIAL_SUBSCRIBERS: ClientSubscriberRecord[] = [
     contactName: 'دکتۆر ئاراس کەریم',
     contactEmail: 'info@slemanigrand.com',
     contactPhone: '+964 770 123 4567',
-    hardwareFingerprint: 'SAS-NODE-89F1-A3C9',
+    hardwareFingerprint: 'S4E-NODE-89F1-A3C9',
     planTier: 'COMMERCIAL_1M',
     activeLicenseKey: 'SAS-MON-SLEMANIG-A3C9-1M-44C1',
     startDate: new Date(Date.now() - 10 * 86400000).toISOString(),
@@ -99,7 +99,7 @@ const INITIAL_SUBSCRIBERS: ClientSubscriberRecord[] = [
     contactName: 'کاک بێستون عومەر',
     contactEmail: 'besitun@halabja-agro.com',
     contactPhone: '+964 750 998 7766',
-    hardwareFingerprint: 'SAS-NODE-33C2-DD41',
+    hardwareFingerprint: 'S4E-NODE-33C2-DD41',
     planTier: 'COMMERCIAL_1M',
     activeLicenseKey: 'SAS-MON-HALABJAA-DD41-1M-99Z1',
     startDate: new Date(Date.now() - 32 * 86400000).toISOString(),
@@ -114,7 +114,7 @@ const INITIAL_SUBSCRIBERS: ClientSubscriberRecord[] = [
     contactName: 'ئەندازیار شێروان بارزانی',
     contactEmail: 'sherwan@duhokinfra.iq',
     contactPhone: '+964 750 334 5566',
-    hardwareFingerprint: 'SAS-NODE-12B7-99E4',
+    hardwareFingerprint: 'S4E-NODE-12B7-99E4',
     planTier: 'COMMERCIAL_1Y',
     activeLicenseKey: 'SAS-PRO-DUHOKCOM-99E4-2026-X771',
     startDate: new Date(Date.now() - 60 * 86400000).toISOString(),
@@ -129,7 +129,7 @@ const INITIAL_SUBSCRIBERS: ClientSubscriberRecord[] = [
     contactName: 'کاک هەندرێن سەعید',
     contactEmail: 'hendren@zagros-energy.com',
     contactPhone: '+964 771 889 0011',
-    hardwareFingerprint: 'SAS-NODE-55A1-CC88',
+    hardwareFingerprint: 'S4E-NODE-55A1-CC88',
     planTier: 'VIP_OWNER_GIFT',
     activeLicenseKey: 'SAS-VIP-ZAGROSEN-CC88-L100',
     startDate: new Date().toISOString(),
@@ -370,7 +370,7 @@ export const VendorLicenseHubModule: React.FC = () => {
       contactName: newClientContact || 'بەڕێوەبەری سەرەکی',
       contactEmail: newClientEmail || 'client@holding.com',
       contactPhone: newClientPhone || '-',
-      hardwareFingerprint: newClientHw || 'SAS-NODE-UNIV-9921',
+      hardwareFingerprint: newClientHw || 'S4E-NODE-UNIV-9921',
       planTier: newClientTier,
       activeLicenseKey: genRes.licenseKey,
       startDate: new Date().toISOString(),
@@ -880,7 +880,7 @@ export const VendorLicenseHubModule: React.FC = () => {
                     type="text"
                     value={genClientHw}
                     onChange={(e) => setGenClientHw(e.target.value)}
-                    placeholder="SAS-NODE-4E89-B201"
+                    placeholder="S4E-NODE-4E89-B201"
                     className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 font-mono text-xs text-slate-900 uppercase font-semibold focus:outline-none focus:border-amber-500"
                   />
                 </div>
@@ -1451,7 +1451,7 @@ export const VendorLicenseHubModule: React.FC = () => {
                     type="text"
                     value={newClientHw}
                     onChange={(e) => setNewClientHw(e.target.value)}
-                    placeholder="SAS-NODE-XXXX-XXXX"
+                    placeholder="S4E-NODE-XXXX-XXXX"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs text-slate-900 uppercase focus:outline-none focus:border-blue-500"
                   />
                 </div>

@@ -1,4 +1,4 @@
-// SAS4ERP Advanced Offline-First & PWA Service Worker Engine
+// Shaduman4Erp Advanced Offline-First & PWA Service Worker Engine
 // Multi-Tier Caching: Precache App Shell, Cache-First Static Assets,
 // Stale-While-Revalidate HTML, Network-First with Cache Fallback for APIs & Offline Fallbacks
 
@@ -23,7 +23,7 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAS4ERP - وضع العمل دون اتصال (Offline Mode)</title>
+  <title>Shaduman4Erp - وضع العمل دون اتصال (Offline Mode)</title>
   <style>
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -90,7 +90,7 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
   <div class="card">
     <div class="badge">📡 وضع عدم الاتصال (Offline PWA)</div>
     <h1>أنت في وضع عدم الاتصال بالإنترنت</h1>
-    <p>تم تخزين واجهة ساس هولدينغ SAS4ERP مؤقتاً بواسطة Service Worker. يمكنك متابعة العمل وتصفح السجلات والبيانات المخزنة دون انقطاع.</p>
+    <p>تم تخزين واجهة Shaduman4Erp Shaduman4Erp مؤقتاً بواسطة Service Worker. يمكنك متابعة العمل وتصفح السجلات والبيانات المخزنة دون انقطاع.</p>
     <button class="btn" onclick="window.location.reload()">إعادة المحاولة والمزامنة</button>
   </div>
 </body>
@@ -101,7 +101,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then((cache) => {
       return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-        console.warn('[SAS4ERP-SW] Pre-caching asset warning (non-fatal):', err);
+        console.warn('[Shaduman4Erp-SW] Pre-caching asset warning (non-fatal):', err);
       });
     }).then(() => self.skipWaiting())
   );
@@ -114,7 +114,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== STATIC_CACHE && key !== RUNTIME_CACHE && key !== API_CACHE) {
-            console.log('[SAS4ERP-SW] Removing stale cache:', key);
+            console.log('[Shaduman4Erp-SW] Removing stale cache:', key);
             return caches.delete(key);
           }
         })

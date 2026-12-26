@@ -95,7 +95,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(16);
       doc.setTextColor(255, 255, 255);
-      doc.text(holding?.name || 'SAS HOLDING GROUP ENTERPRISE', 14, 15);
+      doc.text(holding?.name || 'SHADUMAN4ERP HOLDING GROUP', 14, 15);
 
       doc.setFontSize(9);
       doc.setFont('helvetica', 'normal');
@@ -218,7 +218,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       doc.setTextColor(255, 255, 255);
-      doc.text('SAS HOLDING GROUP — SECURITY AUDIT REPORT (PAGE 2/2)', 14, 12);
+      doc.text('SHADUMAN4ERP HOLDING GROUP — SECURITY AUDIT REPORT (PAGE 2/2)', 14, 12);
       doc.setFontSize(8);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(148, 163, 184);
@@ -353,9 +353,9 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       doc.setFontSize(7);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(71, 85, 105);
-      doc.text('This security report has been verified by the SAS Holding Group Cryptographic Verification Engine.', 20, yPosSign + 14);
+      doc.text('This security report has been verified by the Shaduman4Erp Holding Cryptographic Verification Engine.', 20, yPosSign + 14);
       doc.text(`Digital SHA-256 Checksum: ${summary.cryptoSealHash}`, 20, yPosSign + 19);
-      doc.text(`Enforcement Mode: SAS-IP-ROAM-V2 with Central Smart Sync Relay & Discovery Enabled`, 20, yPosSign + 24);
+      doc.text(`Enforcement Mode: S4E-IP-ROAM-V2 with Central Smart Sync Relay & Discovery Enabled`, 20, yPosSign + 24);
 
       // Sign-off signature
       doc.setFont('helvetica', 'bold');
@@ -367,11 +367,11 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       doc.text('Certified Electronic Signature [VERIFIED]', pageWidth - 70, yPosSign + 33);
 
       // Save PDF file
-      doc.save(`SAS_Holding_30Day_Security_Audit_Report_${summary.reportId}.pdf`);
+      doc.save(`Shaduman4Erp_30Day_Security_Audit_Report_${summary.reportId}.pdf`);
 
       setDownloadSuccess(
         language === 'ku'
-          ? `ڕاپۆرتی ئاسایشی ٣٠ ڕۆژە (PDF) بە سەرکەوتوویی دروستکرا و دابەزێندرا: SAS_Holding_30Day_Security_Audit_Report_${summary.reportId}.pdf`
+          ? `ڕاپۆرتی ئاسایشی ٣٠ ڕۆژە (PDF) بە سەرکەوتوویی دروستکرا و دابەزێندرا: Shaduman4Erp_30Day_Security_Audit_Report_${summary.reportId}.pdf`
           : `30-Day Security Audit Report successfully generated and downloaded as PDF.`
       );
       setTimeout(() => setDownloadSuccess(null), 6000);
@@ -474,7 +474,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       ];
       XLSX.utils.book_append_sheet(wb, wsAnomalies, 'Login Anomalies');
 
-      const fileName = `SAS_Holding_30Day_Security_Audit_${summary.reportId}.xlsx`;
+      const fileName = `Shaduman4Erp_30Day_Security_Audit_${summary.reportId}.xlsx`;
       XLSX.writeFile(wb, fileName);
 
       setDownloadSuccess(
@@ -517,10 +517,10 @@ export const SecurityAuditReportPdfView: React.FC = () => {
 
     try {
       let rows: string[][] = [];
-      let fileName = `SAS_Holding_Complete_Security_Audit_${summary.reportId}.csv`;
+      let fileName = `Shaduman4Erp_Complete_Security_Audit_${summary.reportId}.csv`;
 
       if (targetSection === 'CONFLICTS') {
-        fileName = `SAS_Holding_Sync_Conflicts_${summary.reportId}.csv`;
+        fileName = `Shaduman4Erp_Sync_Conflicts_${summary.reportId}.csv`;
         rows.push([
           'Incident ID', 'Date Time', 'Operational Site', 'Entity Type',
           'Entity Reference', 'Conflict Classification', 'Holding HQ Value',
@@ -534,7 +534,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
           ]);
         });
       } else if (targetSection === 'STABILITY') {
-        fileName = `SAS_Holding_Connection_Stability_${summary.reportId}.csv`;
+        fileName = `Shaduman4Erp_Connection_Stability_${summary.reportId}.csv`;
         rows.push([
           'Site ID', 'Operational Site', 'Governorate', 'Avg Latency ms',
           'Min Latency ms', 'Max Latency ms', 'Uptime Percent', 'ISP Carrier',
@@ -548,7 +548,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
           ]);
         });
       } else if (targetSection === 'ANOMALIES') {
-        fileName = `SAS_Holding_Login_Anomalies_${summary.reportId}.csv`;
+        fileName = `Shaduman4Erp_Login_Anomalies_${summary.reportId}.csv`;
         rows.push([
           'Event ID', 'Timestamp', 'User Account', 'Site Location',
           'Detected IP', 'Carrier ISP', 'Anomaly Type', 'Risk Level',
@@ -563,8 +563,8 @@ export const SecurityAuditReportPdfView: React.FC = () => {
         });
       } else {
         // Master Unified CSV containing all sections
-        fileName = `SAS_Holding_Complete_Security_Audit_${summary.reportId}.csv`;
-        rows.push(['=== SAS HOLDING GROUP ENTERPRISE - 30-DAY CYBER SECURITY & SYNC AUDIT ===']);
+        fileName = `Shaduman4Erp_Complete_Security_Audit_${summary.reportId}.csv`;
+        rows.push(['=== SHADUMAN4ERP HOLDING GROUP - 30-DAY CYBER SECURITY & SYNC AUDIT ===']);
         rows.push(['Report Reference ID', summary.reportId]);
         rows.push(['Audit Period', summary.periodLabel]);
         rows.push(['Holding Entity', holding?.name || summary.holdingName]);
@@ -897,14 +897,14 @@ export const SecurityAuditReportPdfView: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-mono font-bold bg-slate-900 text-white px-2.5 py-0.5 rounded">
-                SAS-SEC-AUDIT-v4.2
+                S4E-SEC-AUDIT-v4.2
               </span>
               <span className="text-xs font-bold text-rose-600 border border-rose-200 bg-rose-50 px-2 py-0.5 rounded">
                 STRICTLY CONFIDENTIAL / INTERNAL
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight">
-              {holding?.name || 'SAS HOLDING GROUP ENTERPRISE'}
+              {holding?.name || 'SHADUMAN4ERP HOLDING GROUP'}
             </h2>
             <p className="text-xs text-slate-500 font-semibold tracking-wide">
               DIRECTORATE OF CYBER SECURITY, NETWORK RESILIENCE & DATA GOVERNANCE
@@ -1041,7 +1041,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
             </h3>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-indigo-600 font-bold hidden sm:inline">
-                Protocol: SAS-IP-ROAM-V2 • Dynamic CGNAT Enabled
+                Protocol: S4E-IP-ROAM-V2 • Dynamic CGNAT Enabled
               </span>
               <button
                 onClick={() => handleDownloadCsv('STABILITY')}
@@ -1192,7 +1192,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
               </h4>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              This document certifies that the SAS Holding Group ERP synchronization layer operated with zero unauthorized data corruption, zero session breaches, and 100% resilient dynamic IP roaming across all subsidiary branches during the 30-day audit window.
+              This document certifies that the Shaduman4Erp Holding ERP synchronization layer operated with zero unauthorized data corruption, zero session breaches, and 100% resilient dynamic IP roaming across all subsidiary branches during the 30-day audit window.
             </p>
             <div className="pt-1">
               <span className="font-mono text-[10px] text-slate-400 block">SHA-256 Checksum:</span>

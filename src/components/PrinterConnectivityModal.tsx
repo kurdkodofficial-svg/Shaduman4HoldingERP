@@ -386,9 +386,9 @@ export const PrinterConnectivityModal: React.FC<PrinterConnectivityModalProps> =
               </span>
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 {getUIText(language, {
-                  en: 'SAS ERP dynamically formats documents for physical output: A4 letterhead documents hide screen navigation elements, and 80mm thermal receipts are formatted with crisp monospaced rows, QR codes, and barcodes for gate inspections.',
-                  ku: 'سیستەمی SAS ERP بە شێوەیەکی زیرەک بەڵگەنامەکان دەگونجێنێت: فەرمانەکانی A4 بە کوالێتی بەرز و لۆگۆی هۆڵدینگ و واژۆی ئەلیکترۆنی دەردەچن، و پسوولەی کاغەزی 80mm بە کۆدی QR و بارکۆد بۆ دەروازەی پڕۆژەکان ئامادە دەکرێن.',
-                  ar: 'يقوم نظام SAS ERP بتنسيق المستندات بدقة عالية للمخرجات الورقية: مستندات A4 الرسمية تحتوي على شعار الهولدينغ والتوقيع الإلكتروني، وفواتير 80 مم الحرارية مهيأة بباركود وكود QR للتفتيش الميداني.'
+                  en: 'Shaduman4Erp dynamically formats documents for physical output: A4 letterhead documents hide screen navigation elements, and 80mm thermal receipts are formatted with crisp monospaced rows, QR codes, and barcodes for gate inspections.',
+                  ku: 'سیستەمی Shaduman4Erp بە شێوەیەکی زیرەک بەڵگەنامەکان دەگونجێنێت: فەرمانەکانی A4 بە کوالێتی بەرز و لۆگۆی هۆڵدینگ و واژۆی ئەلیکترۆنی دەردەچن، و پسوولەی کاغەزی 80mm بە کۆدی QR و بارکۆد بۆ دەروازەی پڕۆژەکان ئامادە دەکرێن.',
+                  ar: 'يقوم نظام Shaduman4Erp بتنسيق المستندات بدقة عالية للمخرجات الورقية: مستندات A4 الرسمية تحتوي على شعار الهولدينغ والتوقيع الإلكتروني، وفواتير 80 مم الحرارية مهيأة بباركود وكود QR للتفتيش الميداني.'
                 })}
               </p>
             </div>
@@ -398,7 +398,7 @@ export const PrinterConnectivityModal: React.FC<PrinterConnectivityModalProps> =
         {/* Footer */}
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
           <span className="text-slate-400 font-mono">
-            SAS ERP • Universal Print Service v4.2
+            Shaduman4Erp • Universal Print Service v4.2
           </span>
           <button
             onClick={onClose}

@@ -148,7 +148,7 @@ export async function convertDocxToPdfView(
         <button class="print-btn" onclick="window.print()">🖨️ پرینت / پاشەکەوتکردن بە PDF</button>
       </div>
       <div class="header-meta">
-        <span>سیستەمی کارگێڕی SAS4ERP</span>
+        <span>سیستەمی کارگێڕی Shaduman4Erp</span>
         <span>Converted from DOCX • ${new Date().toLocaleDateString()}</span>
       </div>
       <main class="content">
@@ -225,7 +225,7 @@ export async function convertPdfToDocx(
     new Paragraph({
       children: [
         new TextRun({
-          text: `Converted from PDF via SAS4ERP Document Studio on ${new Date().toLocaleString()}`,
+          text: `Converted from PDF via Shaduman4Erp Document Studio on ${new Date().toLocaleString()}`,
           italics: true,
           size: 18,
           color: '64748B'
