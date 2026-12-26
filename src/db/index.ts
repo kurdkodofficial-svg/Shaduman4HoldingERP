@@ -6,7 +6,40 @@ declare global {
   var _postgresPool: Pool | undefined;
 }
 
+const TRANSIENT_DISCONNECT_CODES = new Set([
+  'ECONNRESET',
+  'ETIMEDOUT',
+  'EPIPE',
+  '57P01',
+  '57P02',
+  '57P03',
+  '08003',
+  '08006',
+]);
+
+let lastIdleDisconnectWarnAt = 0;
+
+function isTransientPoolError(err: Error & { code?: string }): boolean {
+  const code = err?.code || '';
+  if (TRANSIENT_DISCONNECT_CODES.has(code)) return true;
+  const msg = String(err?.message || '').toLowerCase();
+  return (
+    msg.includes('connection terminated unexpectedly') ||
+    msg.includes('connection terminated due to connection timeout') ||
+    msg.includes('server closed the connection unexpectedly')
+  );
+}
+
 const buildPoolConfig = () => {
+  const commonPoolOptions = {
+    max: 10,
+    connectionTimeoutMillis: 15000,
+    idleTimeoutMillis: 10000,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10000,
+    allowExitOnIdle: true,
+  };
+
   const databaseUrl = process.env.DATABASE_URL?.trim();
   if (databaseUrl) {
     const isLocalHost =
@@ -17,8 +50,7 @@ const buildPoolConfig = () => {
     return {
       connectionString: databaseUrl,
       ssl: isLocalHost ? false : { rejectUnauthorized: false },
-      max: 10,
-      connectionTimeoutMillis: 15000,
+      ...commonPoolOptions,
     };
   }
 
@@ -27,8 +59,7 @@ const buildPoolConfig = () => {
     user: process.env.SQL_USER,
     password: process.env.SQL_PASSWORD,
     database: process.env.SQL_DB_NAME,
-    max: 10,
-    connectionTimeoutMillis: 15000,
+    ...commonPoolOptions,
   };
 };
 
@@ -36,8 +67,20 @@ export const createPool = () => {
   if (!global._postgresPool) {
     global._postgresPool = new Pool(buildPoolConfig());
 
-    global._postgresPool.on('error', (err) => {
-      console.error('Unexpected error on idle SQL pool client:', err);
+    global._postgresPool.on('error', (err: Error & { code?: string }) => {
+      if (isTransientPoolError(err)) {
+        const now = Date.now();
+        if (now - lastIdleDisconnectWarnAt > 30_000) {
+          lastIdleDisconnectWarnAt = now;
+          console.warn(
+            `[Shaduman4Erp DB] Idle PostgreSQL connection closed (${err.code || err.message}); pool will reconnect automatically.`
+          );
+        }
+        return;
+      }
+      console.error(
+        `[Shaduman4Erp DB] Unexpected SQL pool error (${err.code || 'UNKNOWN'}): ${err.message}`
+      );
     });
   }
   return global._postgresPool;
@@ -56,6 +99,7 @@ export async function ensureExternalPostgresSchema(): Promise<void> {
   if (!process.env.DATABASE_URL?.trim()) return;
 
   const client = await pool.connect();
+  let queryError: Error | undefined;
   try {
     await client.query(`
       CREATE TABLE IF NOT EXISTS users (
@@ -175,7 +219,10 @@ export async function ensureExternalPostgresSchema(): Promise<void> {
       );
     `);
     console.log('[Shaduman4Erp DB] External PostgreSQL schema verified (8 multi-tenant tables ready).');
+  } catch (err) {
+    queryError = err instanceof Error ? err : new Error(String(err));
+    throw err;
   } finally {
-    client.release();
+    client.release(queryError);
   }
 }

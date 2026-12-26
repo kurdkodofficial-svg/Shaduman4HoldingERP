@@ -11,9 +11,9 @@ export interface TranslationDict {
 export const translations: TranslationDict = {
   // Brand & Header
   appName: {
-    en: 'Shaduman4Erp Holding Suite',
-    ku: 'سیستەمی هۆلدینگی Shaduman4Erp',
-    ar: 'منظومة ساس القابضة Shaduman4Erp',
+    en: 'Shaduman4HoldingERP Suite',
+    ku: 'سیستەمی Shaduman4HoldingERP',
+    ar: 'منظومة Shaduman4HoldingERP',
   },
   tagline: {
     en: 'Enterprise Multi-Company & Multi-Project Ecosystem',

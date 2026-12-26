@@ -1466,7 +1466,7 @@ export const KpiOverviewWidget: React.FC<KpiOverviewWidgetProps> = ({
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         sector={activeSectorForModal}
-        holdingName={holding.name || 'Shaduman4Erp Holding Group'}
+        holdingName={holding.name || 'Shaduman4HoldingERP Group'}
         onEditSector={(sec) => {
           setSectorToEdit(sec);
           setIsSectorEditModalOpen(true);

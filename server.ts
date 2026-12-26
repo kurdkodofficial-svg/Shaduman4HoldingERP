@@ -64,7 +64,7 @@ function getAIClient(): GoogleGenAI | null {
 app.get('/api/health', (req: Request, res: Response) => {
   res.json({
     status: 'ok',
-    system: 'Shaduman4Erp Holding ERP Engine',
+    system: 'Shaduman4HoldingERP ERP Engine',
     geminiEnabled: !!process.env.GEMINI_API_KEY,
     time: new Date().toISOString(),
   });
@@ -155,7 +155,7 @@ let serverLicenseState: ServerLicenseState = {
   licenseKey: 'TRIAL-14D-FREE-ACTIVE',
   hardwareFingerprint: 'SAS-SERVER-EBL-NODE01',
   licenseType: 'TRIAL_14D',
-  licensedToHolding: 'Shaduman4Erp Holding Evaluation Client',
+  licensedToHolding: 'Shaduman4HoldingERP Evaluation Client',
   licensedToEmail: 'kurdkodofficial@gmail.com',
   activatedAt: new Date().toISOString(),
   expiresAt: new Date(Date.now() + 14 * 24 * 3600 * 1000).toISOString(),
@@ -312,7 +312,7 @@ app.post('/api/license/reset-trial', (req: Request, res: Response) => {
     licenseKey: 'TRIAL-14D-FREE-ACTIVE',
     hardwareFingerprint: 'SAS-SERVER-EBL-NODE01',
     licenseType: 'TRIAL_14D',
-    licensedToHolding: req.body?.holdingName || 'Shaduman4Erp Holding Evaluation Client',
+    licensedToHolding: req.body?.holdingName || 'Shaduman4HoldingERP Evaluation Client',
     licensedToEmail: req.body?.email || 'kurdkodofficial@gmail.com',
     activatedAt: new Date().toISOString(),
     expiresAt: new Date(Date.now() + 14 * 24 * 3600 * 1000).toISOString(),
@@ -496,6 +496,13 @@ app.post('/api/auth/verify-owner-otp', (req: Request, res: Response) => {
 // Server-side translation cache (shared across requests for instant repeat lookups)
 const SERVER_TRANSLATION_CACHE = new Map<string, string>();
 const MAX_SERVER_TRANSLATION_CACHE = 2000;
+const TRANSLATION_MODEL = 'gemini-3.5-flash-lite';
+const MAX_BATCH_SIZE = 80;
+const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 60_000;
+
+let translationCooldownUntil = 0;
+let lastCooldownWarnAt = 0;
+let translationQueueTail: Promise<void> = Promise.resolve();
 
 type SupportedLang = 'en' | 'ku' | 'ar';
 const LANG_LABEL: Record<SupportedLang, string> = {
@@ -518,6 +525,59 @@ function setServerCache(key: string, value: string) {
     if (firstKey) SERVER_TRANSLATION_CACHE.delete(firstKey);
   }
   SERVER_TRANSLATION_CACHE.set(key, value);
+}
+
+function isRateLimitError(errMsg: string): boolean {
+  return /\b429\b|rate\s*limit|resource_exhausted|quota/i.test(errMsg);
+}
+
+function parseRetryAfterMs(errMsg: string): number {
+  const match = errMsg.match(/retry\s*(?:in|after)\s*(\d+(?:\.\d+)?)\s*(ms|s|sec|seconds|m|min|minutes)?/i);
+  if (!match) return DEFAULT_RATE_LIMIT_COOLDOWN_MS;
+  const value = Number(match[1]);
+  if (!Number.isFinite(value) || value <= 0) return DEFAULT_RATE_LIMIT_COOLDOWN_MS;
+  const unit = (match[2] || 's').toLowerCase();
+  let ms = value * 1000;
+  if (unit === 'ms') ms = value;
+  else if (unit.startsWith('m')) ms = value * 60_000;
+  return Math.min(Math.max(Math.round(ms), 10_000), 180_000);
+}
+
+function sendRateLimitResponse(res: Response, retryAfterMs: number) {
+  const safeMs = Math.max(1_000, Math.round(retryAfterMs));
+  res.setHeader('Retry-After', String(Math.ceil(safeMs / 1000)));
+  return res.status(429).json({
+    error: 'Translation rate limit reached. Automatically resuming shortly.',
+    code: 'RATE_LIMITED',
+    retryAfterMs: safeMs,
+  });
+}
+
+function handleTranslationError(res: Response, label: string, error: unknown) {
+  const errMsg = error instanceof Error ? error.message : String(error);
+  if (isRateLimitError(errMsg)) {
+    const retryAfterMs = parseRetryAfterMs(errMsg);
+    translationCooldownUntil = Math.max(translationCooldownUntil, Date.now() + retryAfterMs);
+    if (Date.now() - lastCooldownWarnAt > 10_000) {
+      lastCooldownWarnAt = Date.now();
+      console.warn(`${label} rate-limited; pausing Gemini translation calls for ${Math.ceil(retryAfterMs / 1000)}s.`);
+    }
+    return sendRateLimitResponse(res, retryAfterMs);
+  }
+  console.error(`${label} error:`, errMsg);
+  return res.status(502).json({
+    error: `${label} request failed. Please try again shortly.`,
+    details: errMsg,
+  });
+}
+
+function runSerializedTranslation<T>(fn: () => Promise<T>): Promise<T> {
+  const next = translationQueueTail.then(fn, fn);
+  translationQueueTail = next.then(
+    () => undefined,
+    () => undefined
+  );
+  return next;
 }
 
 // Smart single-text & trilingual translation endpoint (Gemini Interactions API)
@@ -543,6 +603,11 @@ app.post('/api/gemini/translate', async (req: Request, res: Response) => {
     });
   }
 
+  const remainingCooldown = translationCooldownUntil - Date.now();
+  if (remainingCooldown > 0) {
+    return sendRateLimitResponse(res, remainingCooldown);
+  }
+
   const ai = getAIClient();
   if (!ai) {
     return res.status(503).json({
@@ -552,10 +617,16 @@ app.post('/api/gemini/translate', async (req: Request, res: Response) => {
   }
 
   try {
-    if (includeAll) {
-      const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: `Translate this enterprise ERP text into English, Central Kurdish (Sorani using Arabic script), and Modern Standard Arabic. Preserve numbers, currencies, codes (like PO-2026-001), product names (like Shaduman4Erp), and emojis accurately.
+    return await runSerializedTranslation(async () => {
+      const innerCooldown = translationCooldownUntil - Date.now();
+      if (innerCooldown > 0) {
+        return sendRateLimitResponse(res, innerCooldown);
+      }
+
+      if (includeAll) {
+        const interaction = await ai.interactions.create({
+          model: TRANSLATION_MODEL,
+          input: `Translate this enterprise ERP text into English, Central Kurdish (Sorani using Arabic script), and Modern Standard Arabic. Preserve numbers, currencies, codes (like PO-2026-001), product names (like Shaduman4Erp), and emojis accurately.
 
 Context: ${context || 'Multi-company holding ERP interface, business records, procurement, finance, or team messaging'}
 Source language hint: ${fromLang ? LANG_LABEL[fromLang] : 'auto-detect'}
@@ -564,57 +635,57 @@ Text:
 """
 ${rawText}
 """`,
-        system_instruction:
-          'You are a precise enterprise trilingual translator for English, Central Kurdish (Sorani), and Modern Standard Arabic. Return strict JSON matching the requested schema.',
-        generation_config: { thinking_level: 'minimal' },
-        store: false,
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              detectedLanguage: {
-                type: 'string',
-                description: 'Detected source language code: en, ku, or ar',
+          system_instruction:
+            'You are a precise enterprise trilingual translator for English, Central Kurdish (Sorani), and Modern Standard Arabic. Return strict JSON matching the requested schema.',
+          generation_config: { thinking_level: 'minimal' },
+          store: false,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: {
+              type: 'object',
+              properties: {
+                detectedLanguage: {
+                  type: 'string',
+                  description: 'Detected source language code: en, ku, or ar',
+                },
+                en: { type: 'string', description: 'Natural English translation' },
+                ku: { type: 'string', description: 'Natural Central Kurdish (Sorani) translation in Arabic script' },
+                ar: { type: 'string', description: 'Natural Modern Standard Arabic translation' },
               },
-              en: { type: 'string', description: 'Natural English translation' },
-              ku: { type: 'string', description: 'Natural Central Kurdish (Sorani) translation in Arabic script' },
-              ar: { type: 'string', description: 'Natural Modern Standard Arabic translation' },
+              required: ['detectedLanguage', 'en', 'ku', 'ar'],
             },
-            required: ['detectedLanguage', 'en', 'ku', 'ar'],
           },
-        },
-      });
+        });
 
-      const parsed = JSON.parse(interaction.output_text?.trim() || '{}') as {
-        detectedLanguage?: string;
-        en?: string;
-        ku?: string;
-        ar?: string;
-      };
-      const detected = normalizeLang(parsed.detectedLanguage) || fromLang || 'en';
-      const translations: Record<SupportedLang, string> = {
-        en: (parsed.en || rawText).trim(),
-        ku: (parsed.ku || rawText).trim(),
-        ar: (parsed.ar || rawText).trim(),
-      };
+        const parsed = JSON.parse(interaction.output_text?.trim() || '{}') as {
+          detectedLanguage?: string;
+          en?: string;
+          ku?: string;
+          ar?: string;
+        };
+        const detected = normalizeLang(parsed.detectedLanguage) || fromLang || 'en';
+        const translations: Record<SupportedLang, string> = {
+          en: (parsed.en || rawText).trim(),
+          ku: (parsed.ku || rawText).trim(),
+          ar: (parsed.ar || rawText).trim(),
+        };
 
-      setServerCache(`${detected}|en|${rawText}`, translations.en);
-      setServerCache(`${detected}|ku|${rawText}`, translations.ku);
-      setServerCache(`${detected}|ar|${rawText}`, translations.ar);
-      setServerCache(`auto|${toLang}|${rawText}`, translations[toLang]);
+        setServerCache(`${detected}|en|${rawText}`, translations.en);
+        setServerCache(`${detected}|ku|${rawText}`, translations.ku);
+        setServerCache(`${detected}|ar|${rawText}`, translations.ar);
+        setServerCache(`auto|${toLang}|${rawText}`, translations[toLang]);
 
-      return res.json({
-        translatedText: translations[toLang],
-        detectedLanguage: detected,
-        translations,
-      });
-    }
+        return res.json({
+          translatedText: translations[toLang],
+          detectedLanguage: detected,
+          translations,
+        });
+      }
 
-    const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
-      input: `Translate from ${fromLang ? LANG_LABEL[fromLang] : 'auto-detected language'} to ${LANG_LABEL[toLang]}.
+      const interaction = await ai.interactions.create({
+        model: TRANSLATION_MODEL,
+        input: `Translate from ${fromLang ? LANG_LABEL[fromLang] : 'auto-detected language'} to ${LANG_LABEL[toLang]}.
 Context: ${context || 'Multi-company holding ERP interface, business records, procurement, finance, or team messaging'}.
 Preserve numbers, currencies, IDs, codes, brand names, and emojis. Return ONLY the translated text without quotes or commentary.
 
@@ -622,26 +693,22 @@ Text:
 """
 ${rawText}
 """`,
-      system_instruction:
-        'You are an exact enterprise ERP translator between English, Central Kurdish (Sorani), and Modern Standard Arabic. Output only the translation.',
-      generation_config: { thinking_level: 'minimal' },
-      store: false,
+        system_instruction:
+          'You are an exact enterprise ERP translator between English, Central Kurdish (Sorani), and Modern Standard Arabic. Output only the translation.',
+        generation_config: { thinking_level: 'minimal' },
+        store: false,
+      });
+
+      const translated = interaction.output_text?.trim() || '';
+      if (!translated) {
+        return res.status(502).json({ error: 'Empty translation returned by AI model.' });
+      }
+
+      setServerCache(singleCacheKey, translated);
+      return res.json({ translatedText: translated, detectedLanguage: fromLang || undefined });
     });
-
-    const translated = interaction.output_text?.trim() || '';
-    if (!translated) {
-      return res.status(502).json({ error: 'Empty translation returned by AI model.' });
-    }
-
-    setServerCache(singleCacheKey, translated);
-    return res.json({ translatedText: translated, detectedLanguage: fromLang || undefined });
   } catch (error: unknown) {
-    const errMsg = error instanceof Error ? error.message : String(error);
-    console.error('Translation error:', errMsg);
-    return res.status(502).json({
-      error: 'Translation request failed. Please try again shortly.',
-      details: errMsg,
-    });
+    return handleTranslationError(res, 'Translation', error);
   }
 });
 
@@ -653,7 +720,7 @@ app.post('/api/gemini/translate-batch', async (req: Request, res: Response) => {
   const context = typeof req.body?.context === 'string' ? req.body.context.slice(0, 240) : '';
 
   const texts: string[] = inputTexts
-    .slice(0, 50)
+    .slice(0, MAX_BATCH_SIZE)
     .map((item: unknown) => (typeof item === 'string' ? item.trim().slice(0, 1000) : ''));
 
   if (texts.length === 0) {
@@ -687,6 +754,11 @@ app.post('/api/gemini/translate-batch', async (req: Request, res: Response) => {
     return res.json({ translations: results, cachedCount: texts.length });
   }
 
+  const remainingCooldown = translationCooldownUntil - Date.now();
+  if (remainingCooldown > 0) {
+    return sendRateLimitResponse(res, remainingCooldown);
+  }
+
   const ai = getAIClient();
   if (!ai) {
     return res.status(503).json({
@@ -696,66 +768,68 @@ app.post('/api/gemini/translate-batch', async (req: Request, res: Response) => {
   }
 
   try {
-    const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
-      input: `Translate every string in this JSON array into ${LANG_LABEL[toLang]}.
+    return await runSerializedTranslation(async () => {
+      const innerCooldown = translationCooldownUntil - Date.now();
+      if (innerCooldown > 0) {
+        return sendRateLimitResponse(res, innerCooldown);
+      }
+
+      const interaction = await ai.interactions.create({
+        model: TRANSLATION_MODEL,
+        input: `Translate every string in this JSON array into ${LANG_LABEL[toLang]}.
 Context: ${context || 'Enterprise ERP UI labels, navigation, tables, and collaborative messages'}.
 Preserve order, exact array length (${uniqueToTranslate.length}), numbers, codes, currencies, and brand names (Shaduman4Erp, ShadCore ERP, Kelegram).
 
 Input JSON Array:
 ${JSON.stringify(uniqueToTranslate)}`,
-      system_instruction:
-        'You are a batch enterprise ERP UI translator for English, Central Kurdish (Sorani), and Modern Standard Arabic. Return a JSON object with a "translations" array of the exact same length and order.',
-      generation_config: { thinking_level: 'minimal' },
-      store: false,
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: {
-          type: 'object',
-          properties: {
-            translations: {
-              type: 'array',
-              items: { type: 'string' },
-              description: 'Translated strings matching the exact input array length and order',
+        system_instruction:
+          'You are a batch enterprise ERP UI translator for English, Central Kurdish (Sorani), and Modern Standard Arabic. Return a JSON object with a "translations" array of the exact same length and order.',
+        generation_config: { thinking_level: 'minimal' },
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
+            properties: {
+              translations: {
+                type: 'array',
+                items: { type: 'string' },
+                description: 'Translated strings matching the exact input array length and order',
+              },
             },
+            required: ['translations'],
           },
-          required: ['translations'],
         },
-      },
-    });
+      });
 
-    const parsed = JSON.parse(interaction.output_text?.trim() || '{}') as {
-      translations?: string[];
-    };
-    const translatedUnique = Array.isArray(parsed.translations) ? parsed.translations : [];
+      const parsed = JSON.parse(interaction.output_text?.trim() || '{}') as {
+        translations?: string[];
+      };
+      const translatedUnique = Array.isArray(parsed.translations) ? parsed.translations : [];
 
-    for (let j = 0; j < uniqueToTranslate.length; j++) {
-      const src = uniqueToTranslate[j];
-      const out = typeof translatedUnique[j] === 'string' && translatedUnique[j].trim()
-        ? translatedUnique[j].trim()
-        : src;
-      setServerCache(`${fromLang || 'auto'}|${toLang}|${src}`, out);
-    }
+      for (let j = 0; j < uniqueToTranslate.length; j++) {
+        const src = uniqueToTranslate[j];
+        const out = typeof translatedUnique[j] === 'string' && translatedUnique[j].trim()
+          ? translatedUnique[j].trim()
+          : src;
+        setServerCache(`${fromLang || 'auto'}|${toLang}|${src}`, out);
+      }
 
-    for (let i = 0; i < texts.length; i++) {
-      if (results[i]) continue;
-      const t = texts[i];
-      const cacheKey = `${fromLang || 'auto'}|${toLang}|${t}`;
-      results[i] = SERVER_TRANSLATION_CACHE.get(cacheKey) || t;
-    }
+      for (let i = 0; i < texts.length; i++) {
+        if (results[i]) continue;
+        const t = texts[i];
+        const cacheKey = `${fromLang || 'auto'}|${toLang}|${t}`;
+        results[i] = SERVER_TRANSLATION_CACHE.get(cacheKey) || t;
+      }
 
-    return res.json({
-      translations: results,
-      translatedCount: uniqueToTranslate.length,
+      return res.json({
+        translations: results,
+        translatedCount: uniqueToTranslate.length,
+      });
     });
   } catch (error: unknown) {
-    const errMsg = error instanceof Error ? error.message : String(error);
-    console.error('Batch translation error:', errMsg);
-    return res.status(502).json({
-      error: 'Batch translation request failed. Please try again shortly.',
-      details: errMsg,
-    });
+    return handleTranslationError(res, 'Batch translation', error);
   }
 });
 
@@ -878,9 +952,9 @@ Write strictly in ${langName}.`;
   if (language === 'ku') {
     fallbackLetter = `بەڕێز: ${receiver}\nلە: ${sender} - ${company}\nبابەت: ${title}\n\nسڵاو و ڕێز،\nپەیوەست بە بابەتەکەی سەرەوە و بەپێی ڕێنماییەکانی بەرێوەبەرایەتی هۆلدینگی Shaduman4Erp، بەڕێزتان ئاگادار دەکەینەوە سەبارەت بە جێبەجێکردنی بڕگە پەیوەندیدارەکان بە مەبەستی ڕێکخستن و تەواوکردنی کارەکان.\n\nتکایە ڕێکاری پێویست بگرنەبەر و بەشی پەیوەندیدار ئاگاداربکەنەوە.\n\nلەگەڵ ڕێزدا،\n${sender}\nکۆمپانیای ${company}`;
   } else if (language === 'ar') {
-    fallbackLetter = `إلى السيد/ة: ${receiver}\nمن: ${sender} - ${company}\nالموضوع: ${title}\n\nتحية طيبة وبعد،\nإشارة إلى الموضوع أعلاه وبناءً على توجيهات إدارة مجموعة Shaduman4Erp القابضة، نود إحاطتكم علماً باتخاذ الإجراءات اللازمة وفقاً للمتطلبات الإدارية والفنية المعتمدة.\n\nيرجى التكرم بالاطلاع والتوجيه بما يلزم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n${sender}\n${company}`;
+    fallbackLetter = `إلى السيد/ة: ${receiver}\nمن: ${sender} - ${company}\nالموضوع: ${title}\n\nتحية طيبة وبعد،\nإشارة إلى الموضوع أعلاه وبناءً على توجيهات إدارة مجموعة Shaduman4HoldingERP، نود إحاطتكم علماً باتخاذ الإجراءات اللازمة وفقاً للمتطلبات الإدارية والفنية المعتمدة.\n\nيرجى التكرم بالاطلاع والتوجيه بما يلزم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n${sender}\n${company}`;
   } else {
-    fallbackLetter = `TO: ${receiver}\nFROM: ${sender} - ${company}\nSUBJECT: ${title}\n\nDear Sir/Madam,\nWith reference to the above subject and per the directives of the Shaduman4Erp Holding Board, please be informed of the operational requirements to proceed with immediate execution.\n\nPlease take the necessary departmental actions accordingly.\n\nSincerely,\n${sender}\n${company}`;
+    fallbackLetter = `TO: ${receiver}\nFROM: ${sender} - ${company}\nSUBJECT: ${title}\n\nDear Sir/Madam,\nWith reference to the above subject and per the directives of the Shaduman4HoldingERP Board, please be informed of the operational requirements to proceed with immediate execution.\n\nPlease take the necessary departmental actions accordingly.\n\nSincerely,\n${sender}\n${company}`;
   }
 
   return res.json({ memoContent: fallbackLetter, fallback: true });
@@ -932,7 +1006,7 @@ app.post('/api/gemini/anomaly-diagnosis', async (req: Request, res: Response) =>
 
   if (ai && alert) {
     try {
-      const prompt = `You are a Chief Enterprise Risk & Forensic Audit AI for Shaduman4Erp Holding Group.
+      const prompt = `You are a Chief Enterprise Risk & Forensic Audit AI for Shaduman4HoldingERP Group.
 Analyze this high-severity ERP anomaly detected by the Machine Learning Sentinel:
 Domain: ${alert.category}
 Anomaly Title: ${alert.title}
@@ -982,7 +1056,7 @@ app.post('/api/gemini/suggest-cost-savings', async (req: Request, res: Response)
 
   if (ai && project) {
     try {
-      const prompt = `You are the Chief Cost Engineering & Strategic Procurement AI for Shaduman4Erp Holding Group.
+      const prompt = `You are the Chief Cost Engineering & Strategic Procurement AI for Shaduman4HoldingERP Group.
 A major construction/engineering project has exceeded its executive budget threshold (utilization: ${project.spentPercent || '91.7'}% of budget $${project.budgetUSD?.toLocaleString()}).
 
 CONTEXT:
@@ -5494,7 +5568,7 @@ app.get('/api/it-assets/utilization', (req: Request, res: Response) => {
   });
 
   const hierarchicalTreemap = {
-    name: 'Shaduman4Erp Holding Group Fleet',
+    name: 'Shaduman4HoldingERP Group Fleet',
     children: Array.from(siteMap.values())
   };
 

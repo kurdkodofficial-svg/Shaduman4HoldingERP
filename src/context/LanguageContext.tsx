@@ -30,6 +30,8 @@ interface LanguageContextType {
   translateText: (text: string, targetLang?: Language, sourceLang?: Language, context?: string) => Promise<string>;
   translateToAllLanguages: (text: string, sourceLang?: Language, context?: string) => Promise<TrilingualResult>;
   translateBatch: (texts: string[], targetLang?: Language, sourceLang?: Language, context?: string) => Promise<string[]>;
+  isTranslationCached: (text: string, targetLang?: Language, sourceLang?: Language) => boolean;
+  getTranslationCooldownRemainingMs: () => number;
   translateCache: Record<string, string>;
   cacheCount: number;
   clearTranslationCache: () => void;
@@ -41,23 +43,23 @@ const SUPPORTED_LANGUAGES = new Set<Language>(['en', 'ku', 'ar']);
 
 const LOCALIZED_SEO_META: Record<Language, { title: string; description: string; htmlLang: string; ogLocale: string }> = {
   en: {
-    title: 'Shaduman4Erp – Multi-Company Holding ERP Platform',
+    title: 'Shaduman4HoldingERP – Multi-Company Holding ERP Platform',
     description:
-      'Manage multiple companies, projects, finance, procurement, HR, and real-time operations in English, Kurdish, and Arabic with Shaduman4Erp.',
+      'Manage multiple companies, projects, finance, procurement, HR, and real-time operations in English, Kurdish, and Arabic with Shaduman4HoldingERP.',
     htmlLang: 'en',
     ogLocale: 'en_US',
   },
   ku: {
-    title: 'Shaduman4Erp – سیستەمی ERP بۆ کۆمپانیا و هۆڵدینگ',
+    title: 'Shaduman4HoldingERP – سیستەمی ERP بۆ کۆمپانیا و هۆڵدینگ',
     description:
       'بەڕێوەبردنی چەندین کۆمپانیا، پڕۆژە، دارایی، کڕین، سەرچاوەی مرۆیی و نامەبەری ڕاستەوخۆ بە زمانەکانی کوردی، عەرەبی و ئینگلیزی.',
     htmlLang: 'ckb',
     ogLocale: 'ckb_IQ',
   },
   ar: {
-    title: 'Shaduman4Erp – نظام ERP متكامل للمجموعات القابضة',
+    title: 'Shaduman4HoldingERP – نظام ERP متكامل للمجموعات القابضة',
     description:
-      'إدارة عدة شركات ومشاريع ومالية ومشتريات وموارد بشرية ومراسلة فورية باللغات العربية والكردية والإنجليزية عبر منصة Shaduman4Erp.',
+      'إدارة عدة شركات ومشاريع ومالية ومشتريات وموارد بشرية ومراسلة فورية باللغات العربية والكردية والإنجليزية عبر منصة Shaduman4HoldingERP.',
     htmlLang: 'ar',
     ogLocale: 'ar_IQ',
   },
@@ -172,10 +174,36 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [translateCache, setTranslateCache] = useState<Record<string, string>>(() => readSavedCache());
   const cacheRef = useRef<Record<string, string>>(translateCache);
   const inflightRef = useRef<Map<string, Promise<string>>>(new Map());
+  const rateLimitUntilRef = useRef<number>(0);
 
   useEffect(() => {
     cacheRef.current = translateCache;
   }, [translateCache]);
+
+  const applyCooldown = useCallback((retryAfterMs?: unknown, fallbackMs = 60_000) => {
+    const parsed =
+      typeof retryAfterMs === 'number' && Number.isFinite(retryAfterMs)
+        ? Math.min(Math.max(retryAfterMs, 5_000), 180_000)
+        : fallbackMs;
+    rateLimitUntilRef.current = Math.max(rateLimitUntilRef.current, Date.now() + parsed);
+  }, []);
+
+  const getTranslationCooldownRemainingMs = useCallback(() => {
+    return Math.max(0, rateLimitUntilRef.current - Date.now());
+  }, []);
+
+  const isTranslationCached = useCallback(
+    (text: string, targetLang: Language = language, sourceLang?: Language): boolean => {
+      const trimmed = (text || '').trim();
+      if (!trimmed || !isTranslatableText(trimmed)) return true;
+      const detected = sourceLang || detectTextLanguage(trimmed);
+      if (detected === targetLang) return true;
+      const cacheKey = `${detected || 'auto'}|${targetLang}|${trimmed}`;
+      const fallbackKey = `auto|${targetLang}|${trimmed}`;
+      return Boolean(cacheRef.current[cacheKey] || cacheRef.current[fallbackKey]);
+    },
+    [language]
+  );
 
   const commitCacheEntries = useCallback((updates: Record<string, string>) => {
     const keys = Object.keys(updates);
@@ -277,6 +305,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const inflight = inflightRef.current.get(cacheKey);
       if (inflight) return inflight;
 
+      if (Date.now() < rateLimitUntilRef.current) {
+        return text;
+      }
+
       const promise = (async () => {
         setPendingCount((c) => c + 1);
         try {
@@ -295,6 +327,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           const data = contentType.includes('application/json') ? await response.json() : {};
 
           if (!response.ok) {
+            if (response.status === 429 || data?.code === 'RATE_LIMITED') {
+              applyCooldown(data?.retryAfterMs, 60_000);
+            }
             const msg = typeof data?.error === 'string' ? data.error : `Translation failed (${response.status})`;
             setTranslationError(msg);
             return text;
@@ -322,7 +357,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       inflightRef.current.set(cacheKey, promise);
       return promise;
     },
-    [language, commitCacheEntries]
+    [language, commitCacheEntries, applyCooldown]
   );
 
   const translateToAllLanguages = useCallback(
@@ -339,6 +374,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       if (cachedEn && cachedKu && cachedAr) {
         return { en: cachedEn, ku: cachedKu, ar: cachedAr, detectedLanguage: detected };
+      }
+
+      if (Date.now() < rateLimitUntilRef.current) {
+        const msg = 'Translation rate limit reached. Automatically resuming shortly.';
+        setTranslationError(msg);
+        return { en: text, ku: text, ar: text, detectedLanguage: detected, failed: true, error: msg };
       }
 
       setPendingCount((c) => c + 1);
@@ -358,6 +399,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const data = contentType.includes('application/json') ? await response.json() : {};
 
         if (!response.ok) {
+          if (response.status === 429 || data?.code === 'RATE_LIMITED') {
+            applyCooldown(data?.retryAfterMs, 60_000);
+          }
           const msg = typeof data?.error === 'string' ? data.error : `Translation failed (${response.status})`;
           setTranslationError(msg);
           return { en: text, ku: text, ar: text, detectedLanguage: detected, failed: true, error: msg };
@@ -393,7 +437,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setPendingCount((c) => Math.max(0, c - 1));
       }
     },
-    [language, commitCacheEntries]
+    [language, commitCacheEntries, applyCooldown]
   );
 
   const translateBatch = useCallback(
@@ -406,8 +450,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (!Array.isArray(texts) || texts.length === 0) return [];
 
       const results = new Array<string>(texts.length);
-      const missingIndices: number[] = [];
-      const missingTexts: string[] = [];
+      const uniqueMissingTexts: string[] = [];
+      const missingTextIndices = new Map<string, number[]>();
 
       for (let i = 0; i < texts.length; i++) {
         const raw = texts[i] || '';
@@ -428,12 +472,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           results[i] = cached;
         } else {
           results[i] = raw;
-          missingIndices.push(i);
-          missingTexts.push(trimmed);
+          const existingIndices = missingTextIndices.get(trimmed);
+          if (existingIndices) {
+            existingIndices.push(i);
+          } else {
+            missingTextIndices.set(trimmed, [i]);
+            uniqueMissingTexts.push(trimmed);
+          }
         }
       }
 
-      if (missingTexts.length === 0) return results;
+      if (uniqueMissingTexts.length === 0) return results;
+
+      if (Date.now() < rateLimitUntilRef.current) {
+        return results;
+      }
 
       setPendingCount((c) => c + 1);
       try {
@@ -441,7 +494,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            texts: missingTexts,
+            texts: uniqueMissingTexts,
             fromLang: sourceLang,
             toLang: targetLang,
             context,
@@ -451,6 +504,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const data = contentType.includes('application/json') ? await response.json() : {};
 
         if (!response.ok) {
+          if (response.status === 429 || data?.code === 'RATE_LIMITED') {
+            applyCooldown(data?.retryAfterMs, 60_000);
+          }
           const msg = typeof data?.error === 'string' ? data.error : `Batch translation failed (${response.status})`;
           setTranslationError(msg);
           return results;
@@ -459,13 +515,15 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const translatedArr: string[] = Array.isArray(data?.translations) ? data.translations : [];
         const updates: Record<string, string> = {};
 
-        for (let k = 0; k < missingIndices.length; k++) {
-          const origIdx = missingIndices[k];
-          const src = missingTexts[k];
+        for (let k = 0; k < uniqueMissingTexts.length; k++) {
+          const src = uniqueMissingTexts[k];
           const out = typeof translatedArr[k] === 'string' && translatedArr[k].trim()
             ? translatedArr[k].trim()
             : src;
-          results[origIdx] = out;
+          const indices = missingTextIndices.get(src) || [];
+          for (const origIdx of indices) {
+            results[origIdx] = out;
+          }
           const detected = sourceLang || detectTextLanguage(src);
           updates[`${detected || 'auto'}|${targetLang}|${src}`] = out;
           updates[`auto|${targetLang}|${src}`] = out;
@@ -481,7 +539,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setPendingCount((c) => Math.max(0, c - 1));
       }
     },
-    [language, commitCacheEntries]
+    [language, commitCacheEntries, applyCooldown]
   );
 
   return (
@@ -503,6 +561,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         translateText,
         translateToAllLanguages,
         translateBatch,
+        isTranslationCached,
+        getTranslationCooldownRemainingMs,
         translateCache,
         cacheCount: Object.keys(translateCache).length,
         clearTranslationCache,

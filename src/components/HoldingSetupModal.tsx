@@ -43,7 +43,7 @@ export const HoldingSetupModal: React.FC = () => {
   const [totalExpensesUSD, setTotalExpensesUSD] = useState(holding.totalExpensesUSD || 0);
   const [headquarters, setHeadquarters] = useState(holding.headquarters || '');
   const [registrationNumber, setRegistrationNumber] = useState(holding.legalRegistration || '');
-  const [systemPlatformName, setSystemPlatformName] = useState(holding.systemPlatformName || 'Shaduman4Erp');
+  const [systemPlatformName, setSystemPlatformName] = useState(holding.systemPlatformName || 'Shaduman4HoldingERP');
   const [logoUrl, setLogoUrl] = useState<string>(holding.logoUrl || '');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
@@ -59,7 +59,7 @@ export const HoldingSetupModal: React.FC = () => {
     setTotalExpensesUSD(holding.totalExpensesUSD || 0);
     setHeadquarters(holding.headquarters || '');
     setRegistrationNumber(holding.legalRegistration || '');
-    setSystemPlatformName(holding.systemPlatformName || 'Shaduman4Erp');
+    setSystemPlatformName(holding.systemPlatformName || 'Shaduman4HoldingERP');
     setLogoUrl(holding.logoUrl || '');
     setSaveSuccess(false);
     setConfirmClearOpen(false);
@@ -93,7 +93,7 @@ export const HoldingSetupModal: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanedPlatformName = systemPlatformName.trim() || 'Shaduman4Erp';
+    const cleanedPlatformName = systemPlatformName.trim() || 'Shaduman4HoldingERP';
     updateHolding({
       name: name.trim() || 'Enterprise Holding Group',
       nameKu: nameKu.trim() || name.trim() || 'گرووپی هۆلدینگ',
@@ -132,9 +132,9 @@ export const HoldingSetupModal: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
             <span>
               {getUIText(language, {
-                en: `System Platform: ${systemPlatformName || 'Shaduman4Erp'}`,
-                ku: `ناوی سیستەم: ${systemPlatformName || 'Shaduman4Erp'}`,
-                ar: `منصة النظام: ${systemPlatformName || 'Shaduman4Erp'}`
+                en: `System Platform: ${systemPlatformName || 'Shaduman4HoldingERP'}`,
+                ku: `ناوی سیستەم: ${systemPlatformName || 'Shaduman4HoldingERP'}`,
+                ar: `منصة النظام: ${systemPlatformName || 'Shaduman4HoldingERP'}`
               })}
             </span>
             <span className="text-blue-300">•</span>
@@ -293,7 +293,7 @@ export const HoldingSetupModal: React.FC = () => {
             </label>
             <input
               type="text"
-              placeholder="Shaduman4Erp"
+              placeholder="Shaduman4HoldingERP"
               value={systemPlatformName}
               onChange={(e) => setSystemPlatformName(e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:border-blue-500 focus:outline-none"

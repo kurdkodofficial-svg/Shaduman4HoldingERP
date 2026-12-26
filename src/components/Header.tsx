@@ -244,7 +244,7 @@ export const Header: React.FC = () => {
             {holding.logoUrl ? (
               <img
                 src={holding.logoUrl}
-                alt={holdingDisplayName || holding.systemPlatformName || 'Shaduman4Erp'}
+                alt={holdingDisplayName || holding.systemPlatformName || 'Shaduman4HoldingERP'}
                 className="w-8 h-8 rounded-xl object-contain bg-white border border-black/[0.08] p-0.5 shrink-0"
               />
             ) : (
@@ -254,7 +254,7 @@ export const Header: React.FC = () => {
             )}
             <div className="min-w-0 leading-tight">
               <div className="font-bold text-sm tracking-tight text-neutral-950 whitespace-nowrap">
-                {holdingDisplayName || holding.systemPlatformName || 'Shaduman4Erp'}
+                {holdingDisplayName || holding.systemPlatformName || 'Shaduman4HoldingERP'}
               </div>
               <div className="text-[11px] font-medium text-neutral-500 truncate max-w-[200px] sm:max-w-[260px]">
                 {getUIText(language, {

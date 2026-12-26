@@ -657,7 +657,7 @@ export const exportKpiToPdf = (
  */
 export const exportSingleSectorToExcel = (
   sector: HoldingSectorKpi,
-  holdingName: string = 'Shaduman4Erp Holding Group'
+  holdingName: string = 'Shaduman4HoldingERP Group'
 ) => {
   const wb = XLSX.utils.book_new();
   const dateStr = new Date().toISOString().split('T')[0];
@@ -704,7 +704,7 @@ export const exportSingleSectorToExcel = (
  */
 export const exportSingleSectorToPdf = (
   sector: HoldingSectorKpi,
-  holdingName: string = 'Shaduman4Erp Holding Group'
+  holdingName: string = 'Shaduman4HoldingERP Group'
 ) => {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const dateStr = new Date().toISOString().split('T')[0];

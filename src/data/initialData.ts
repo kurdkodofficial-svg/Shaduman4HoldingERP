@@ -78,7 +78,7 @@ export const initialHolding: HoldingGroup = {
   totalRevenueUSD: 0,
   totalExpensesUSD: 0,
   isConfigured: false,
-  systemPlatformName: 'Shaduman4Erp',
+  systemPlatformName: 'Shaduman4HoldingERP',
 };
 
 // Clean Template Companies - User can rename, add, delete, or bulk import

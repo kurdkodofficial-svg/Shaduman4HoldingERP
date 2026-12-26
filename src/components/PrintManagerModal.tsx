@@ -177,7 +177,7 @@ export const PrintManagerModal: React.FC<PrintManagerModalProps> = ({
       title: 'Consolidated Holding Sector Performance & Budget Review',
       titleKu: 'ڕاپۆرتی خەرجی و کارایی کەرتەکانی سەر بە هۆڵدینگ',
       titleAr: 'تقرير الأداء وميزانية القطاعات للمجموعة القابضة',
-      holdingName: holding.name || 'Shaduman4Erp Holding',
+      holdingName: holding.name || 'Shaduman4HoldingERP',
       generatedBy: holding.chairmanName || 'Executive Operations Center',
       date: new Date().toLocaleDateString(),
       timeHorizon: 'Year-to-Date (YTD 2026)',

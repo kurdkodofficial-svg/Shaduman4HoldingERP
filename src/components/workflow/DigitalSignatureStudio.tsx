@@ -292,7 +292,7 @@ export const DigitalSignatureStudio: React.FC<DigitalSignatureStudioProps> = ({
   const currentEntityDetails = useMemo(() => {
     if (stampScope === 'HOLDING') {
       return {
-        name: holding.name || 'Shaduman4Erp Holding',
+        name: holding.name || 'Shaduman4HoldingERP',
         nameKu: holding.nameKu || 'هۆڵدینگی نێودەوڵەتی ساس',
         nameAr: holding.nameAr || 'مجموعة ساس الدولية القابضة',
         code: 'HOLDING-HQ',

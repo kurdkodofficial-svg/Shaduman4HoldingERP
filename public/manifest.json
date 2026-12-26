@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Shaduman4Erp - Holding Multi-Company & Project ERP",
-  "short_name": "Shaduman4Erp",
+  "name": "Shaduman4HoldingERP - Multi-Company & Project ERP",
+  "short_name": "Shaduman4HoldingERP",
   "description": "Enterprise Multi-Company & Multi-Project Holding ERP with Offline Resilience, Local Mesh Network Synchronization, and Multi-language support.",
   "start_url": "./",
   "scope": "./",

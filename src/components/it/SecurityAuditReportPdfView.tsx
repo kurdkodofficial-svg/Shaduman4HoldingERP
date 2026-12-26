@@ -353,7 +353,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
       doc.setFontSize(7);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(71, 85, 105);
-      doc.text('This security report has been verified by the Shaduman4Erp Holding Cryptographic Verification Engine.', 20, yPosSign + 14);
+      doc.text('This security report has been verified by the Shaduman4HoldingERP Cryptographic Verification Engine.', 20, yPosSign + 14);
       doc.text(`Digital SHA-256 Checksum: ${summary.cryptoSealHash}`, 20, yPosSign + 19);
       doc.text(`Enforcement Mode: S4E-IP-ROAM-V2 with Central Smart Sync Relay & Discovery Enabled`, 20, yPosSign + 24);
 
@@ -1192,7 +1192,7 @@ export const SecurityAuditReportPdfView: React.FC = () => {
               </h4>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              This document certifies that the Shaduman4Erp Holding ERP synchronization layer operated with zero unauthorized data corruption, zero session breaches, and 100% resilient dynamic IP roaming across all subsidiary branches during the 30-day audit window.
+              This document certifies that the Shaduman4HoldingERP ERP synchronization layer operated with zero unauthorized data corruption, zero session breaches, and 100% resilient dynamic IP roaming across all subsidiary branches during the 30-day audit window.
             </p>
             <div className="pt-1">
               <span className="font-mono text-[10px] text-slate-400 block">SHA-256 Checksum:</span>

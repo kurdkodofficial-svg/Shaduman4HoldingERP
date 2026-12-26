@@ -42,7 +42,7 @@ export const HoldingCloudSyncModal: React.FC<HoldingCloudSyncModalProps> = ({
   isOpen,
   onClose,
   language = 'ku',
-  holdingName = 'Shaduman4Erp Holding',
+  holdingName = 'Shaduman4HoldingERP',
   onForceSync
 }) => {
   const { companies, projects, currentUser } = useERP();
@@ -241,7 +241,7 @@ export const HoldingCloudSyncModal: React.FC<HoldingCloudSyncModalProps> = ({
                 <div className="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-1">
                   <Cloud className="w-5 h-5 animate-bounce" />
                 </div>
-                <span className="font-bold text-xs text-indigo-200">Shaduman4Erp Holding Cloud Hub</span>
+                <span className="font-bold text-xs text-indigo-200">Shaduman4HoldingERP Cloud Hub</span>
                 <span className="text-[11px] text-slate-300 font-mono mt-0.5">
                   v{syncStatus.version} • {syncStatus.activeLaptops.length} Laptops Active
                 </span>

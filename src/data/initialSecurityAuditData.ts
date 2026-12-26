@@ -7,7 +7,7 @@ export const initialSecurityAuditData: CompleteSecurityAuditData = {
     periodLabel: 'Last 30 Days (Oct 04, 2026 – Nov 03, 2026)',
     startDate: '2026-10-04',
     endDate: '2026-11-03',
-    holdingName: 'Shaduman4Erp Holding Enterprise',
+    holdingName: 'Shaduman4HoldingERP Enterprise',
     classification: 'STRICTLY_CONFIDENTIAL',
     securityScore: 98.6,
     totalAuditedEvents: 1248,

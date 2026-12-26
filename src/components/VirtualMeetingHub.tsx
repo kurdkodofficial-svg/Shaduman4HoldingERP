@@ -1098,7 +1098,7 @@ export const VirtualMeetingHub: React.FC = () => {
                   <Monitor className="w-8 h-8 animate-pulse" />
                 </div>
                 <h3 className="text-base font-extrabold text-white">
-                  Sharing Screen: Shaduman4Erp Holding Operational Master Financial Dashboard
+                  Sharing Screen: Shaduman4HoldingERP Operational Master Financial Dashboard
                 </h3>
                 <p className="text-xs text-slate-400 max-w-md mt-1">
                   Broadcasting live subsidiary budget allocations, gate scanner throughput, and open purchase orders to all attendees.

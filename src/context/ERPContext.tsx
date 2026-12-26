@@ -502,6 +502,64 @@ function safeWriteStorage(key: string, value: unknown): void {
   }
 }
 
+const LEGACY_PLATFORM_NAMES = new Set([
+  '',
+  'sas',
+  'sas4erp',
+  'shaduman4erp',
+  'shaduman4erp holding',
+  'shaduman4holding',
+]);
+
+const LEGACY_EN_HOLDING_NAMES = new Set([
+  'sas',
+  'sas erp',
+  'sas4erp',
+  'sas holding',
+  'sas holding international',
+  'holding international',
+  'shaduman4erp',
+  'shaduman4erp holding',
+]);
+
+const LEGACY_ALT_HOLDING_NAMES = new Set([
+  'sas',
+  'sas erp',
+  'sas4erp',
+  'ساس',
+  'shaduman4erp',
+  'shaduman4erp holding',
+]);
+
+function normalizeLegacyHoldingNames<T extends Partial<HoldingGroup>>(data: T): T {
+  const next = { ...data };
+  if (typeof next.systemPlatformName === 'string' || next.systemPlatformName === undefined) {
+    const rawPlatform = (next.systemPlatformName || '').trim();
+    if (LEGACY_PLATFORM_NAMES.has(rawPlatform.toLowerCase())) {
+      next.systemPlatformName = 'Shaduman4HoldingERP';
+    }
+  }
+  if (typeof next.name === 'string' && next.name.trim()) {
+    const lower = next.name.trim().toLowerCase();
+    if (LEGACY_EN_HOLDING_NAMES.has(lower)) {
+      next.name = lower.includes('shaduman4erp') ? 'Shaduman4HoldingERP' : '';
+    }
+  }
+  if (typeof next.nameKu === 'string' && next.nameKu.trim()) {
+    const lower = next.nameKu.trim().toLowerCase();
+    if (LEGACY_ALT_HOLDING_NAMES.has(lower)) {
+      next.nameKu = lower.includes('shaduman4erp') ? 'Shaduman4HoldingERP' : '';
+    }
+  }
+  if (typeof next.nameAr === 'string' && next.nameAr.trim()) {
+    const lower = next.nameAr.trim().toLowerCase();
+    if (LEGACY_ALT_HOLDING_NAMES.has(lower)) {
+      next.nameAr = lower.includes('shaduman4erp') ? 'Shaduman4HoldingERP' : '';
+    }
+  }
+  return next;
+}
+
 export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Load saved state or default
   const [holding, setHolding] = useState<HoldingGroup>(() => {
@@ -509,34 +567,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        parsed.systemPlatformName =
-          parsed.systemPlatformName && parsed.systemPlatformName.trim() !== 'SAS' && parsed.systemPlatformName.trim() !== 'Shaduman4Erp'
-            ? parsed.systemPlatformName
-            : 'Shaduman4Erp';
-
-        // Cleanse only stale placeholder default SAS names while preserving any user-entered custom names
-        if (
-          parsed.name &&
-          ['sas', 'sas erp', 'sas4erp', 'sas holding', 'sas holding international', 'holding international'].includes(
-            parsed.name.trim().toLowerCase()
-          )
-        ) {
-          parsed.name = '';
-        }
-        if (
-          parsed.nameKu &&
-          ['sas', 'sas erp', 'sas4erp', 'ساس', 'Shaduman4Erp'].includes(parsed.nameKu.trim().toLowerCase())
-        ) {
-          parsed.nameKu = '';
-        }
-        if (
-          parsed.nameAr &&
-          ['sas', 'sas erp', 'sas4erp', 'ساس', 'Shaduman4Erp'].includes(parsed.nameAr.trim().toLowerCase())
-        ) {
-          parsed.nameAr = '';
-        }
-
-        return parsed;
+        return normalizeLegacyHoldingNames(parsed) as HoldingGroup;
       } catch (e) {
         console.error('Failed to parse saved holding', e);
       }
@@ -1443,7 +1474,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (Array.isArray(remoteState.warehouseItems)) setWarehouseItems(remoteState.warehouseItems);
       if (Array.isArray(remoteState.projectReports)) setProjectReports(remoteState.projectReports);
       if (remoteState.holding && typeof remoteState.holding === 'object') {
-        setHolding(prev => ({ ...prev, ...remoteState.holding }));
+        setHolding(prev => normalizeLegacyHoldingNames({ ...prev, ...remoteState.holding }));
       }
     }
     await holdingCloudSyncService.executePush();
@@ -1508,23 +1539,25 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       replaceAll?: boolean;
     }) => {
       if (snapshot.holding && typeof snapshot.holding === 'object') {
-        setHolding((prev) => ({
-          ...prev,
-          name: snapshot.holding?.name || prev.name,
-          nameKu: snapshot.holding?.nameKu ?? prev.nameKu,
-          nameAr: snapshot.holding?.nameAr ?? prev.nameAr,
-          chairmanName: snapshot.holding?.chairmanName ?? prev.chairmanName,
-          legalRegistration: snapshot.holding?.legalRegNo || prev.legalRegistration,
-          totalRevenueUSD:
-            typeof snapshot.holding?.totalRevenueUSD === 'number'
-              ? snapshot.holding.totalRevenueUSD
-              : prev.totalRevenueUSD,
-          totalExpensesUSD:
-            typeof snapshot.holding?.totalExpensesUSD === 'number'
-              ? snapshot.holding.totalExpensesUSD
-              : prev.totalExpensesUSD,
-          logoUrl: snapshot.holding?.logoUrl || prev.logoUrl,
-        }));
+        setHolding((prev) =>
+          normalizeLegacyHoldingNames({
+            ...prev,
+            name: snapshot.holding?.name || prev.name,
+            nameKu: snapshot.holding?.nameKu ?? prev.nameKu,
+            nameAr: snapshot.holding?.nameAr ?? prev.nameAr,
+            chairmanName: snapshot.holding?.chairmanName ?? prev.chairmanName,
+            legalRegistration: snapshot.holding?.legalRegNo || prev.legalRegistration,
+            totalRevenueUSD:
+              typeof snapshot.holding?.totalRevenueUSD === 'number'
+                ? snapshot.holding.totalRevenueUSD
+                : prev.totalRevenueUSD,
+            totalExpensesUSD:
+              typeof snapshot.holding?.totalExpensesUSD === 'number'
+                ? snapshot.holding.totalExpensesUSD
+                : prev.totalExpensesUSD,
+            logoUrl: snapshot.holding?.logoUrl || prev.logoUrl,
+          })
+        );
       }
 
       if (Array.isArray(snapshot.companies) && (snapshot.replaceAll || snapshot.companies.length > 0)) {
@@ -1733,7 +1766,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (Array.isArray(remoteState.warehouseItems)) setWarehouseItems(remoteState.warehouseItems);
       if (Array.isArray(remoteState.projectReports)) setProjectReports(remoteState.projectReports);
       if (remoteState.holding && typeof remoteState.holding === 'object') {
-        setHolding(prev => ({ ...prev, ...remoteState.holding }));
+        setHolding(prev => normalizeLegacyHoldingNames({ ...prev, ...remoteState.holding }));
       }
     });
 
@@ -2045,7 +2078,8 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...prev,
         ...data,
         systemPlatformName:
-          (data.systemPlatformName ?? prev.systemPlatformName ?? 'Shaduman4Erp').trim() || 'Shaduman4Erp',
+          (data.systemPlatformName ?? prev.systemPlatformName ?? 'Shaduman4HoldingERP').trim() ||
+          'Shaduman4HoldingERP',
       };
       if (data.chairmanName !== undefined) {
         const trimmed = data.chairmanName.trim();
@@ -2279,7 +2313,7 @@ export const ERPProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       title: `New Subsidiary Connected: ${fullComp.name}`,
       titleKu: `کۆمپانیای نوێ بەستراوە بە هۆلدینگ: ${fullComp.nameKu || fullComp.name}`,
       titleAr: `تم ربط شركة جديدة بالمجموعة: ${fullComp.nameAr || fullComp.name}`,
-      message: `Company ${fullComp.code} successfully registered and connected to Shaduman4Erp Holding with live departmental reporting.`,
+      message: `Company ${fullComp.code} successfully registered and connected to Shaduman4HoldingERP with live departmental reporting.`,
       type: 'OWNER_APPROVAL_REQUIRED',
     });
   };

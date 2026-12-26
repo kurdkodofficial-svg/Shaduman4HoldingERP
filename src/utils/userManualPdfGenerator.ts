@@ -528,7 +528,7 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
         ${arSection}
 
         <div class="footer">
-          Shaduman4Erp Holding Enterprise Group • Automated Dossier Export • All Rights Reserved 2026
+          Shaduman4HoldingERP Enterprise Group • Automated Dossier Export • All Rights Reserved 2026
         </div>
       </div>
 

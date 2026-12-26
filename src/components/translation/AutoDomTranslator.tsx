@@ -41,14 +41,27 @@ function shouldSkipElement(el: Element | null): boolean {
  * the viewer's active language (EN/KU/AR) and translates them via Gemini.
  * Tracks original strings per node so switching languages always restores cleanly.
  */
+const MAX_UNIQUE_PER_NETWORK_BATCH = 75;
+const FLUSH_DEBOUNCE_MS = 1_200;
+const MIN_NETWORK_INTERVAL_MS = 13_000;
+const RATE_LIMIT_FALLBACK_DELAY_MS = 60_000;
+
 export const AutoDomTranslator: React.FC = () => {
-  const { language, autoTranslateEnabled, translateBatch } = useLanguage();
+  const {
+    language,
+    autoTranslateEnabled,
+    translateBatch,
+    isTranslationCached,
+    getTranslationCooldownRemainingMs,
+  } = useLanguage();
   const nodeMetaRef = useRef<WeakMap<Text, NodeRecord>>(new WeakMap());
   const pendingNodesRef = useRef<Set<Text>>(new Set());
   const flushTimerRef = useRef<number | null>(null);
   const activeLangRef = useRef<Language>(language);
   const failedStringsRef = useRef<Set<string>>(new Set());
   const isMutatingRef = useRef<boolean>(false);
+  const isFlushingRef = useRef<boolean>(false);
+  const lastNetworkBatchAtRef = useRef<number>(0);
 
   useEffect(() => {
     activeLangRef.current = language;
@@ -86,15 +99,71 @@ export const AutoDomTranslator: React.FC = () => {
       return;
     }
 
+    const scheduleFlush = (delayMs = FLUSH_DEBOUNCE_MS) => {
+      const safeDelay = Math.max(250, Math.round(delayMs));
+      if (flushTimerRef.current) return;
+      flushTimerRef.current = window.setTimeout(flushPending, safeDelay);
+    };
+
+    const applyTranslationsToNodes = (
+      uniqueTexts: string[],
+      nodeGroups: Map<string, Text[]>,
+      translatedList: string[],
+      targetLang: Language,
+      allowMarkFailed: boolean
+    ) => {
+      isMutatingRef.current = true;
+      try {
+        for (let i = 0; i < uniqueTexts.length; i++) {
+          const originalTrimmed = uniqueTexts[i];
+          const translated = (translatedList[i] || '').trim();
+          const group = nodeGroups.get(originalTrimmed) || [];
+          if (!translated || translated === originalTrimmed) {
+            if (allowMarkFailed) {
+              failedStringsRef.current.add(`${targetLang}|${originalTrimmed}`);
+            }
+            continue;
+          }
+
+          for (const node of group) {
+            if (!node.isConnected) continue;
+            const currentRaw = node.nodeValue || '';
+            const rec = nodeMetaRef.current.get(node);
+            const baseOriginal = rec && currentRaw === rec.applied ? rec.original : currentRaw;
+
+            const leading = baseOriginal.match(/^\s*/)?.[0] || '';
+            const trailing = baseOriginal.match(/\s*$/)?.[0] || '';
+            const nextValue = `${leading}${translated}${trailing}`;
+
+            node.nodeValue = nextValue;
+            nodeMetaRef.current.set(node, {
+              original: baseOriginal,
+              applied: nextValue,
+              lang: targetLang,
+            });
+          }
+        }
+      } finally {
+        isMutatingRef.current = false;
+      }
+    };
+
     const flushPending = async () => {
       flushTimerRef.current = null;
+      if (isFlushingRef.current) {
+        scheduleFlush(FLUSH_DEBOUNCE_MS);
+        return;
+      }
+
       const targetLang = activeLangRef.current;
       const nodes: Text[] = Array.from(pendingNodesRef.current as Set<Text>);
       pendingNodesRef.current.clear();
       if (nodes.length === 0) return;
 
-      const batchNodes: Text[] = [];
-      const batchTexts: string[] = [];
+      const cachedGroups = new Map<string, Text[]>();
+      const cachedTexts: string[] = [];
+      const uncachedGroups = new Map<string, Text[]>();
+      const uncachedTexts: string[] = [];
 
       for (const node of nodes) {
         if (!node.isConnected) continue;
@@ -124,70 +193,99 @@ export const AutoDomTranslator: React.FC = () => {
           continue;
         }
 
-        batchNodes.push(node);
-        batchTexts.push(trimmed);
-        if (batchTexts.length >= 35) {
-          // Put remaining nodes back for the next tick
-          const idx = nodes.indexOf(node);
-          for (let r = idx + 1; r < nodes.length; r++) {
-            pendingNodesRef.current.add(nodes[r]);
+        if (isTranslationCached(trimmed, targetLang)) {
+          const group = cachedGroups.get(trimmed);
+          if (group) {
+            group.push(node);
+          } else {
+            cachedGroups.set(trimmed, [node]);
+            cachedTexts.push(trimmed);
           }
-          break;
+          continue;
+        }
+
+        const existingUncachedGroup = uncachedGroups.get(trimmed);
+        if (existingUncachedGroup) {
+          existingUncachedGroup.push(node);
+        } else if (uncachedTexts.length < MAX_UNIQUE_PER_NETWORK_BATCH) {
+          uncachedGroups.set(trimmed, [node]);
+          uncachedTexts.push(trimmed);
+        } else {
+          pendingNodesRef.current.add(node);
         }
       }
 
-      if (batchTexts.length === 0) return;
+      if (cachedTexts.length === 0 && uncachedTexts.length === 0) return;
 
-      const translatedList = await translateBatch(
-        batchTexts,
-        targetLang,
-        undefined,
-        'Shaduman4Erp enterprise holding ERP interface labels, navigation, tables, and user notes'
-      );
-
-      // Guard if user switched language while request was in flight
-      if (activeLangRef.current !== targetLang) return;
-
-      isMutatingRef.current = true;
+      isFlushingRef.current = true;
       try {
-        for (let i = 0; i < batchNodes.length; i++) {
-          const node = batchNodes[i];
-          if (!node.isConnected) continue;
-          const originalTrimmed = batchTexts[i];
-          const translated = (translatedList[i] || '').trim();
-          if (!translated || translated === originalTrimmed) {
-            failedStringsRef.current.add(`${targetLang}|${originalTrimmed}`);
-            continue;
+        // 1. Apply locally cached entries instantaneously without consuming API quota
+        if (cachedTexts.length > 0) {
+          const cachedTranslations = await translateBatch(
+            cachedTexts,
+            targetLang,
+            undefined,
+            'Shaduman4Erp enterprise holding ERP interface labels, navigation, tables, and user notes'
+          );
+          if (activeLangRef.current !== targetLang) return;
+          applyTranslationsToNodes(cachedTexts, cachedGroups, cachedTranslations, targetLang, false);
+        }
+
+        if (uncachedTexts.length === 0) {
+          if (pendingNodesRef.current.size > 0) {
+            scheduleFlush(FLUSH_DEBOUNCE_MS);
           }
+          return;
+        }
 
-          const currentRaw = node.nodeValue || '';
-          const rec = nodeMetaRef.current.get(node);
-          const baseOriginal = rec && currentRaw === rec.applied ? rec.original : currentRaw;
-
-          // Preserve surrounding whitespace
-          const leading = baseOriginal.match(/^\s*/)?.[0] || '';
-          const trailing = baseOriginal.match(/\s*$/)?.[0] || '';
-          const nextValue = `${leading}${translated}${trailing}`;
-
-          node.nodeValue = nextValue;
-          nodeMetaRef.current.set(node, {
-            original: baseOriginal,
-            applied: nextValue,
-            lang: targetLang,
+        // 2. Respect server/client rate-limit cooldown before sending uncached batches
+        const cooldownRemaining = getTranslationCooldownRemainingMs();
+        if (cooldownRemaining > 0) {
+          uncachedGroups.forEach((group) => {
+            for (const n of group) pendingNodesRef.current.add(n);
           });
+          scheduleFlush(cooldownRemaining + 500);
+          return;
+        }
+
+        // 3. Pace background uncached batches safely below Free Tier RPM limits
+        const elapsedSinceLast = Date.now() - lastNetworkBatchAtRef.current;
+        if (lastNetworkBatchAtRef.current > 0 && elapsedSinceLast < MIN_NETWORK_INTERVAL_MS) {
+          uncachedGroups.forEach((group) => {
+            for (const n of group) pendingNodesRef.current.add(n);
+          });
+          scheduleFlush(MIN_NETWORK_INTERVAL_MS - elapsedSinceLast + 250);
+          return;
+        }
+
+        lastNetworkBatchAtRef.current = Date.now();
+        const translatedList = await translateBatch(
+          uncachedTexts,
+          targetLang,
+          undefined,
+          'Shaduman4Erp enterprise holding ERP interface labels, navigation, tables, and user notes'
+        );
+
+        if (activeLangRef.current !== targetLang) return;
+
+        const postCooldown = getTranslationCooldownRemainingMs();
+        if (postCooldown > 0) {
+          // Re-queue untouched nodes to retry automatically after cooldown expires
+          uncachedGroups.forEach((group) => {
+            for (const n of group) pendingNodesRef.current.add(n);
+          });
+          scheduleFlush(Math.max(postCooldown + 500, RATE_LIMIT_FALLBACK_DELAY_MS / 2));
+          return;
+        }
+
+        applyTranslationsToNodes(uncachedTexts, uncachedGroups, translatedList, targetLang, true);
+
+        if (pendingNodesRef.current.size > 0) {
+          scheduleFlush(MIN_NETWORK_INTERVAL_MS);
         }
       } finally {
-        isMutatingRef.current = false;
+        isFlushingRef.current = false;
       }
-
-      if (pendingNodesRef.current.size > 0 && !flushTimerRef.current) {
-        flushTimerRef.current = window.setTimeout(flushPending, 280);
-      }
-    };
-
-    const scheduleFlush = () => {
-      if (flushTimerRef.current) return;
-      flushTimerRef.current = window.setTimeout(flushPending, 320);
     };
 
     const scanSubtree = (root: Node) => {
@@ -216,7 +314,7 @@ export const AutoDomTranslator: React.FC = () => {
     // Initial pass when language switches or auto-translate turns on
     restoreAllNodes();
     scanSubtree(document.body);
-    scheduleFlush();
+    scheduleFlush(FLUSH_DEBOUNCE_MS);
 
     const observer = new MutationObserver((mutations) => {
       if (isMutatingRef.current) return;
@@ -239,7 +337,7 @@ export const AutoDomTranslator: React.FC = () => {
           }
         }
       }
-      if (added) scheduleFlush();
+      if (added) scheduleFlush(FLUSH_DEBOUNCE_MS);
     });
 
     observer.observe(document.body, {
@@ -255,7 +353,7 @@ export const AutoDomTranslator: React.FC = () => {
         flushTimerRef.current = null;
       }
     };
-  }, [language, autoTranslateEnabled, translateBatch]);
+  }, [language, autoTranslateEnabled, translateBatch, isTranslationCached, getTranslationCooldownRemainingMs]);
 
   return null;
 };

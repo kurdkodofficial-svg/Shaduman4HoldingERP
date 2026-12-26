@@ -395,7 +395,7 @@ export async function generateWhyChooseSAS4ERPDocx(options: WhyChooseDocOptions 
             }),
             new TableCell({
               shading: { fill: '2563EB', type: ShadingType.CLEAR },
-              children: [new Paragraph({ children: [new TextRun({ text: 'Shaduman4Erp Holding System', bold: true, color: 'FFFFFF' })] })]
+              children: [new Paragraph({ children: [new TextRun({ text: 'Shaduman4HoldingERP System', bold: true, color: 'FFFFFF' })] })]
             }),
             new TableCell({
               shading: { fill: '64748B', type: ShadingType.CLEAR },
@@ -627,7 +627,7 @@ export function openWhyChooseSAS4ERPPdfView(options: WhyChooseDocOptions = {}) {
         <thead>
           <tr>
             <th style="width: 25%;">تایبەتمەندی / Feature</th>
-            <th style="width: 45%; background: #1e40af; color: white;">Shaduman4Erp Holding System</th>
+            <th style="width: 45%; background: #1e40af; color: white;">Shaduman4HoldingERP System</th>
             <th style="width: 30%; background: #64748b; color: white;">سیستەمەکانی تر (SAP, Odoo, Oracle)</th>
           </tr>
         </thead>
