@@ -113,6 +113,9 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
 
       <h2>٢١. ستۆدیۆی دۆکیومێنت و گۆڕەری وۆرد ⇄ پی دی ئێف (Word ⇄ PDF Converter)</h2>
       <p>توانای گۆڕینی خێرای فایلی وۆرد (.docx) بۆ فایلی پی دی ئێف (PDF) و بە پێچەوانەشەوە، بە پشتگیری دەقی کوردی و عەرەبی.</p>
+
+      <h2>٢٢. هۆستینگی تایبەت و سێرڤەری ناوخۆیی بۆ هۆڵدینگە گەورەکان (Self-Hosting &amp; On-Premise)</h2>
+      <p>هۆڵدینگە گەورەکان دەتوانن Shaduman4Erp لەسەر VPS، کڵاودی تایبەت (AWS، Azure، GCP)، یان سێرڤەری ناوخۆیی خۆیان بەگەڕ بخەن بەبێ هیچ قفڵکردنێک لە پلاتفۆرمێکی دەرەکی. تیمی IT بە <code style="font-family:monospace">npm run build &amp;&amp; npm start</code> یان Docker لەسەر دۆمەین و SSLـی خۆیان بە <code style="font-family:monospace">GEMINI_API_KEY</code> و PostgreSQL / Supabaseـی تایبەت دایدەمەزرێنێت. بۆ پاراستنی مافی خاوەندارێتی (IP)، دەکرێت تەنها وەشانی کۆمپایلکراو (<code style="font-family:monospace">dist/</code>) بە گرێبەستی لایسنسی فەرمی بدرێت.</p>
     </div>
   ` : '';
 
@@ -160,8 +163,8 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
       <h2>5. Strategic Projects & Gantt Milestones</h2>
       <p>Real-time progress monitoring, variance tracking between planned vs actual completion, and engineer dossier generation.</p>
 
-      <h2>6. Procurement Requisition & 3-Tier Multi-Signature Chain</h2>
-      <p>Engineer requisition -> GM operational clearance -> Presidential Holding Owner digital sign-off for high-value orders.</p>
+      <h2>6. Procurement Requisition &amp; 4-Tier Mandatory Approval Chain</h2>
+      <p>Inventory Verification &rarr; Finance &amp; Budget Review &rarr; Project Management Approval &rarr; Explicit Holding Owner Sign-Off before disbursement or receiving unlocks.</p>
 
       <h2>7. Field Warehouse & Reorder Thresholds</h2>
       <p>Inventory management for cement, rebar, tools, and fuels with automated safety reorder warnings.</p>
@@ -207,6 +210,9 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
 
       <h2>21. Document Studio: Two-Way Word (.docx) ⇄ PDF Converter</h2>
       <p>Bi-directional document conversion between Microsoft Word (.docx) and Adobe PDF files with native Kurdish/Arabic RTL typesetting.</p>
+
+      <h2>22. Self-Hosting &amp; Dedicated Server Deployment (Enterprise Holdings)</h2>
+      <p>Built on standard open technologies (React + Vite + Node.js/Express + PostgreSQL/Supabase) with zero vendor lock-in. Large holding companies can deploy Shaduman4Erp on their own VPS, private cloud (AWS, Azure, GCP), or on-premise server using <code style="font-family:monospace">npm run build &amp;&amp; npm start</code> or Docker behind their own domain and SSL, configure their <code style="font-family:monospace">GEMINI_API_KEY</code>, and connect a dedicated or self-hosted PostgreSQL/Supabase instance. Under a licensing agreement, vendors can provide only the compiled build (<code style="font-family:monospace">dist/</code>) to protect intellectual property.</p>
     </div>
   ` : '';
 
@@ -254,8 +260,8 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
       <h2>٥. المشاريع الاستراتيجية ومخطط جانت</h2>
       <p>متابعة الجداول الزمنية لتنفيذ المشاريع، وتحديد نسب الإنجاز، واستخراج تقارير الإنجاز الهندسية بصيغة PDF.</p>
 
-      <h2>٦. دورة المشتريات وسلسلة الموافقات الثلاثية</h2>
-      <p>تقديم الطلب الميداني -> تدقيق الميزانية من المدير العام -> الاعتماد والتوقيع الرقمي لمالك الهولدينغ.</p>
+      <h2>٦. دورة المشتريات وسلسلة الموافقات الرباعية الإلزامية</h2>
+      <p>فحص المخزون &larr; مراجعة المالية والميزانية &larr; اعتماد إدارة المشروع &larr; الموافقة الصريحة النهائية لمالك المجموعة قبل فتح الصرف أو الاستلام.</p>
 
       <h2>٧. إدارة المستودعات والرصيد الأدنى الآمن</h2>
       <p>تتبع أرصدة الإسمنت والحديد وقطع الغيار، مع تنبيهات تلقائية عند اقتراب المواد من حد إعادة الطلب الأدنى.</p>
@@ -301,6 +307,9 @@ export function openUserManualPrintView(options: ManualPrintOptions) {
 
       <h2>٢١. استوديو تحويل المستندات بين Word و PDF</h2>
       <p>أداة متطورة للتحويل المزدوج بين ملفات مايكروسوفت وورد (.docx) وملفات أدوبي (PDF) مع دعم كامل للاتجاه من اليمين إلى اليسار.</p>
+
+      <h2>٢٢. الاستضافة الخاصة والخوادم الداخلية للمجموعات الكبرى (Self-Hosting &amp; On-Premise)</h2>
+      <p>تم بناء Shaduman4Erp بتقنيات قياسية مفتوحة دون احتكار لأي منصة، مما يتيح للمجموعات القابضة الكبرى استضافتها على خوادمها الخاصة (VPS، سحابة خاصة مثل AWS / Azure / GCP، أو خادم محلي داخل مقر المجموعة) باستخدام <code style="font-family:monospace">npm run build &amp;&amp; npm start</code> أو Docker مع نطاق وSSL خاص ومفتاح <code style="font-family:monospace">GEMINI_API_KEY</code> وقاعدة بيانات PostgreSQL أو Supabase مستضافة ذاتياً. لحماية الملكية الفكرية، يمكن تسليم النسخة المجمعة (<code style="font-family:monospace">dist/</code>) فقط بموجب اتفاقية ترخيص رسمية.</p>
     </div>
   ` : '';
 

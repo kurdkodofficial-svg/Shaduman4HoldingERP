@@ -127,6 +127,15 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
     sas4erpEn: 'Direct in-place dynamic editing of executive notes, pending POs, and live financial budget numbers',
     othersKu: 'ژمارەکان بەستوو و نەگۆڕن؛ پێویستی بە دروستکردنی فۆڕمی ئاڵۆز یان کۆدکردنی بەرنامەساز هەیە',
     othersEn: 'Rigid static values; requires complex engineering requests or code refactoring to adjust figures'
+  },
+  {
+    featureKu: 'هۆستینگی تایبەت و سێرڤەری ناوخۆیی (Self-Hosting)',
+    featureEn: 'Dedicated Private & On-Premise Self-Hosting',
+    featureAr: 'الاستضافة الخاصة والخوادم الداخلية (Self-Hosting)',
+    sas4erpKu: 'توانای دانان لەسەر VPS، کڵاودی تایبەت (AWS/Azure/GCP) یان سێرڤەری ناوخۆیی هۆڵدینگ بێ هیچ قفڵکردنێک',
+    sas4erpEn: 'Runs on any holding-owned VPS, private cloud, or on-premise server with PostgreSQL/Supabase and compiled dist/ licensing',
+    othersKu: 'زۆرجار لەسەر کڵاودی تەنها یەک کۆمپانیا قفڵ کراون و گواستنەوەیان زەحمەت و گرانە',
+    othersEn: 'Often locked into proprietary vendor clouds with high exit fees or strict tenancy limits'
   }
 ];
 
@@ -265,6 +274,15 @@ export const WHY_CHOOSE_POINTS = [
     descEn: 'Authorized executives and managers enjoy instant in-place capabilities to modify executive sticky notes, process pending approvals, and adjust financial budget allocations and operational figures on the fly.',
     titleAr: '١٥. التعديل المباشر للملاحظات اللاصقة القيادية، المعاملات المعلقة، وتحديث أرقام الميزانيات',
     descAr: 'مرونة تشغيلية تامة تمنح المستخدمين ورئيس المجموعة صلاحية تحرير الملاحظات اللاصقة، البت في المعاملات المعلقة، وتعديل أرقام الميزانيات وأي رقم بالمنظومة بشكل فوري ومباشر.'
+  },
+  {
+    id: 16,
+    titleKu: '١٦. هۆستینگی تایبەت و سێرڤەری ناوخۆیی بۆ هۆڵدینگە گەورەکان (Self-Hosting & On-Premise)',
+    descKu: 'هۆڵدینگە گەورەکان دەتوانن Shaduman4Erp لەسەر VPS، کڵاودی تایبەت (AWS، Azure، GCP)، یان سێرڤەری ناوخۆیی خۆیان بە دۆمەین و SSL و داتابەیسی PostgreSQL/Supabaseـی تایبەت دابنێن، بەبێ بەستنەوە بە هیچ پلاتفۆرمێکی دەرەکی. بۆ پاراستنی مافی خاوەندارێتی (IP)، دەکرێت تەنها وەشانی کۆمپایلکراو (dist/) بە گرێبەستی لایسنسی فەرمی بدرێت.',
+    titleEn: '16. Self-Hosting & Dedicated Server Support for Large Holdings',
+    descEn: 'Built on open web standards (React, Vite, Node.js/Express, PostgreSQL/Supabase) with zero vendor lock-in. Large holdings can deploy on their own VPS, private cloud (AWS, Azure, GCP), or on-premise servers with their own domain, SSL, and GEMINI_API_KEY—optionally delivering only the compiled build (dist/) under a licensing agreement to protect IP.',
+    titleAr: '١٦. الاستضافة الخاصة والخوادم الداخلية للمجموعات الكبرى (Self-Hosting & On-Premise)',
+    descAr: 'بنية قياسية مفتوحة دون احتكار تتيح للمجموعات الكبرى استضافة المنظومة على خوادمها الخاصة أو سحابتها الخاصة (AWS/Azure/GCP) أو داخلياً مع نطاق وSSL خاص وقاعدة بيانات PostgreSQL/Supabase مستقلة، مع إمكانية تسليم النسخة المجمعة (dist/) فقط لحماية الملكية الفكرية.'
   }
 ];
 

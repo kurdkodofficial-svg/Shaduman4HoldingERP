@@ -549,10 +549,10 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                   <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
                     <h4 className="text-sm font-extrabold text-blue-900 flex items-center gap-2">
                       <ShoppingCart className="w-4 h-4 text-emerald-600" />
-                      <span>٦ و ٧. داواکاری کڕین، ڕەزامەندی سێقۆڵی و کۆگای کەرەستە (Procurement & Warehouse)</span>
+                      <span>٦ و ٧. داواکاری کڕین، ڕەزامەندی چوار قۆناغی و کۆگای کەرەستە (Procurement & Warehouse)</span>
                     </h4>
                     <p className="text-slate-600 text-xs">
-                      زنجیرەی ڕەزامەندی کڕین: ئەندازیاری مەیدان داوا دەکات ➔ بەڕێوەبەری پڕۆژە و GM بودجە دەپشکنن ➔ واژۆی سەرۆکایەتی هۆلدینگ بۆ پارەی گەورە. کۆگا هۆشداری کەمبوونەوەی چیمەنتۆ و ئاسن دەدات.
+                      هەر داواکارییەکی کڕین لە کۆمپانیاکانەوە بە شێوەی خۆکار دەڕوات بە ٤ قۆناغدا: کۆگا ➔ دارایی ➔ بەڕێوەبردنی پڕۆژە ➔ ڕەزامەندی کۆتایی خاوەنی هۆڵدینگ، و تا هەر چوار واژۆکە تەواو نەبن جێبەجێکردن و پارەدان قفڵ دەمێنن.
                     </p>
                   </div>
 
@@ -608,6 +608,17 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                     </h4>
                     <p className="text-slate-600 text-xs">
                       گۆڕینی ڕاستەوخۆی فایلەکانی مایکرۆسۆفت وۆرد (.docx) بۆ پی دی ئێف (PDF) و بە پێچەوانەشەوە لە تەبی سێیەم بەردەستە.
+                    </p>
+                  </div>
+
+                  {/* Module 22: Self-Hosting / Dedicated Server */}
+                  <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 shadow-2xs space-y-1.5">
+                    <h4 className="text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                      <span>٢٢. هۆستینگی تایبەت و سێرڤەری ناوخۆیی بۆ هۆڵدینگە گەورەکان (Self-Hosting / On-Premise)</span>
+                    </h4>
+                    <p className="text-slate-700 text-xs leading-relaxed">
+                      هۆڵدینگە گەورەکان دەتوانن سیستەمی <strong>Shaduman4Erp</strong> لەسەر هۆستینگی خۆیان (VPS، کڵاودی تایبەتی وەک AWS / Azure / GCP، یان سێرڤەری ناوخۆیی کۆمپانیا) دابنێن بەبێ بەستنەوە بە هیچ پلاتفۆرمێکی دەرەکی. تیمی IT دەتوانێت لە ڕێگەی Node.js (<code className="font-mono text-[11px]">npm run build &amp;&amp; npm start</code>) یان Docker لەسەر دۆمەین و SSLـی خۆیان بەگەڕی بخات، کلیلـی <code className="font-mono text-[11px]">GEMINI_API_KEY</code> زیاد بکات، و داتابەیسی PostgreSQL یان Supabaseـی تایبەت بە خۆیان پێوە ببەستێت. بۆ پاراستنی مافی خاوەندارێتی (IP)، دەکرێت تەنها وەشانی کۆمپایلکراو (<code className="font-mono text-[11px]">dist/</code>) بە گرێبەستی لایسنسی فەرمی بدرێت.
                     </p>
                   </div>
                 </div>
@@ -679,6 +690,12 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                     <h4 className="text-sm font-extrabold text-blue-900">16 to 21. Consolidated Ledger, Offline PWA & Word ⇄ PDF Studio</h4>
                     <p className="text-slate-600 text-xs">Cross-entity balances, Service Worker offline mesh access, foreign visa alerts, and two-way Word ⇄ PDF conversion.</p>
                   </div>
+                  <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 shadow-2xs space-y-1">
+                    <h4 className="text-sm font-extrabold text-emerald-900">22. Self-Hosting & Dedicated Server Deployment (Enterprise Holdings)</h4>
+                    <p className="text-slate-700 text-xs leading-relaxed">
+                      Built with open web standards (React + Vite + Node.js/Express + PostgreSQL/Supabase) with zero vendor lock-in. Large holding companies can deploy Shaduman4Erp on their own VPS, private cloud (AWS, Azure, GCP), or on-premise data center using <code className="font-mono text-[11px]">npm run build &amp;&amp; npm start</code> or Docker behind their own domain and SSL, configure their own <code className="font-mono text-[11px]">GEMINI_API_KEY</code>, and connect a dedicated or self-hosted PostgreSQL/Supabase database. Under a licensing agreement, vendors may deliver only the compiled build (<code className="font-mono text-[11px]">dist/</code>) to protect intellectual property.
+                    </p>
+                  </div>
                 </div>
               )}
 
@@ -737,8 +754,14 @@ export const UserManualModal: React.FC<UserManualModalProps> = ({
                     <p className="text-slate-600 text-xs">أدوار محددة لمالك المجموعة، المدير العام، مدير المشروع الميداني، والموظف مع تحكم كامل بالـ ١٩ قسماً.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
-                    <h4 className="text-sm font-extrabold text-emerald-900">٣ إلى ٢١. المشتريات، ماسح البوابات، الذكاء الاصطناعي، ومحوّل المستندات (Word ⇄ PDF)</h4>
-                    <p className="text-slate-600 text-xs">سلسلة الموافقات الثلاثية، مسح الباركود بالكاميرا، رادار كشف الاحتيال، سكن العمال، فحص الخرسانة، التشغيل دون إنترنت، والتحويل المزدوج بين Word و PDF.</p>
+                    <h4 className="text-sm font-extrabold text-emerald-900">٣ إلى ٢١. المشتريات (٤ مراحل)، ماسح البوابات، الذكاء الاصطناعي، ومحوّل المستندات (Word ⇄ PDF)</h4>
+                    <p className="text-slate-600 text-xs">سلسلة الموافقات الرباعية الإلزامية (المخزون ← المالية ← إدارة المشروع ← مالك المجموعة)، مسح الباركود بالكاميرا، رادار كشف الاحتيال، سكن العمال، فحص الخرسانة، التشغيل دون إنترنت، والتحويل المزدوج بين Word و PDF.</p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 shadow-2xs space-y-1">
+                    <h4 className="text-sm font-extrabold text-emerald-900">٢٢. الاستضافة الخاصة والخوادم الداخلية للمجموعات الكبرى (Self-Hosting / On-Premise)</h4>
+                    <p className="text-slate-700 text-xs leading-relaxed">
+                      يمكن للمجموعات القابضة الكبرى استضافة منظومة <strong>Shaduman4Erp</strong> مباشرةً على خوادمها الخاصة (VPS، سحابة خاصة مثل AWS / Azure / GCP، أو خادم محلي داخل الشركة) دون أي احتكار أو تقييد بمنصة خارجية. يقوم فريق تقنية المعلومات بتشغيلها عبر Node.js أو Docker مع نطاق وشهادة SSL خاصة وربط قاعدة بيانات PostgreSQL أو Supabase مستضافة ذاتياً مع مفتاح <code className="font-mono text-[11px]">GEMINI_API_KEY</code>. ولحماية الملكية الفكرية، يمكن تسليم النسخة المجمعة (<code className="font-mono text-[11px]">dist/</code>) فقط بموجب عقد ترخيص رسمي.
+                    </p>
                   </div>
                 </div>
               )}

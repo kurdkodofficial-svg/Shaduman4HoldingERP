@@ -419,6 +419,16 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     );
     createBullet('گۆڕینی Word (.docx) بۆ PDF', 'هەر بەڵگەنامەیەکی وۆرد دابنێیت یان ڕێبەری سیستەم هەڵبژێریت، سیستەم دەستبەجێ دەیگۆڕێت بۆ PDF بە تەواوی ڕێکخستنی نووسینی کوردی و عەرەبی.');
     createBullet('گۆڕینی PDF بۆ Word (.docx)', 'هەر فایلیكی PDF دابنێیت، سیستەم دەق، خشتە و پەڕەکان دەردەهێنێت و دەیکاتە فایلی دەستکاریکراوی مایکرۆسۆفت وۆرد (.docx).');
+
+    // 22
+    createSubHeader('٢٢. هۆستینگی تایبەت و سێرڤەری ناوخۆیی بۆ هۆڵدینگە گەورەکان (Self-Hosting & Dedicated Server)');
+    createParagraph(
+      'سیستەمی Shaduman4Erp بە تەکنەلۆژیای ستانداردی کراوە (React + Vite + Node.js/Express + PostgreSQL/Supabase) دروستکراوە و بە هیچ پلاتفۆرمێکەوە قفڵ نەکراوە. بۆیە هۆڵدینگە گەورەکان دەتوانن لەسەر سێرڤەر یان هۆستینگی خۆیان دایبنێن:'
+    );
+    createBullet('شوێنی دانان (Hosting Options)', 'VPS، کڵاودی تایبەت (AWS، Azure، GCP)، یان سێرڤەری ناوخۆیی ناو بارەگای سەرەکی (On-Premise).');
+    createBullet('شێوازی بەگەڕخستن', 'تیمی IT دەتوانێت لە ڕێگەی Node.js (npm run build && npm start) یان Docker بە دۆمەین و SSLـی خۆیان بەگەڕی بخات و GEMINI_API_KEY دابنێت.');
+    createBullet('داتابەیسی تایبەت', 'بەستنەوە بە PostgreSQL یان Supabaseـی تایبەت بە هۆڵدینگ بۆ کۆنتڕۆڵی تەواو بەسەر داتاکاندا.');
+    createBullet('پاراستنی مافی خاوەندارێتی (IP & Licensing)', 'بە گرێبەستی لایسنسی فەرمی، دەکرێت تەنها وەشانی کۆمپایلکراو (dist/) بگوازرێتەوە لە جیاتی کۆدی سەرچاوە.');
   }
 
   // =========================================================================
@@ -474,10 +484,11 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
       'Tracks national and field engineering projects with dynamic Gantt charts, planned vs actual variance tracking, critical path monitoring, and exportable engineering dossiers.'
     );
 
-    createSubHeader('6. Procurement Requisition & 3-Tier Multi-Signature Chain');
-    createStep(1, 'Site Requisition Submission', 'Site engineer logs required materials, units, estimated budget, and supplier quotations.');
-    createStep(2, 'Operational Evaluation & Clearance', 'Project Manager and Company GM approve within allocated budget ceilings.');
-    createStep(3, 'Presidential Executive Release', 'High-value POs or budget overrides require cryptographic digital signature from the Holding Owner.');
+    createSubHeader('6. Procurement Requisition & 4-Tier Mandatory Approval Chain');
+    createStep(1, 'Inventory Verification', 'Warehouse/Inventory officer checks stock availability across sub-company warehouses first.');
+    createStep(2, 'Finance & Budget Review', 'Finance head verifies budget availability and reserves temporary encumbrance.');
+    createStep(3, 'Project Management Approval', 'Project manager confirms technical scope, quantities, and site schedule alignment.');
+    createStep(4, 'Holding Owner Explicit Approval', 'Final explicit sign-off and digital seal by the Holding Owner before execution, disbursement, or receiving unlocks.');
 
     createSubHeader('7. Field Warehouse & Reorder Thresholds');
     createParagraph(
@@ -555,6 +566,15 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     );
     createBullet('Word (.docx) to PDF Conversion', 'Upload any Word document or choose the built-in manual to instantly generate a printable, formatted PDF.');
     createBullet('PDF to Word (.docx) Conversion', 'Upload any PDF document to extract text, chapters, and tables into an editable Microsoft Word (.docx) file.');
+
+    createSubHeader('22. Self-Hosting & Dedicated Server Deployment (Enterprise Holdings)');
+    createParagraph(
+      'Shaduman4Erp is built with open web standards (React + Vite + Node.js/Express and PostgreSQL/Supabase) with zero vendor lock-in. Large holding companies can run it on their own infrastructure:'
+    );
+    createBullet('Flexible Hosting Targets', 'Deploy directly on a private VPS, enterprise cloud (AWS, Azure, GCP), or on-premise data center server.');
+    createBullet('Standard Deployment', 'IT teams run npm run build && npm start (optionally via Docker) behind their own domain and SSL, configuring GEMINI_API_KEY in environment variables.');
+    createBullet('Independent Database', 'Connect either a dedicated cloud database or the holding’s own PostgreSQL / self-hosted Supabase instance.');
+    createBullet('Licensing & IP Protection', 'Protect software intellectual property with a clear licensing agreement; deliver only the compiled build (dist/) if source code handover is not desired.');
   }
 
   // =========================================================================
@@ -610,10 +630,11 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
       'متابعة الجداول الزمنية لتنفيذ المشاريع، وتحديد الانحرافات بين المخطط والواقع، واستخراج تقارير الإنجاز الهندسية بصيغة PDF.'
     );
 
-    createSubHeader('٦. دورة المشتريات وسلسلة الموافقات الثلاثية');
-    createStep(1, 'تقديم طلب الشراء من الميدان', 'إدخال المواد، الكميات، عروض الأسعار، والمشروع المستفيد.');
-    createStep(2, 'مطابقة الميزانية واعتماد المدير العام', 'موافقة مدير المشروع والمدير العام في حدود السقوف المالية المعتمدة.');
-    createStep(3, 'الاعتماد الرئاسي لمالك المجموعة', 'الموافقة والتوقيع الرقمي لمالك الهولدينغ للصفقات الكبرى وتجاوزات الميزانية.');
+    createSubHeader('٦. دورة المشتريات وسلسلة الموافقات الرباعية الإلزامية');
+    createStep(1, 'فحص المخزون والمستودع', 'يتحقق مسؤول المخزون من توفر الأصناف قبل الشراء.');
+    createStep(2, 'مراجعة المالية والميزانية', 'يتحقق مدير المالية من توفر الميزانية وحجز المبلغ مؤقتاً.');
+    createStep(3, 'اعتماد إدارة المشروع', 'يعتمد مدير المشروع الحاجة الفنية والكميات والجدول الزمني.');
+    createStep(4, 'الموافقة الصريحة لمالك المجموعة', 'التوقيع النهائي الإلزامي لمالك الهولدينغ قبل فتح الصرف المالي أو استلام المخزون.');
 
     createSubHeader('٧. إدارة المستودعات والرصيد الأدنى الآمن');
     createParagraph(
@@ -691,6 +712,15 @@ export async function generateEnterpriseUserManualDocx(options: UserManualOption
     );
     createBullet('تحويل Word إلى PDF', 'رفع أي ملف وورد أو تحويل الدليل الحالي مباشرة إلى صيغة PDF عالية الدقة.');
     createBullet('تحويل PDF إلى Word', 'استخراج النصوص والجداول من ملفات PDF وتحويلها إلى ملفات Word قابلة للتعديل.');
+
+    createSubHeader('٢٢. الاستضافة الخاصة والخوادم الداخلية للمجموعات الكبرى (Self-Hosting & On-Premise)');
+    createParagraph(
+      'تم بناء منظومة Shaduman4Erp بتقنيات مفتوحة وقياسية (React + Vite + Node.js/Express و PostgreSQL/Supabase) دون أي احتكار لمنصة خارجية. يمكن للمجموعات القابضة الكبرى استضافتها على خوادمها الخاصة:'
+    );
+    createBullet('خيارات الاستضافة المرنة', 'النشر على خادم خاص (VPS)، سحابة خاصة (AWS أو Azure أو GCP)، أو مركز بيانات محلي داخل مقر المجموعة (On-Premise).');
+    createBullet('التشغيل القياسي', 'تشغيل عبر Node.js (npm run build && npm start) أو Docker مع نطاق وشهادة SSL خاصة وضبط متغير GEMINI_API_KEY.');
+    createBullet('قاعدة بيانات مستقلة', 'الربط المباشر بقاعدة بيانات PostgreSQL أو Supabase مستضافة ذاتياً.');
+    createBullet('حماية الملكية الفكرية والترخيص', 'العمل بموجب اتفاقية ترخيص رسمية مع إمكانية تسليم النسخة المجمعة (dist/) فقط لحماية الكود المصدري.');
   }
 
   // Build the complete docx document
