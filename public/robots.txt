@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sas4erp.pages.dev/sitemap.xml
+Sitemap: https://shaduman4holdingerp.pages.dev/sitemap.xml
